@@ -54,7 +54,8 @@ tbody tr:hover { background: var(--voile); }
 .editeur { margin-left: 6px; }
 .frise small { display: block; }
 .frise a { overflow-wrap: anywhere; }
-.mois { margin-top: 36px; }
+.frise.longue li { grid-template-columns: 160px minmax(0, 1fr); }
+.mois, .rubrique { margin-top: 36px; }
 
 .sommaire { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
 .sommaire a { padding: 6px 12px; background: var(--surface); border: 1px solid var(--trait); border-radius: 6px; text-decoration: none; font-size: 15px; }
@@ -88,6 +89,8 @@ th button:hover { color: var(--texte); text-decoration: underline; }
 
 @media (max-width: 720px) {
   .cadre { padding-inline: 16px; }
+  .tete nav { gap: 2px; margin-left: -4px; }
+  .tete nav a { padding-inline: 4px; font-size: 14px; }
   .colonnes { grid-template-columns: minmax(0, 1fr); }
   .trace, .ctx { display: none; }
   .classement th, .classement td { padding-inline: 6px; font-size: 15px; }
@@ -95,7 +98,7 @@ th button:hover { color: var(--texte); text-decoration: underline; }
   .classement tbody th { overflow-wrap: anywhere; }
   .classement td.n { font-size: 14px; }
   .etiquette { margin-left: 0; }
-  .frise li { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .frise li, .frise.longue li { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .usages thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .usages, .usages tbody, .usages tr, .usages th, .usages td { display: block; }
   .usages tr { padding: 10px 0; border-top: 1px solid var(--trait); }

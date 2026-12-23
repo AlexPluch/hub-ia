@@ -1,10 +1,10 @@
-"""Commandes : python3 -m hub_ia collecter|site [--dry-run]"""
+"""Commandes : python3 -m hub_ia collecter|videos|site [--dry-run]"""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import classements, nouveautes, prix, site, stockage
+from . import classements, nouveautes, prix, site, stockage, videos
 from .noms import index_prix, rapprocher
 from .reseau import telecharger as telecharger_reseau
 
@@ -97,7 +97,11 @@ def main(arguments=None):
     c.add_argument("--dry-run", action="store_true", help="affiche le résultat sans rien écrire")
     s = commandes.add_parser("site", help="génère les pages dans docs/ à partir de donnees/")
     s.add_argument("--dry-run", action="store_true", help="liste les pages modifiées sans rien écrire")
+    v = commandes.add_parser("videos", help="importe la playlist YouTube, en lecture seule")
+    v.add_argument("--dry-run", action="store_true", help="compte les vidéos sans rien écrire")
     options = analyseur.parse_args(arguments)
     if options.commande == "site":
         return site.generer(RACINE, options.dry_run)
+    if options.commande == "videos":
+        return videos.importer(RACINE, options.dry_run, datetime.now(timezone.utc).date().isoformat())
     return collecter(RACINE, options.dry_run)

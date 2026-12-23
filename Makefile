@@ -1,4 +1,4 @@
-.PHONY: test simuler collecter site apercu
+.PHONY: test simuler collecter videos site apercu
 export PYTHONPATH := src
 
 test:        ## Tests hors ligne
@@ -9,6 +9,9 @@ simuler:     ## Collecte sans rien écrire
 
 collecter:   ## Collecte et écriture dans donnees/
 	python3 -m hub_ia collecter
+
+videos:      ## Importe la playlist YouTube (lecture seule)
+	python3 -m hub_ia videos
 
 site:        ## Génère les pages dans docs/
 	python3 -m hub_ia site

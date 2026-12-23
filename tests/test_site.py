@@ -72,6 +72,10 @@ class Pages(unittest.TestCase):
              "lien": "https://a.test", "mineure": False},
             {"id": "2", "date": "2026-01-01", "type": "annonce", "editeur": "E", "titre": "trop ancien",
              "lien": "https://a.test", "mineure": False}])
+        self.ecrire("videos.json", [{"id": "aaaaaaaaaaa", "titre": PIEGE, "chaine": PIEGE, "date": "2026-12-01",
+                                     "minutes": 10, "ajout": "2026-12-23", "retrait": None}])
+        (self.racine / "config/bibliotheque.json").write_text(json.dumps(
+            {"rubriques": [{"id": "code", "titre": "Code"}], "videos": {"aaaaaaaaaaa": "code"}}))
         self.etat = {"arena": {"dernier_succes": "2026-12-23T08:00:00+00:00", "erreur": None}}
         self.ecrire("etat.json", self.etat)
 
@@ -82,6 +86,14 @@ class Pages(unittest.TestCase):
     def test_contenu_externe_echappe(self):
         for nom, texte in site.construire(self.racine).items():
             self.assertNotIn(PIEGE.lower(), texte.lower(), nom)
+
+    def test_statut_des_videos(self):
+        v = lambda jour, retrait=None: {"date": jour, "retrait": retrait}
+        for video, rubrique, attendu in [
+                (v("2026-12-01"), "code", "à jour"), (v("2026-06-01"), "code", "à revérifier"),
+                (v("2026-06-01"), "fondamentaux", "à jour"), (v(None), "code", "à revérifier"),
+                (v("2026-12-01", "2026-12-20"), "code", "dépassé")]:
+            self.assertEqual(site.statut(video, rubrique, "2026-12-23"), attendu)
 
     def test_nouveautes_anciennes_masquees(self):
         self.assertNotIn("trop ancien", site.construire(self.racine)["nouveautes.html"])

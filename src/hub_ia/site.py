@@ -6,7 +6,11 @@ from . import stockage
 
 LIGNES, VISIBLES, JOURS = 30, 10, 90
 MOIS = ("janvier février mars avril mai juin juillet août septembre octobre novembre décembre").split()
-PAGES = [("index.html", "Accueil"), ("comparatifs.html", "Comparatifs"), ("nouveautes.html", "Nouveautés")]
+PAGES = [("index.html", "Accueil"), ("comparatifs.html", "Comparatifs"), ("nouveautes.html", "Nouveautés"),
+         ("bibliotheque.html", "Bibliothèque")]
+# Au-delà, une vidéo est « à revérifier ». Les outils changent vite, les fondamentaux non.
+FRAICHEUR = {"fondamentaux": 365, "societe": 365}
+FRAICHEUR_DEFAUT = 90
 FINE = "\u202f"  # espace fine insécable
 CSP = ("default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
        "img-src 'self' data:; base-uri 'none'; form-action 'none'")
@@ -279,6 +283,50 @@ def nouveautes(frise, prix, jusqua):
 {"".join(blocs)}"""
 
 
+def statut(video, rubrique, jour):
+    if video["retrait"]:
+        return "dépassé"
+    if not video["date"]:
+        return "à revérifier"
+    age = (date.fromisoformat(jour[:10]) - date.fromisoformat(video["date"])).days
+    return "à revérifier" if age > FRAICHEUR.get(rubrique, FRAICHEUR_DEFAUT) else "à jour"
+
+
+def bibliotheque(videos, config, jour):
+    par_rubrique = {r["id"]: [] for r in config["rubriques"]}
+    for v in videos:
+        par_rubrique[config["videos"][v["id"]]].append(v)
+    blocs, options, comptes = [], [], {"à jour": 0, "à revérifier": 0, "dépassé": 0}
+    for r in config["rubriques"]:
+        fiches = []
+        for v in par_rubrique[r["id"]]:
+            etat = statut(v, r["id"], jour)
+            comptes[etat] += 1
+            quand = f'<time datetime="{v["date"]}">{date_fr(v["date"])}</time>' if v["date"] else "<span>Date inconnue</span>"
+            duree = f"{v['minutes']}{FINE}min" if v["minutes"] else ""
+            fiches.append(
+                f'<li data-statut="{etat}" data-nom="{escape((v["titre"] + " " + v["chaine"]).lower())}">{quand}'
+                f'<div>{lien("https://www.youtube.com/watch?v=" + v["id"], v["titre"])}'
+                f'<small>{escape(v["chaine"])}{", " + duree if duree else ""}'
+                f'{"" if etat == "à jour" else f' <span class="etiquette">{etat}</span>'}</small></div></li>')
+        if fiches:
+            options.append(f'<option value="{r["id"]}">{escape(r["titre"])} ({len(fiches)})</option>')
+            blocs.append(f'<section class="rubrique" id="{r["id"]}"><h2>{escape(r["titre"])}</h2>'
+                         f'<ol class="frise longue">{"".join(fiches)}</ol></section>')
+    cases = "".join(f'<label class="case"><input type="checkbox" name="statut" value="{s}"'
+                    f'{"" if s == "dépassé" else " checked"}> {s.capitalize()} ({n})</label>'
+                    for s, n in comptes.items() if n)
+    return f"""<h1>Bibliothèque</h1>
+<p class="chapo">Les vidéos que j'ai gardées sur l'IA, classées par sujet.</p>
+<form class="filtres" id="filtre-biblio" hidden>
+<label>Chercher <input type="search" name="nom" autocomplete="off"></label>
+<label>Sujet <select name="rubrique"><option value="">Tous</option>{"".join(options)}</select></label>
+{cases}<output></output></form>
+<p class="legende">« À revérifier » : vidéo de plus de {FRAICHEUR_DEFAUT} jours sur un outil, ou de plus d'un an sur un sujet de fond.
+Son contenu a pu changer depuis.</p>
+{"".join(blocs)}"""
+
+
 # --- Génération --------------------------------------------------------------
 
 def construire(racine):
@@ -289,6 +337,8 @@ def construire(racine):
     prix = {m["cle"]: m for m in stockage.lire(donnees / "prix.json", [])}
     frise = stockage.lire(donnees / "nouveautes.json", [])
     etat = stockage.lire(donnees / "etat.json", {})
+    videos = stockage.lire(donnees / "videos.json", [])
+    rubriques = stockage.lire(racine / "config/bibliotheque.json", {})
     if not (classements and prix and frise):
         raise SystemExit("Données absentes : lancer d'abord « make collecter ».")
     collecte = max(s["dernier_succes"] for s in etat.values() if s["dernier_succes"])
@@ -302,6 +352,9 @@ def construire(racine):
         "nouveautes.html": page("nouveautes.html", "Nouveautés de l'IA | Hub IA",
                                 "Les sorties de modèles et d'outils d'IA, filtrables par éditeur et par type.",
                                 nouveautes(frise, prix, collecte), collecte),
+        "bibliotheque.html": page("bibliotheque.html", "Bibliothèque | Hub IA",
+                                  "Une sélection de vidéos sur l'IA, classées par sujet et par fraîcheur.",
+                                  bibliotheque(videos, rubriques, collecte), collecte),
         "style.css": (racine / "assets/style.css").read_text(encoding="utf-8"),
         "hub.js": (racine / "assets/hub.js").read_text(encoding="utf-8"),
         ".nojekyll": "",
