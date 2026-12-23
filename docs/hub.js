@@ -1,0 +1,94 @@
+// Tri, filtres et dépliage. Sans JavaScript, toutes les données restent visibles.
+"use strict";
+document.documentElement.classList.add("js");
+
+// Tri d'une colonne ; une valeur inconnue va toujours à la fin.
+document.querySelectorAll(".classement thead button").forEach((bouton) => {
+  bouton.addEventListener("click", () => {
+    const entete = bouton.closest("th");
+    const colonne = entete.cellIndex;
+    const sens = entete.getAttribute("aria-sort") === "ascending" ? -1 : 1;
+    entete.parentElement.querySelectorAll("th").forEach((th) => th.removeAttribute("aria-sort"));
+    entete.setAttribute("aria-sort", sens === 1 ? "ascending" : "descending");
+    const corps = entete.closest("table").tBodies[0];
+    const valeur = (ligne) => ligne.cells[colonne].dataset.tri;
+    [...corps.rows]
+      .sort((a, b) => {
+        const x = valeur(a), y = valeur(b);
+        if (x === "" || y === "") return (x === "") - (y === "");
+        return sens * (x - y) || a.cells[0].dataset.tri - b.cells[0].dataset.tri;
+      })
+      .forEach((ligne) => corps.append(ligne));
+    entete.closest(".classement").dispatchEvent(new Event("reordonne"));
+  });
+});
+
+const VISIBLES = 10;
+document.querySelectorAll(".classement").forEach((section) => {
+  const bouton = section.querySelector(".plus");
+  if (!bouton) return;
+  bouton.hidden = false;
+  bouton.addEventListener("click", () => {
+    section.classList.add("ouvert");
+    bouton.hidden = true;
+  });
+  // Après un tri, ce sont les 10 premières lignes du nouvel ordre qui restent visibles.
+  section.addEventListener("reordonne", () => {
+    [...section.querySelectorAll("tbody tr")].forEach((l, i) => l.classList.toggle("suite", i >= VISIBLES));
+  });
+});
+
+const filtreModeles = document.querySelector("#filtre-modeles");
+if (filtreModeles) {
+  filtreModeles.hidden = false;
+  const appliquer = () => {
+    const mots = filtreModeles.nom.value.toLowerCase().split(/\s+/).filter(Boolean);
+    const actif = mots.length > 0 || filtreModeles.ouvert.checked;
+    let total = 0;
+    document.querySelectorAll(".classement").forEach((section) => {
+      let trouves = 0;
+      section.querySelectorAll("tbody tr").forEach((ligne) => {
+        const garde = mots.every((m) => ligne.dataset.nom.includes(m))
+          && (!filtreModeles.ouvert.checked || "ouvert" in ligne.dataset);
+        ligne.hidden = !garde;
+        trouves += garde;
+      });
+      const bouton = section.querySelector(".plus");
+      section.classList.toggle("ouvert", actif || Boolean(bouton && bouton.dataset.clique));
+      if (bouton) bouton.hidden = actif || Boolean(bouton.dataset.clique);
+      section.hidden = trouves === 0;
+      total += trouves;
+    });
+    filtreModeles.querySelector("output").textContent = !actif ? ""
+      : total ? `${total} résultat${total > 1 ? "s" : ""}` : "Aucun modèle trouvé dans ces classements.";
+  };
+  document.querySelectorAll(".plus").forEach((b) => b.addEventListener("click", () => { b.dataset.clique = "1"; }));
+  filtreModeles.addEventListener("input", appliquer);
+  filtreModeles.addEventListener("submit", (e) => e.preventDefault());
+  appliquer();
+}
+
+const filtreFrise = document.querySelector("#filtre-frise");
+if (filtreFrise) {
+  filtreFrise.hidden = false;
+  const appliquer = () => {
+    const types = new Set([...filtreFrise.querySelectorAll("[name=type]:checked")].map((c) => c.value));
+    const editeur = filtreFrise.editeur.value;
+    let total = 0;
+    document.querySelectorAll(".mois").forEach((mois) => {
+      let trouves = 0;
+      mois.querySelectorAll("li").forEach((li) => {
+        const garde = types.has(li.dataset.type)
+          && (filtreFrise.mineure.checked || !("mineure" in li.dataset))
+          && (!editeur || li.dataset.editeur === editeur);
+        li.hidden = !garde;
+        trouves += garde;
+      });
+      mois.hidden = trouves === 0;
+      total += trouves;
+    });
+    filtreFrise.querySelector("output").textContent = total ? `${total} affichées` : "Rien avec ces filtres.";
+  };
+  filtreFrise.addEventListener("input", appliquer);
+  appliquer();
+}

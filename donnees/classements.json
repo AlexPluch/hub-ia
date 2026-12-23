@@ -10415,28 +10415,34 @@
   "date": "2026-12-21",
   "modeles": [
    {
-    "nom": "gemini-4-hydrogen",
-    "effort": "xhigh",
-    "editeur": "Google DeepMind",
-    "score": 96.8,
-    "sortie": "2026-11-12",
-    "rang": 1,
-    "prix_cle": "google/gemini-4-hydrogen"
-   },
-   {
     "nom": "gpt-6.2-astra",
     "effort": "max",
     "editeur": "OpenAI",
     "score": 96.8,
+    "bas": 94.4,
+    "haut": 99.2,
     "sortie": "2026-11-17",
-    "rang": 2,
+    "rang": 1,
     "prix_cle": "openai/gpt-6.2-astra"
+   },
+   {
+    "nom": "gemini-4-hydrogen",
+    "effort": "xhigh",
+    "editeur": "Google DeepMind",
+    "score": 96.8,
+    "bas": 94.5,
+    "haut": 99.1,
+    "sortie": "2026-11-12",
+    "rang": 2,
+    "prix_cle": "google/gemini-4-hydrogen"
    },
    {
     "nom": "gemini-4-carbon",
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 96.5,
+    "bas": 94.2,
+    "haut": 98.9,
     "sortie": "2026-11-10",
     "rang": 3,
     "prix_cle": "google/gemini-4-carbon"
@@ -10446,6 +10452,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 96.5,
+    "bas": 94.1,
+    "haut": 99.0,
     "sortie": "2026-12-11",
     "rang": 4,
     "prix_cle": "openai/gpt-6.3-astra"
@@ -10455,6 +10463,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 96.4,
+    "bas": 94.1,
+    "haut": 98.7,
     "sortie": "2026-10-13",
     "rang": 5,
     "prix_cle": "google/gemini-4-argon"
@@ -10464,6 +10474,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 96.4,
+    "bas": 93.9,
+    "haut": 98.9,
     "sortie": "2026-12-21",
     "rang": 6,
     "prix_cle": null
@@ -10473,6 +10485,8 @@
     "effort": "xhigh",
     "editeur": "Google DeepMind",
     "score": 96.3,
+    "bas": 93.8,
+    "haut": 98.8,
     "sortie": "2026-11-18",
     "rang": 7,
     "prix_cle": "google/gemini-4-neon"
@@ -10482,6 +10496,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 96.2,
+    "bas": 93.6,
+    "haut": 98.8,
     "sortie": "2026-11-17",
     "rang": 8,
     "prix_cle": "openai/gpt-6.2-sol"
@@ -10491,6 +10507,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 96.0,
+    "bas": 93.4,
+    "haut": 98.6,
     "sortie": "2026-11-09",
     "rang": 9,
     "prix_cle": null
@@ -10500,6 +10518,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 95.8,
+    "bas": 93.1,
+    "haut": 98.5,
     "sortie": "2026-09-03",
     "rang": 10,
     "prix_cle": "openai/gpt-6-astra"
@@ -10509,6 +10529,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 95.6,
+    "bas": 92.9,
+    "haut": 98.3,
     "sortie": "2026-09-28",
     "rang": 11,
     "prix_cle": "anthropic/claude-sonnet-5-5"
@@ -10518,6 +10540,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 95.4,
+    "bas": 92.6,
+    "haut": 98.1,
     "sortie": "2026-09-02",
     "rang": 12,
     "prix_cle": "google/gemini-3.8-flash"
@@ -10527,6 +10551,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 95.4,
+    "bas": 92.7,
+    "haut": 98.1,
     "sortie": "2026-09-29",
     "rang": 13,
     "prix_cle": "openai/gpt-6.1-sol"
@@ -10536,6 +10562,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 94.8,
+    "bas": 92.2,
+    "haut": 97.5,
     "sortie": "2026-08-13",
     "rang": 14,
     "prix_cle": "google/gemini-3.7-flash"
@@ -10545,6 +10573,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 94.6,
+    "bas": 91.5,
+    "haut": 97.7,
     "sortie": "2026-03-05",
     "rang": 15,
     "prix_cle": "openai/gpt-5.4-pro"
@@ -10554,6 +10584,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 94.4,
+    "bas": 91.2,
+    "haut": 97.6,
     "sortie": "2026-02-19",
     "rang": 16,
     "prix_cle": "google/gemini-3.1-pro-preview"
@@ -10563,6 +10595,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 94.3,
+    "bas": 91.4,
+    "haut": 97.2,
     "sortie": "2026-09-22",
     "rang": 17,
     "prix_cle": "openai/gpt-6-sol"
@@ -10572,6 +10606,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 94.3,
+    "bas": 91.4,
+    "haut": 97.2,
     "sortie": "2026-10-26",
     "rang": 18,
     "prix_cle": "openai/gpt-6.1-terra"
@@ -10581,17 +10617,10 @@
     "effort": "max",
     "editeur": "Moonshot",
     "score": 94.2,
+    "bas": 91.4,
+    "haut": 97.0,
     "sortie": "2026-10-23",
     "rang": 19,
-    "prix_cle": null
-   },
-   {
-    "nom": "claude-opus-5-5-fallback",
-    "effort": "max",
-    "editeur": "Anthropic",
-    "score": 94.1,
-    "sortie": "2026-09-22",
-    "rang": 20,
     "prix_cle": null
    },
    {
@@ -10599,15 +10628,30 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 94.1,
+    "bas": 91.4,
+    "haut": 96.9,
     "sortie": "2026-07-21",
-    "rang": 21,
+    "rang": 20,
     "prix_cle": "google/gemini-3.6-flash"
+   },
+   {
+    "nom": "claude-opus-5-5-fallback",
+    "effort": "max",
+    "editeur": "Anthropic",
+    "score": 94.1,
+    "bas": 91.1,
+    "haut": 97.0,
+    "sortie": "2026-09-22",
+    "rang": 21,
+    "prix_cle": null
    },
    {
     "nom": "gpt-5.5-pre-release",
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 94.0,
+    "bas": 91.0,
+    "haut": 97.0,
     "sortie": "2026-04-23",
     "rang": 22,
     "prix_cle": null
@@ -10617,6 +10661,8 @@
     "effort": "high",
     "editeur": "xAI",
     "score": 94.0,
+    "bas": 91.2,
+    "haut": 96.8,
     "sortie": "2026-08-12",
     "rang": 23,
     "prix_cle": "xai/grok-4.6"
@@ -10626,17 +10672,32 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 94.0,
+    "bas": 90.9,
+    "haut": 97.1,
     "sortie": "2026-11-16",
     "rang": 24,
     "prix_cle": "alibaba/qwen4-max"
+   },
+   {
+    "nom": "gpt-5.5-pro-pre-release",
+    "effort": "xhigh",
+    "editeur": "OpenAI",
+    "score": 93.9,
+    "bas": 90.8,
+    "haut": 97.0,
+    "sortie": "2026-04-23",
+    "rang": 25,
+    "prix_cle": null
    },
    {
     "nom": "claude-fable-5-2",
     "effort": "max",
     "editeur": "Anthropic",
     "score": 93.9,
+    "bas": 90.7,
+    "haut": 97.1,
     "sortie": "2026-11-09",
-    "rang": 25,
+    "rang": 26,
     "prix_cle": "anthropic/claude-fable-5-2"
    },
    {
@@ -10644,8 +10705,10 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 93.9,
+    "bas": 90.6,
+    "haut": 97.2,
     "sortie": "2026-06-09",
-    "rang": 26,
+    "rang": 27,
     "prix_cle": null
    },
    {
@@ -10653,24 +10716,19 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 93.9,
+    "bas": 91.0,
+    "haut": 96.8,
     "sortie": "2026-07-24",
-    "rang": 27,
-    "prix_cle": "anthropic/claude-opus-5"
-   },
-   {
-    "nom": "gpt-5.5-pro-pre-release",
-    "effort": "xhigh",
-    "editeur": "OpenAI",
-    "score": 93.9,
-    "sortie": "2026-04-23",
     "rang": 28,
-    "prix_cle": null
+    "prix_cle": "anthropic/claude-opus-5"
    },
    {
     "nom": "gemini-helium",
     "effort": "xhigh",
     "editeur": "Google DeepMind",
     "score": 93.6,
+    "bas": 90.5,
+    "haut": 96.7,
     "sortie": "2026-12-18",
     "rang": 29,
     "prix_cle": "google/gemini-helium"
@@ -10680,6 +10738,8 @@
     "effort": "max",
     "editeur": "Mistral AI,Nvidia",
     "score": 93.6,
+    "bas": 90.9,
+    "haut": 96.4,
     "sortie": "2026-12-17",
     "rang": 30,
     "prix_cle": null
@@ -10689,6 +10749,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 93.5,
+    "bas": 90.4,
+    "haut": 96.6,
     "sortie": "2026-07-09",
     "rang": 31,
     "prix_cle": "openai/gpt-5.6-sol"
@@ -10698,33 +10760,41 @@
     "effort": "high",
     "editeur": "xAI",
     "score": 93.4,
+    "bas": 90.6,
+    "haut": 96.2,
     "sortie": "2026-07-08",
     "rang": 32,
     "prix_cle": "xai/grok-4.5"
-   },
-   {
-    "nom": "gpt-5.4-2026-03-05",
-    "effort": "xhigh",
-    "editeur": "OpenAI",
-    "score": 93.3,
-    "sortie": "2026-03-05",
-    "rang": 33,
-    "prix_cle": "openai/gpt-5.4"
    },
    {
     "nom": "gpt-5.6-terra",
     "effort": "max",
     "editeur": "OpenAI",
     "score": 93.3,
+    "bas": 90.3,
+    "haut": 96.3,
     "sortie": "2026-07-09",
-    "rang": 34,
+    "rang": 33,
     "prix_cle": "openai/gpt-5.6-terra"
+   },
+   {
+    "nom": "gpt-5.4-2026-03-05",
+    "effort": "xhigh",
+    "editeur": "OpenAI",
+    "score": 93.3,
+    "bas": 89.8,
+    "haut": 96.8,
+    "sortie": "2026-03-05",
+    "rang": 34,
+    "prix_cle": "openai/gpt-5.4"
    },
    {
     "nom": "deepseek-v4.1-flash-1017",
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 93.2,
+    "bas": 90.1,
+    "haut": 96.3,
     "sortie": "2026-10-17",
     "rang": 35,
     "prix_cle": null
@@ -10734,6 +10804,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 93.1,
+    "bas": 90.0,
+    "haut": 96.2,
     "sortie": "2026-11-02",
     "rang": 36,
     "prix_cle": null
@@ -10743,6 +10815,8 @@
     "effort": "max",
     "editeur": "Moonshot",
     "score": 93.1,
+    "bas": 90.2,
+    "haut": 96.0,
     "sortie": "2026-07-16",
     "rang": 37,
     "prix_cle": "moonshotai/kimi-k3"
@@ -10752,6 +10826,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 92.8,
+    "bas": 89.6,
+    "haut": 96.0,
     "sortie": "2026-05-19",
     "rang": 38,
     "prix_cle": "google/gemini-3.5-flash"
@@ -10761,6 +10837,8 @@
     "effort": "xhigh",
     "editeur": "xAI",
     "score": 92.7,
+    "bas": 89.7,
+    "haut": 95.8,
     "sortie": "2026-09-21",
     "rang": 39,
     "prix_cle": "xai/grok-4.7"
@@ -10770,6 +10848,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 92.7,
+    "bas": 89.4,
+    "haut": 96.0,
     "sortie": "2026-08-02",
     "rang": 40,
     "prix_cle": "alibaba/qwen3.8-max"
@@ -10779,6 +10859,8 @@
     "effort": null,
     "editeur": "Google DeepMind",
     "score": 92.6,
+    "bas": 89.4,
+    "haut": 95.9,
     "sortie": "2025-11-18",
     "rang": 41,
     "prix_cle": null
@@ -10788,6 +10870,8 @@
     "effort": "max",
     "editeur": "Meta AI",
     "score": 92.3,
+    "bas": 89.1,
+    "haut": 95.5,
     "sortie": "2026-12-08",
     "rang": 42,
     "prix_cle": "meta/muse-ember-1.1"
@@ -10797,6 +10881,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 92.3,
+    "bas": 88.9,
+    "haut": 95.7,
     "sortie": "2026-09-01",
     "rang": 43,
     "prix_cle": null
@@ -10806,6 +10892,8 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 91.9,
+    "bas": 88.7,
+    "haut": 95.0,
     "sortie": "2026-06-16",
     "rang": 44,
     "prix_cle": "zai/glm-5.2"
@@ -10815,6 +10903,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 91.7,
+    "bas": 88.7,
+    "haut": 94.7,
     "sortie": "2026-08-13",
     "rang": 45,
     "prix_cle": null
@@ -10824,6 +10914,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 91.6,
+    "bas": 88.2,
+    "haut": 95.0,
     "sortie": "2026-07-09",
     "rang": 46,
     "prix_cle": "openai/gpt-5.6-luna"
@@ -10833,8 +10925,21 @@
     "effort": null,
     "editeur": "Amazon",
     "score": 91.5,
+    "bas": 88.3,
+    "haut": 94.8,
     "sortie": "2026-12-01",
     "rang": 47,
+    "prix_cle": null
+   },
+   {
+    "nom": "mistral-5-0-nano",
+    "effort": "max",
+    "editeur": "Mistral AI,Nvidia",
+    "score": 91.4,
+    "bas": 88.2,
+    "haut": 94.6,
+    "sortie": "2026-12-17",
+    "rang": 48,
     "prix_cle": null
    },
    {
@@ -10842,24 +10947,19 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 91.4,
+    "bas": 87.9,
+    "haut": 94.9,
     "sortie": "2025-12-11",
-    "rang": 48,
-    "prix_cle": "openai/gpt-5.2"
-   },
-   {
-    "nom": "mistral-5-0-nano",
-    "effort": "max",
-    "editeur": "Mistral AI,Nvidia",
-    "score": 91.4,
-    "sortie": "2026-12-17",
     "rang": 49,
-    "prix_cle": null
+    "prix_cle": "openai/gpt-5.2"
    },
    {
     "nom": "hy4-fp8-modal",
     "effort": "high",
     "editeur": "Tencent",
     "score": 91.3,
+    "bas": 87.9,
+    "haut": 94.7,
     "sortie": "2026-11-04",
     "rang": 50,
     "prix_cle": null
@@ -10869,6 +10969,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 91.0,
+    "bas": 87.3,
+    "haut": 94.8,
     "sortie": "2026-05-28",
     "rang": 51,
     "prix_cle": "anthropic/claude-opus-4-8"
@@ -10878,6 +10980,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 91.0,
+    "bas": 87.6,
+    "haut": 94.5,
     "sortie": "2026-07-31",
     "rang": 52,
     "prix_cle": null
@@ -10887,6 +10991,8 @@
     "effort": null,
     "editeur": "MiniMax",
     "score": 90.9,
+    "bas": 86.9,
+    "haut": 94.9,
     "sortie": "2026-06-01",
     "rang": 53,
     "prix_cle": "minimax/MiniMax-M3"
@@ -10896,6 +11002,8 @@
     "effort": "high",
     "editeur": "DeepSeek",
     "score": 90.9,
+    "bas": 86.9,
+    "haut": 94.9,
     "sortie": "2026-04-24",
     "rang": 54,
     "prix_cle": "deepseek/deepseek-v4-pro"
@@ -10905,6 +11013,8 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 90.9,
+    "bas": 87.8,
+    "haut": 94.0,
     "sortie": "2026-08-14",
     "rang": 55,
     "prix_cle": "zai/glm-5.3"
@@ -10914,6 +11024,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 90.9,
+    "bas": 86.9,
+    "haut": 94.9,
     "sortie": "2026-05-19",
     "rang": 56,
     "prix_cle": "alibaba/qwen3.7-max"
@@ -10923,6 +11035,8 @@
     "effort": null,
     "editeur": "Moonshot",
     "score": 90.8,
+    "bas": 87.4,
+    "haut": 94.1,
     "sortie": "2026-04-20",
     "rang": 57,
     "prix_cle": "moonshotai/kimi-k2.6"
@@ -10932,6 +11046,8 @@
     "effort": "low",
     "editeur": "OpenAI",
     "score": 90.7,
+    "bas": 87.2,
+    "haut": 94.1,
     "sortie": "2026-04-23",
     "rang": 58,
     "prix_cle": "openai/gpt-5.5"
@@ -10941,6 +11057,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 90.6,
+    "bas": 86.8,
+    "haut": 94.4,
     "sortie": "2026-09-22",
     "rang": 59,
     "prix_cle": "anthropic/claude-opus-5-5"
@@ -10950,6 +11068,8 @@
     "effort": "32K",
     "editeur": "Anthropic",
     "score": 90.5,
+    "bas": 87.2,
+    "haut": 93.8,
     "sortie": "2026-02-05",
     "rang": 60,
     "prix_cle": "anthropic/claude-opus-4-6"
@@ -10959,6 +11079,8 @@
     "effort": "xhigh",
     "editeur": "Anthropic",
     "score": 90.5,
+    "bas": 87.0,
+    "haut": 94.0,
     "sortie": "2026-06-30",
     "rang": 61,
     "prix_cle": "anthropic/claude-sonnet-5"
@@ -10968,6 +11090,8 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 90.5,
+    "bas": 87.1,
+    "haut": 94.0,
     "sortie": "2026-11-23",
     "rang": 62,
     "prix_cle": "zai/glm-5.4"
@@ -10977,6 +11101,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 90.5,
+    "bas": 86.8,
+    "haut": 94.1,
     "sortie": "2026-09-22",
     "rang": 63,
     "prix_cle": "openai/gpt-6-luna"
@@ -10986,6 +11112,8 @@
     "effort": "xhigh",
     "editeur": "Meta AI",
     "score": 90.3,
+    "bas": 86.7,
+    "haut": 93.9,
     "sortie": "2026-12-18",
     "rang": 64,
     "prix_cle": null
@@ -10995,6 +11123,8 @@
     "effort": "xhigh",
     "editeur": "Anthropic",
     "score": 90.2,
+    "bas": 86.5,
+    "haut": 93.8,
     "sortie": "2026-04-16",
     "rang": 65,
     "prix_cle": "anthropic/claude-opus-4-7"
@@ -11004,6 +11134,8 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 90.2,
+    "bas": 86.8,
+    "haut": 93.5,
     "sortie": "2026-08-20",
     "rang": 66,
     "prix_cle": "zai/glm-5.3-flash"
@@ -11013,6 +11145,8 @@
     "effort": "high",
     "editeur": "Mistral AI",
     "score": 90.2,
+    "bas": 86.6,
+    "haut": 93.7,
     "sortie": "2026-10-29",
     "rang": 67,
     "prix_cle": null
@@ -11022,6 +11156,8 @@
     "effort": null,
     "editeur": "Z.ai (Zhipu AI)",
     "score": 89.9,
+    "bas": 85.7,
+    "haut": 94.1,
     "sortie": "2026-04-07",
     "rang": 68,
     "prix_cle": "zai/glm-5.1"
@@ -11031,6 +11167,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 89.8,
+    "bas": 86.4,
+    "haut": 93.2,
     "sortie": "2026-09-09",
     "rang": 69,
     "prix_cle": null
@@ -11040,6 +11178,8 @@
     "effort": null,
     "editeur": "Meta AI",
     "score": 89.8,
+    "bas": 85.5,
+    "haut": 94.1,
     "sortie": "2026-04-08",
     "rang": 70,
     "prix_cle": null
@@ -11049,6 +11189,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 89.6,
+    "bas": 85.8,
+    "haut": 93.5,
     "sortie": "2026-10-07",
     "rang": 71,
     "prix_cle": "anthropic/claude-haiku-5-5"
@@ -11058,6 +11200,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 89.6,
+    "bas": 86.1,
+    "haut": 93.1,
     "sortie": "2026-06-23",
     "rang": 72,
     "prix_cle": null
@@ -11067,6 +11211,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 89.4,
+    "bas": 85.1,
+    "haut": 93.7,
     "sortie": "2025-12-17",
     "rang": 73,
     "prix_cle": "google/gemini-3-flash-preview"
@@ -11076,6 +11222,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 89.3,
+    "bas": 85.7,
+    "haut": 92.9,
     "sortie": "2026-06-23",
     "rang": 74,
     "prix_cle": null
@@ -11085,6 +11233,8 @@
     "effort": null,
     "editeur": "xAI",
     "score": 89.3,
+    "bas": 85.7,
+    "haut": 93.0,
     "sortie": "2026-02-17",
     "rang": 75,
     "prix_cle": "xai/grok-4.20-0309-reasoning"
@@ -11094,6 +11244,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 89.2,
+    "bas": 85.4,
+    "haut": 93.0,
     "sortie": "2026-08-14",
     "rang": 76,
     "prix_cle": null
@@ -11103,6 +11255,8 @@
     "effort": "xhigh",
     "editeur": "Meta AI",
     "score": 89.0,
+    "bas": 85.2,
+    "haut": 92.8,
     "sortie": "2026-12-18",
     "rang": 77,
     "prix_cle": null
@@ -11112,6 +11266,8 @@
     "effort": "high",
     "editeur": "xAI",
     "score": 88.8,
+    "bas": 85.0,
+    "haut": 92.7,
     "sortie": "2026-04-17",
     "rang": 78,
     "prix_cle": "xai/grok-4.3"
@@ -11121,6 +11277,8 @@
     "effort": "xhigh",
     "editeur": "Meta AI",
     "score": 88.6,
+    "bas": 84.9,
+    "haut": 92.2,
     "sortie": "2026-10-15",
     "rang": 79,
     "prix_cle": null
@@ -11130,6 +11288,8 @@
     "effort": "xhigh",
     "editeur": "Thinking Machines",
     "score": 88.5,
+    "bas": 84.8,
+    "haut": 92.3,
     "sortie": "2026-07-15",
     "rang": 80,
     "prix_cle": null
@@ -11139,6 +11299,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 88.4,
+    "bas": 83.9,
+    "haut": 92.9,
     "sortie": "2026-03-31",
     "rang": 81,
     "prix_cle": "alibaba/qwen3.6-plus"
@@ -11148,6 +11310,8 @@
     "effort": "xhigh",
     "editeur": "Thinking Machines",
     "score": 88.3,
+    "bas": 84.5,
+    "haut": 92.1,
     "sortie": "2026-07-15",
     "rang": 82,
     "prix_cle": null
@@ -11157,6 +11321,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 88.2,
+    "bas": 84.4,
+    "haut": 92.0,
     "sortie": "2026-02-14",
     "rang": 83,
     "prix_cle": null
@@ -11166,6 +11332,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 88.1,
+    "bas": 84.3,
+    "haut": 91.9,
     "sortie": "2026-04-28",
     "rang": 84,
     "prix_cle": null
@@ -11175,6 +11343,8 @@
     "effort": "high",
     "editeur": "Mistral AI",
     "score": 88.1,
+    "bas": 84.3,
+    "haut": 91.9,
     "sortie": "2026-10-06",
     "rang": 85,
     "prix_cle": null
@@ -11184,6 +11354,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 88.0,
+    "bas": 84.2,
+    "haut": 91.8,
     "sortie": "2026-12-04",
     "rang": 86,
     "prix_cle": "alibaba/qwen4-35b-a3b"
@@ -11193,6 +11365,8 @@
     "effort": null,
     "editeur": "Moonshot",
     "score": 87.9,
+    "bas": 83.3,
+    "haut": 92.4,
     "sortie": "2026-06-12",
     "rang": 87,
     "prix_cle": "moonshotai/kimi-k2.7-code"
@@ -11202,6 +11376,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 87.9,
+    "bas": 83.3,
+    "haut": 92.4,
     "sortie": "2026-06-02",
     "rang": 88,
     "prix_cle": "alibaba/qwen3.7-plus"
@@ -11211,33 +11387,41 @@
     "effort": null,
     "editeur": "Z.ai (Zhipu AI)",
     "score": 87.8,
+    "bas": 83.2,
+    "haut": 92.4,
     "sortie": "2026-02-11",
     "rang": 89,
     "prix_cle": "zai/glm-5"
-   },
-   {
-    "nom": "fireworks/kimi-k2p5",
-    "effort": null,
-    "editeur": "Moonshot",
-    "score": 87.6,
-    "sortie": "2026-01-27",
-    "rang": 90,
-    "prix_cle": null
    },
    {
     "nom": "gpt-5.1-2025-11-13",
     "effort": "high",
     "editeur": "OpenAI",
     "score": 87.6,
+    "bas": 84.0,
+    "haut": 91.3,
     "sortie": "2025-11-13",
-    "rang": 91,
+    "rang": 90,
     "prix_cle": "openai/gpt-5.1"
+   },
+   {
+    "nom": "fireworks/kimi-k2p5",
+    "effort": null,
+    "editeur": "Moonshot",
+    "score": 87.6,
+    "bas": 83.9,
+    "haut": 91.3,
+    "sortie": "2026-01-27",
+    "rang": 91,
+    "prix_cle": null
    },
    {
     "nom": "claude-sonnet-4-6",
     "effort": "32K",
     "editeur": "Anthropic",
     "score": 87.4,
+    "bas": 83.4,
+    "haut": 91.3,
     "sortie": "2026-02-17",
     "rang": 92,
     "prix_cle": "anthropic/claude-sonnet-4-6"
@@ -11247,6 +11431,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 87.4,
+    "bas": 82.7,
+    "haut": 92.0,
     "sortie": "2026-04-20",
     "rang": 93,
     "prix_cle": null
@@ -11256,8 +11442,21 @@
     "effort": null,
     "editeur": "xAI",
     "score": 87.0,
+    "bas": 83.1,
+    "haut": 90.9,
     "sortie": "2025-07-09",
     "rang": 94,
+    "prix_cle": null
+   },
+   {
+    "nom": "inkling-2-mini",
+    "effort": "xhigh",
+    "editeur": "Thinking Machines",
+    "score": 86.9,
+    "bas": 83.1,
+    "haut": 90.8,
+    "sortie": "2026-11-20",
+    "rang": 95,
     "prix_cle": null
    },
    {
@@ -11265,24 +11464,19 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 86.9,
+    "bas": 82.2,
+    "haut": 91.6,
     "sortie": "2026-03-17",
-    "rang": 95,
-    "prix_cle": "openai/gpt-5.4-mini"
-   },
-   {
-    "nom": "inkling-2-mini",
-    "effort": "xhigh",
-    "editeur": "Thinking Machines",
-    "score": 86.9,
-    "sortie": "2026-11-20",
     "rang": 96,
-    "prix_cle": null
+    "prix_cle": "openai/gpt-5.4-mini"
    },
    {
     "nom": "gemma-4-31B-it-self-hosted",
     "effort": null,
     "editeur": "Google DeepMind",
     "score": 86.6,
+    "bas": 82.8,
+    "haut": 90.3,
     "sortie": "2026-04-02",
     "rang": 97,
     "prix_cle": null
@@ -11292,6 +11486,8 @@
     "effort": "none",
     "editeur": "Alibaba",
     "score": 86.4,
+    "bas": 81.6,
+    "haut": 91.2,
     "sortie": "2026-02-13",
     "rang": 98,
     "prix_cle": "alibaba/qwen3.5-397b-a17b"
@@ -11301,6 +11497,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 86.2,
+    "bas": 82.1,
+    "haut": 90.2,
     "sortie": "2025-08-07",
     "rang": 99,
     "prix_cle": null
@@ -11310,6 +11508,8 @@
     "effort": "32K",
     "editeur": "Anthropic",
     "score": 86.0,
+    "bas": 82.0,
+    "haut": 90.1,
     "sortie": "2025-11-24",
     "rang": 100,
     "prix_cle": "anthropic/claude-opus-4-5-20251101"
@@ -11330,6 +11530,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 95.1,
+    "bas": 92.6,
+    "haut": 97.6,
     "sortie": "2026-11-09",
     "rang": 1,
     "prix_cle": "anthropic/claude-fable-5-2"
@@ -11339,6 +11541,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 94.4,
+    "bas": 91.7,
+    "haut": 97.1,
     "sortie": "2026-12-11",
     "rang": 2,
     "prix_cle": "openai/gpt-6.3-astra"
@@ -11348,6 +11552,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 94.4,
+    "bas": 91.7,
+    "haut": 97.1,
     "sortie": "2026-12-21",
     "rang": 3,
     "prix_cle": null
@@ -11357,6 +11563,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 93.7,
+    "bas": 90.9,
+    "haut": 96.5,
     "sortie": "2026-09-03",
     "rang": 4,
     "prix_cle": "openai/gpt-6-astra"
@@ -11366,6 +11574,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 93.7,
+    "bas": 90.9,
+    "haut": 96.5,
     "sortie": "2026-09-29",
     "rang": 5,
     "prix_cle": "openai/gpt-6.1-sol"
@@ -11375,6 +11585,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 92.6,
+    "bas": 89.6,
+    "haut": 95.7,
     "sortie": "2026-11-17",
     "rang": 6,
     "prix_cle": "openai/gpt-6.2-astra"
@@ -11384,6 +11596,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 92.6,
+    "bas": 89.6,
+    "haut": 95.7,
     "sortie": "2026-11-17",
     "rang": 7,
     "prix_cle": "openai/gpt-6.2-sol"
@@ -11393,6 +11607,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 91.2,
+    "bas": 87.9,
+    "haut": 94.5,
     "sortie": "2026-09-22",
     "rang": 8,
     "prix_cle": "anthropic/claude-opus-5-5"
@@ -11402,6 +11618,8 @@
     "effort": "xhigh",
     "editeur": "Google DeepMind",
     "score": 91.2,
+    "bas": 87.9,
+    "haut": 94.5,
     "sortie": "2026-11-18",
     "rang": 9,
     "prix_cle": "google/gemini-4-neon"
@@ -11411,6 +11629,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 90.9,
+    "bas": 87.5,
+    "haut": 94.2,
     "sortie": "2026-10-26",
     "rang": 10,
     "prix_cle": "openai/gpt-6.1-terra"
@@ -11420,6 +11640,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 90.5,
+    "bas": 87.1,
+    "haut": 93.9,
     "sortie": "2026-11-10",
     "rang": 11,
     "prix_cle": "google/gemini-4-carbon"
@@ -11429,6 +11651,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 90.2,
+    "bas": 86.7,
+    "haut": 93.6,
     "sortie": "2026-09-01",
     "rang": 12,
     "prix_cle": "anthropic/claude-fable-5-1"
@@ -11438,6 +11662,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 89.8,
+    "bas": 86.3,
+    "haut": 93.3,
     "sortie": "2026-09-22",
     "rang": 13,
     "prix_cle": "openai/gpt-6-sol"
@@ -11447,6 +11673,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 89.1,
+    "bas": 85.5,
+    "haut": 92.7,
     "sortie": "2026-07-09",
     "rang": 14,
     "prix_cle": "openai/gpt-5.6-sol"
@@ -11456,6 +11684,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 88.8,
+    "bas": 85.1,
+    "haut": 92.4,
     "sortie": "2026-09-28",
     "rang": 15,
     "prix_cle": "anthropic/claude-sonnet-5-5"
@@ -11465,6 +11695,8 @@
     "effort": "xhigh",
     "editeur": "Google DeepMind",
     "score": 88.8,
+    "bas": 85.1,
+    "haut": 92.4,
     "sortie": "2026-12-18",
     "rang": 16,
     "prix_cle": "google/gemini-helium"
@@ -11474,6 +11706,8 @@
     "effort": "xhigh",
     "editeur": "Google DeepMind",
     "score": 88.1,
+    "bas": 84.3,
+    "haut": 91.8,
     "sortie": "2026-11-12",
     "rang": 17,
     "prix_cle": "google/gemini-4-hydrogen"
@@ -11483,6 +11717,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 87.7,
+    "bas": 83.9,
+    "haut": 91.5,
     "sortie": "2026-04-23",
     "rang": 18,
     "prix_cle": "openai/gpt-5.5-pro"
@@ -11492,6 +11728,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 87.0,
+    "bas": 83.1,
+    "haut": 90.9,
     "sortie": "2026-06-09",
     "rang": 19,
     "prix_cle": "anthropic/claude-fable-5"
@@ -11501,6 +11739,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 86.0,
+    "bas": 81.9,
+    "haut": 90.0,
     "sortie": "2026-10-13",
     "rang": 20,
     "prix_cle": "google/gemini-4-argon"
@@ -11510,6 +11750,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 86.0,
+    "bas": 81.9,
+    "haut": 90.0,
     "sortie": "2026-07-09",
     "rang": 21,
     "prix_cle": "openai/gpt-5.6-terra"
@@ -11519,6 +11761,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 85.6,
+    "bas": 81.5,
+    "haut": 89.7,
     "sortie": "2026-07-24",
     "rang": 22,
     "prix_cle": "anthropic/claude-opus-5"
@@ -11528,6 +11772,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 85.3,
+    "bas": 81.1,
+    "haut": 89.4,
     "sortie": "2026-04-23",
     "rang": 23,
     "prix_cle": "openai/gpt-5.5"
@@ -11537,6 +11783,8 @@
     "effort": "high",
     "editeur": "Tencent",
     "score": 83.2,
+    "bas": 78.8,
+    "haut": 87.5,
     "sortie": "2026-11-04",
     "rang": 24,
     "prix_cle": null
@@ -11546,6 +11794,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 82.5,
+    "bas": 78.0,
+    "haut": 86.9,
     "sortie": "2026-03-05",
     "rang": 25,
     "prix_cle": "openai/gpt-5.4-pro"
@@ -11555,6 +11805,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 82.1,
+    "bas": 77.6,
+    "haut": 86.6,
     "sortie": "2026-07-09",
     "rang": 26,
     "prix_cle": "openai/gpt-5.6-luna"
@@ -11564,6 +11816,8 @@
     "effort": "max",
     "editeur": "Mistral AI,Nvidia",
     "score": 82.1,
+    "bas": 77.6,
+    "haut": 86.6,
     "sortie": "2026-12-17",
     "rang": 27,
     "prix_cle": null
@@ -11573,6 +11827,8 @@
     "effort": "max",
     "editeur": "Meta AI",
     "score": 82.1,
+    "bas": 77.6,
+    "haut": 86.6,
     "sortie": "2026-10-12",
     "rang": 28,
     "prix_cle": "meta/muse-wonder-1.0"
@@ -11582,6 +11838,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 80.0,
+    "bas": 75.3,
+    "haut": 84.7,
     "sortie": "2026-05-28",
     "rang": 29,
     "prix_cle": "anthropic/claude-opus-4-8"
@@ -11591,6 +11849,8 @@
     "effort": "max",
     "editeur": "Meta AI",
     "score": 80.0,
+    "bas": 75.3,
+    "haut": 84.7,
     "sortie": "2026-12-08",
     "rang": 30,
     "prix_cle": "meta/muse-ember-1.1"
@@ -11600,6 +11860,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 78.9,
+    "bas": 74.2,
+    "haut": 83.7,
     "sortie": "2026-09-22",
     "rang": 31,
     "prix_cle": "openai/gpt-6-luna"
@@ -11609,6 +11871,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 78.6,
+    "bas": 73.8,
+    "haut": 83.4,
     "sortie": "2026-03-05",
     "rang": 32,
     "prix_cle": "openai/gpt-5.4"
@@ -11618,6 +11882,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 78.6,
+    "bas": 73.8,
+    "haut": 83.4,
     "sortie": "2026-11-16",
     "rang": 33,
     "prix_cle": "alibaba/qwen4-max"
@@ -11627,6 +11893,8 @@
     "effort": "max",
     "editeur": "Moonshot",
     "score": 78.2,
+    "bas": 73.4,
+    "haut": 83.0,
     "sortie": "2026-10-23",
     "rang": 34,
     "prix_cle": null
@@ -11636,6 +11904,8 @@
     "effort": "max",
     "editeur": "Mistral AI,Nvidia",
     "score": 77.5,
+    "bas": 72.7,
+    "haut": 82.4,
     "sortie": "2026-12-17",
     "rang": 35,
     "prix_cle": null
@@ -11645,6 +11915,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 75.1,
+    "bas": 70.1,
+    "haut": 80.1,
     "sortie": "2026-10-07",
     "rang": 36,
     "prix_cle": "anthropic/claude-haiku-5-5"
@@ -11654,6 +11926,8 @@
     "effort": "xhigh",
     "editeur": "Meta AI",
     "score": 74.7,
+    "bas": 69.7,
+    "haut": 79.8,
     "sortie": "2026-12-18",
     "rang": 37,
     "prix_cle": null
@@ -11663,6 +11937,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 74.7,
+    "bas": 69.7,
+    "haut": 79.8,
     "sortie": "2026-08-02",
     "rang": 38,
     "prix_cle": "alibaba/qwen3.8-max"
@@ -11672,6 +11948,8 @@
     "effort": "xhigh",
     "editeur": "Meta AI",
     "score": 74.4,
+    "bas": 69.3,
+    "haut": 79.5,
     "sortie": "2026-09-02",
     "rang": 39,
     "prix_cle": "meta/muse-spark-1.3"
@@ -11681,6 +11959,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 74.0,
+    "bas": 68.8,
+    "haut": 79.2,
     "sortie": "2025-12-11",
     "rang": 40,
     "prix_cle": "openai/gpt-5.2-pro"
@@ -11690,6 +11970,8 @@
     "effort": "max",
     "editeur": "Meta AI",
     "score": 72.6,
+    "bas": 67.4,
+    "haut": 77.8,
     "sortie": "2026-11-09",
     "rang": 41,
     "prix_cle": "meta/muse-ember-1.0"
@@ -11699,6 +11981,8 @@
     "effort": "max",
     "editeur": "Moonshot",
     "score": 72.2,
+    "bas": 67.0,
+    "haut": 77.4,
     "sortie": "2026-07-16",
     "rang": 42,
     "prix_cle": "moonshotai/kimi-k3"
@@ -11708,6 +11992,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 71.6,
+    "bas": 66.3,
+    "haut": 76.8,
     "sortie": "2026-08-13",
     "rang": 43,
     "prix_cle": "google/gemini-3.7-flash"
@@ -11717,6 +12003,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 71.2,
+    "bas": 66.0,
+    "haut": 76.5,
     "sortie": "2026-10-17",
     "rang": 44,
     "prix_cle": null
@@ -11726,6 +12014,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 70.2,
+    "bas": 64.9,
+    "haut": 75.5,
     "sortie": "2026-04-16",
     "rang": 45,
     "prix_cle": "anthropic/claude-opus-4-7"
@@ -11735,6 +12025,8 @@
     "effort": null,
     "editeur": "Amazon",
     "score": 69.8,
+    "bas": 64.5,
+    "haut": 75.2,
     "sortie": "2026-12-01",
     "rang": 46,
     "prix_cle": null
@@ -11744,6 +12036,8 @@
     "effort": "xhigh",
     "editeur": "Meta AI",
     "score": 69.8,
+    "bas": 64.5,
+    "haut": 75.2,
     "sortie": "2026-10-15",
     "rang": 47,
     "prix_cle": null
@@ -11753,6 +12047,8 @@
     "effort": "xhigh",
     "editeur": "Meta AI",
     "score": 68.8,
+    "bas": 63.4,
+    "haut": 74.2,
     "sortie": "2026-12-18",
     "rang": 48,
     "prix_cle": null
@@ -11762,6 +12058,8 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 68.8,
+    "bas": 63.4,
+    "haut": 74.2,
     "sortie": "2026-08-14",
     "rang": 49,
     "prix_cle": "zai/glm-5.3"
@@ -11771,17 +12069,32 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 68.4,
+    "bas": 63.0,
+    "haut": 73.8,
     "sortie": "2026-09-02",
     "rang": 50,
     "prix_cle": "google/gemini-3.8-flash"
+   },
+   {
+    "nom": "gpt-5.2-2025-12-11",
+    "effort": "xhigh",
+    "editeur": "OpenAI",
+    "score": 67.4,
+    "bas": 61.9,
+    "haut": 72.9,
+    "sortie": "2025-12-11",
+    "rang": 51,
+    "prix_cle": "openai/gpt-5.2"
    },
    {
     "nom": "deepseek-v4.1-flash",
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 67.4,
+    "bas": 61.9,
+    "haut": 72.8,
     "sortie": "2026-09-09",
-    "rang": 51,
+    "rang": 52,
     "prix_cle": null
    },
    {
@@ -11789,24 +12102,19 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 67.4,
+    "bas": 61.9,
+    "haut": 72.8,
     "sortie": "2026-11-23",
-    "rang": 52,
-    "prix_cle": "zai/glm-5.4"
-   },
-   {
-    "nom": "gpt-5.2-2025-12-11",
-    "effort": "xhigh",
-    "editeur": "OpenAI",
-    "score": 67.4,
-    "sortie": "2025-12-11",
     "rang": 53,
-    "prix_cle": "openai/gpt-5.2"
+    "prix_cle": "zai/glm-5.4"
    },
    {
     "nom": "claude-opus-4-6",
     "effort": "max",
     "editeur": "Anthropic",
     "score": 66.0,
+    "bas": 60.5,
+    "haut": 71.5,
     "sortie": "2026-02-05",
     "rang": 54,
     "prix_cle": "anthropic/claude-opus-4-6"
@@ -11816,6 +12124,8 @@
     "effort": "xhigh",
     "editeur": "xAI",
     "score": 66.0,
+    "bas": 60.5,
+    "haut": 71.5,
     "sortie": "2026-08-12",
     "rang": 55,
     "prix_cle": "xai/grok-4.6"
@@ -11825,6 +12135,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 65.6,
+    "bas": 60.1,
+    "haut": 71.1,
     "sortie": "2026-06-30",
     "rang": 56,
     "prix_cle": "anthropic/claude-sonnet-5"
@@ -11834,6 +12146,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 65.6,
+    "bas": 60.1,
+    "haut": 71.1,
     "sortie": "2026-09-01",
     "rang": 57,
     "prix_cle": null
@@ -11843,6 +12157,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 64.6,
+    "bas": 59.0,
+    "haut": 70.1,
     "sortie": "2026-08-13",
     "rang": 58,
     "prix_cle": null
@@ -11852,6 +12168,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 64.6,
+    "bas": 59.0,
+    "haut": 70.1,
     "sortie": "2026-05-19",
     "rang": 59,
     "prix_cle": "alibaba/qwen3.7-max"
@@ -11861,6 +12179,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 62.8,
+    "bas": 57.2,
+    "haut": 68.4,
     "sortie": "2026-05-19",
     "rang": 60,
     "prix_cle": "google/gemini-3.5-flash"
@@ -11870,6 +12190,8 @@
     "effort": null,
     "editeur": "Google DeepMind",
     "score": 59.6,
+    "bas": 53.9,
+    "haut": 65.4,
     "sortie": "2026-02-19",
     "rang": 61,
     "prix_cle": "google/gemini-3.1-pro-preview"
@@ -11879,6 +12201,8 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 59.2,
+    "bas": 53.4,
+    "haut": 65.0,
     "sortie": "2026-06-16",
     "rang": 62,
     "prix_cle": "zai/glm-5.2"
@@ -11888,6 +12212,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 58.9,
+    "bas": 53.2,
+    "haut": 64.7,
     "sortie": "2026-07-21",
     "rang": 63,
     "prix_cle": "google/gemini-3.6-flash"
@@ -11897,6 +12223,8 @@
     "effort": "high",
     "editeur": "Mistral AI",
     "score": 58.6,
+    "bas": 52.9,
+    "haut": 64.3,
     "sortie": "2026-10-06",
     "rang": 64,
     "prix_cle": null
@@ -11906,6 +12234,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 57.5,
+    "bas": 51.8,
+    "haut": 63.3,
     "sortie": "2026-07-31",
     "rang": 65,
     "prix_cle": null
@@ -11915,6 +12245,8 @@
     "effort": "high",
     "editeur": "xAI",
     "score": 57.2,
+    "bas": 51.4,
+    "haut": 62.9,
     "sortie": "2026-07-08",
     "rang": 66,
     "prix_cle": "xai/grok-4.5"
@@ -11924,6 +12256,8 @@
     "effort": null,
     "editeur": "Moonshot",
     "score": 57.2,
+    "bas": 51.4,
+    "haut": 62.9,
     "sortie": "2026-04-20",
     "rang": 67,
     "prix_cle": "moonshotai/kimi-k2.6"
@@ -11933,6 +12267,8 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 55.8,
+    "bas": 50.0,
+    "haut": 61.6,
     "sortie": "2026-08-20",
     "rang": 68,
     "prix_cle": "zai/glm-5.3-flash"
@@ -11942,6 +12278,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 55.8,
+    "bas": 50.0,
+    "haut": 61.6,
     "sortie": "2025-10-07",
     "rang": 69,
     "prix_cle": null
@@ -11951,6 +12289,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 55.4,
+    "bas": 49.7,
+    "haut": 61.2,
     "sortie": "2025-08-07",
     "rang": 70,
     "prix_cle": null
@@ -11960,6 +12300,8 @@
     "effort": null,
     "editeur": "Moonshot",
     "score": 54.0,
+    "bas": 48.2,
+    "haut": 59.8,
     "sortie": "2026-06-12",
     "rang": 71,
     "prix_cle": "moonshotai/kimi-k2.7-code"
@@ -11969,6 +12311,8 @@
     "effort": "xhigh",
     "editeur": "xAI",
     "score": 53.0,
+    "bas": 47.2,
+    "haut": 58.8,
     "sortie": "2026-09-21",
     "rang": 72,
     "prix_cle": "xai/grok-4.7"
@@ -11978,6 +12322,8 @@
     "effort": null,
     "editeur": "Google DeepMind",
     "score": 51.2,
+    "bas": 45.4,
+    "haut": 57.0,
     "sortie": "2025-12-17",
     "rang": 73,
     "prix_cle": "google/gemini-3-flash-preview"
@@ -11987,6 +12333,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 51.2,
+    "bas": 45.4,
+    "haut": 57.0,
     "sortie": "2026-03-17",
     "rang": 74,
     "prix_cle": "openai/gpt-5.4-mini"
@@ -11996,6 +12344,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 49.5,
+    "bas": 43.7,
+    "haut": 55.3,
     "sortie": "2026-12-04",
     "rang": 75,
     "prix_cle": "alibaba/qwen4-35b-a3b"
@@ -12005,6 +12355,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 46.7,
+    "bas": 40.9,
+    "haut": 52.5,
     "sortie": "2025-08-07",
     "rang": 76,
     "prix_cle": null
@@ -12014,6 +12366,8 @@
     "effort": "xhigh",
     "editeur": "Thinking Machines",
     "score": 46.3,
+    "bas": 40.5,
+    "haut": 52.1,
     "sortie": "2026-07-15",
     "rang": 77,
     "prix_cle": null
@@ -12023,6 +12377,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 45.3,
+    "bas": 39.5,
+    "haut": 51.1,
     "sortie": "2026-04-24",
     "rang": 78,
     "prix_cle": "deepseek/deepseek-v4-pro"
@@ -12032,6 +12388,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 44.9,
+    "bas": 39.1,
+    "haut": 50.7,
     "sortie": "2026-03-17",
     "rang": 79,
     "prix_cle": "openai/gpt-5.4-nano"
@@ -12041,6 +12399,8 @@
     "effort": null,
     "editeur": "xAI",
     "score": 44.9,
+    "bas": 39.1,
+    "haut": 50.7,
     "sortie": "2026-02-17",
     "rang": 80,
     "prix_cle": "xai/grok-4.20-0309-reasoning"
@@ -12050,6 +12410,8 @@
     "effort": "high",
     "editeur": "xAI",
     "score": 42.8,
+    "bas": 37.1,
+    "haut": 48.6,
     "sortie": "2026-04-17",
     "rang": 81,
     "prix_cle": "xai/grok-4.3"
@@ -12059,6 +12421,8 @@
     "effort": "xhigh",
     "editeur": "Thinking Machines",
     "score": 41.1,
+    "bas": 35.3,
+    "haut": 46.8,
     "sortie": "2026-11-20",
     "rang": 82,
     "prix_cle": null
@@ -12068,6 +12432,8 @@
     "effort": null,
     "editeur": "Google DeepMind",
     "score": 40.0,
+    "bas": 34.3,
+    "haut": 45.7,
     "sortie": "2026-04-02",
     "rang": 83,
     "prix_cle": null
@@ -12077,6 +12443,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 38.2,
+    "bas": 32.6,
+    "haut": 43.9,
     "sortie": "2026-03-31",
     "rang": 84,
     "prix_cle": "alibaba/qwen3.6-plus"
@@ -12086,6 +12454,8 @@
     "effort": null,
     "editeur": "Z.ai (Zhipu AI)",
     "score": 36.8,
+    "bas": 31.2,
+    "haut": 42.5,
     "sortie": "2026-04-07",
     "rang": 85,
     "prix_cle": "zai/glm-5.1"
@@ -12095,6 +12465,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 36.1,
+    "bas": 30.6,
+    "haut": 41.7,
     "sortie": "2025-04-16",
     "rang": 86,
     "prix_cle": null
@@ -12104,6 +12476,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 35.1,
+    "bas": 29.5,
+    "haut": 40.6,
     "sortie": "2026-04-22",
     "rang": 87,
     "prix_cle": "alibaba/qwen3.6-27b"
@@ -12113,6 +12487,8 @@
     "effort": "32K",
     "editeur": "Anthropic",
     "score": 34.4,
+    "bas": 28.9,
+    "haut": 39.9,
     "sortie": "2025-11-24",
     "rang": 88,
     "prix_cle": "anthropic/claude-opus-4-5-20251101"
@@ -12122,6 +12498,8 @@
     "effort": "none",
     "editeur": "Alibaba",
     "score": 34.4,
+    "bas": 28.9,
+    "haut": 39.9,
     "sortie": "2026-06-02",
     "rang": 89,
     "prix_cle": "alibaba/qwen3.7-plus"
@@ -12131,6 +12509,8 @@
     "effort": "xhigh",
     "editeur": "Thinking Machines",
     "score": 33.3,
+    "bas": 27.9,
+    "haut": 38.8,
     "sortie": "2026-07-15",
     "rang": 90,
     "prix_cle": null
@@ -12140,6 +12520,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 33.3,
+    "bas": 27.9,
+    "haut": 38.8,
     "sortie": "2025-04-16",
     "rang": 91,
     "prix_cle": null
@@ -12149,6 +12531,8 @@
     "effort": "none",
     "editeur": "Alibaba",
     "score": 31.2,
+    "bas": 25.8,
+    "haut": 36.6,
     "sortie": "2026-02-13",
     "rang": 92,
     "prix_cle": "alibaba/qwen3.5-397b-a17b"
@@ -12158,6 +12542,8 @@
     "effort": null,
     "editeur": "Google DeepMind",
     "score": 30.9,
+    "bas": 25.5,
+    "haut": 36.3,
     "sortie": "2026-06-05",
     "rang": 93,
     "prix_cle": null
@@ -12167,6 +12553,8 @@
     "effort": "high",
     "editeur": "Google",
     "score": 27.7,
+    "bas": 22.5,
+    "haut": 32.9,
     "sortie": "2026-03-03",
     "rang": 94,
     "prix_cle": "google/gemini-3.1-flash-lite"
@@ -12176,6 +12564,8 @@
     "effort": null,
     "editeur": "OpenAI",
     "score": 26.3,
+    "bas": 21.2,
+    "haut": 31.4,
     "sortie": "2026-05-05",
     "rang": 95,
     "prix_cle": null
@@ -12185,6 +12575,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 26.0,
+    "bas": 20.9,
+    "haut": 31.1,
     "sortie": "2026-07-21",
     "rang": 96,
     "prix_cle": "google/gemini-3.5-flash-lite"
@@ -12194,6 +12586,8 @@
     "effort": null,
     "editeur": "Google DeepMind",
     "score": 24.6,
+    "bas": 19.6,
+    "haut": 29.6,
     "sortie": "2025-06-17",
     "rang": 97,
     "prix_cle": "google/gemini-2.5-pro"
@@ -12203,6 +12597,8 @@
     "effort": "32K",
     "editeur": "Anthropic",
     "score": 23.9,
+    "bas": 18.9,
+    "haut": 28.8,
     "sortie": "2025-09-29",
     "rang": 98,
     "prix_cle": null
@@ -12212,6 +12608,8 @@
     "effort": "none",
     "editeur": "Alibaba",
     "score": 22.5,
+    "bas": 17.6,
+    "haut": 27.3,
     "sortie": "2026-04-27",
     "rang": 99,
     "prix_cle": "alibaba/qwen3.6-flash"
@@ -12221,6 +12619,8 @@
     "effort": "none",
     "editeur": "Alibaba",
     "score": 20.4,
+    "bas": 15.7,
+    "haut": 25.0,
     "sortie": "2026-04-14",
     "rang": 100,
     "prix_cle": "alibaba/qwen3.6-35b-a3b"
@@ -12241,6 +12641,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 94.0,
+    "bas": 92.5,
+    "haut": 95.5,
     "sortie": "2026-11-09",
     "rang": 1,
     "prix_cle": "anthropic/claude-fable-5-2"
@@ -12250,6 +12652,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 89.1,
+    "bas": 87.2,
+    "haut": 91.0,
     "sortie": "2026-12-21",
     "rang": 2,
     "prix_cle": "anthropic/claude-opus-5-6"
@@ -12259,6 +12663,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 78.9,
+    "bas": 76.4,
+    "haut": 81.4,
     "sortie": "2026-12-21",
     "rang": 3,
     "prix_cle": null
@@ -12268,6 +12674,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 78.5,
+    "bas": 76.0,
+    "haut": 81.0,
     "sortie": "2026-11-17",
     "rang": 4,
     "prix_cle": "openai/gpt-6.2-astra"
@@ -12277,6 +12685,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 77.7,
+    "bas": 75.1,
+    "haut": 80.3,
     "sortie": "2026-11-10",
     "rang": 5,
     "prix_cle": "google/gemini-4-carbon"
@@ -12286,6 +12696,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 76.4,
+    "bas": 73.8,
+    "haut": 79.0,
     "sortie": "2026-12-11",
     "rang": 6,
     "prix_cle": "openai/gpt-6.3-astra"
@@ -12295,6 +12707,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 76.0,
+    "bas": 73.4,
+    "haut": 78.6,
     "sortie": "2026-10-13",
     "rang": 7,
     "prix_cle": "google/gemini-4-argon"
@@ -12304,6 +12718,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 75.6,
+    "bas": 72.9,
+    "haut": 78.3,
     "sortie": "2026-09-03",
     "rang": 8,
     "prix_cle": "openai/gpt-6-astra"
@@ -12313,6 +12729,8 @@
     "effort": "xhigh",
     "editeur": "Google DeepMind",
     "score": 75.2,
+    "bas": 72.5,
+    "haut": 77.9,
     "sortie": "2026-11-18",
     "rang": 9,
     "prix_cle": "google/gemini-4-neon"
@@ -12322,6 +12740,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 73.9,
+    "bas": 71.2,
+    "haut": 76.6,
     "sortie": "2026-09-29",
     "rang": 10,
     "prix_cle": "openai/gpt-6.1-sol"
@@ -12331,6 +12751,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 73.5,
+    "bas": 70.8,
+    "haut": 76.2,
     "sortie": "2026-02-19",
     "rang": 11,
     "prix_cle": "google/gemini-3.1-pro-preview"
@@ -12340,6 +12762,8 @@
     "effort": "xhigh",
     "editeur": "Google DeepMind",
     "score": 72.7,
+    "bas": 69.9,
+    "haut": 75.5,
     "sortie": "2026-12-18",
     "rang": 12,
     "prix_cle": "google/gemini-helium"
@@ -12349,6 +12773,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 72.4,
+    "bas": 69.6,
+    "haut": 75.2,
     "sortie": "2026-12-21",
     "rang": 13,
     "prix_cle": "anthropic/claude-sonnet-5-6"
@@ -12358,6 +12784,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 72.2,
+    "bas": 69.4,
+    "haut": 75.0,
     "sortie": "2026-09-22",
     "rang": 14,
     "prix_cle": "anthropic/claude-opus-5-5"
@@ -12367,6 +12795,8 @@
     "effort": "xhigh",
     "editeur": "Google DeepMind",
     "score": 70.9,
+    "bas": 68.1,
+    "haut": 73.7,
     "sortie": "2026-11-12",
     "rang": 15,
     "prix_cle": "google/gemini-4-hydrogen"
@@ -12376,6 +12806,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 70.8,
+    "bas": 68.0,
+    "haut": 73.6,
     "sortie": "2026-09-01",
     "rang": 16,
     "prix_cle": "anthropic/claude-fable-5-1"
@@ -12385,6 +12817,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 70.8,
+    "bas": 68.0,
+    "haut": 73.6,
     "sortie": "2026-11-17",
     "rang": 17,
     "prix_cle": "openai/gpt-6.2-sol"
@@ -12394,6 +12828,8 @@
     "effort": "xhigh",
     "editeur": "Anthropic",
     "score": 70.7,
+    "bas": 67.9,
+    "haut": 73.5,
     "sortie": "2026-06-09",
     "rang": 18,
     "prix_cle": "anthropic/claude-fable-5"
@@ -12403,6 +12839,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 69.7,
+    "bas": 66.9,
+    "haut": 72.5,
     "sortie": "2026-09-02",
     "rang": 19,
     "prix_cle": "google/gemini-3.8-flash"
@@ -12412,6 +12850,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 69.7,
+    "bas": 66.9,
+    "haut": 72.5,
     "sortie": "2026-07-09",
     "rang": 20,
     "prix_cle": "openai/gpt-5.6-sol"
@@ -12421,6 +12861,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 69.2,
+    "bas": 66.3,
+    "haut": 72.1,
     "sortie": "2026-08-13",
     "rang": 21,
     "prix_cle": "google/gemini-3.7-flash"
@@ -12430,6 +12872,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 66.8,
+    "bas": 63.9,
+    "haut": 69.7,
     "sortie": "2025-12-17",
     "rang": 22,
     "prix_cle": "google/gemini-3-flash-preview"
@@ -12439,6 +12883,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 66.2,
+    "bas": 63.3,
+    "haut": 69.1,
     "sortie": "2026-05-19",
     "rang": 23,
     "prix_cle": "google/gemini-3.5-flash"
@@ -12448,6 +12894,8 @@
     "effort": "high",
     "editeur": "Google DeepMind",
     "score": 66.2,
+    "bas": 63.3,
+    "haut": 69.1,
     "sortie": "2026-07-21",
     "rang": 24,
     "prix_cle": "google/gemini-3.6-flash"
@@ -12457,6 +12905,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 63.0,
+    "bas": 60.0,
+    "haut": 66.0,
     "sortie": "2026-04-23",
     "rang": 25,
     "prix_cle": "openai/gpt-5.5"
@@ -12466,6 +12916,8 @@
     "effort": "max",
     "editeur": "Moonshot",
     "score": 62.2,
+    "bas": 59.2,
+    "haut": 65.2,
     "sortie": "2026-10-23",
     "rang": 26,
     "prix_cle": null
@@ -12475,6 +12927,8 @@
     "effort": "high",
     "editeur": "Tencent",
     "score": 61.3,
+    "bas": 58.3,
+    "haut": 64.3,
     "sortie": "2026-11-04",
     "rang": 27,
     "prix_cle": null
@@ -12484,6 +12938,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 60.7,
+    "bas": 57.7,
+    "haut": 63.7,
     "sortie": "2026-09-22",
     "rang": 28,
     "prix_cle": "openai/gpt-6-sol"
@@ -12493,6 +12949,8 @@
     "effort": "xhigh",
     "editeur": "Meta AI",
     "score": 60.3,
+    "bas": 57.3,
+    "haut": 63.3,
     "sortie": "2026-08-05",
     "rang": 29,
     "prix_cle": "meta/muse-spark-1.2"
@@ -12502,6 +12960,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 59.9,
+    "bas": 56.9,
+    "haut": 62.9,
     "sortie": "2026-07-24",
     "rang": 30,
     "prix_cle": "anthropic/claude-opus-5"
@@ -12511,6 +12971,8 @@
     "effort": null,
     "editeur": "Meta AI",
     "score": 57.8,
+    "bas": 54.7,
+    "haut": 60.9,
     "sortie": "2026-07-09",
     "rang": 31,
     "prix_cle": "meta/muse-spark-1.1"
@@ -12520,6 +12982,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 57.3,
+    "bas": 54.2,
+    "haut": 60.4,
     "sortie": "2026-10-26",
     "rang": 32,
     "prix_cle": "openai/gpt-6.1-terra"
@@ -12529,6 +12993,8 @@
     "effort": "xhigh",
     "editeur": "Meta AI",
     "score": 56.6,
+    "bas": 53.5,
+    "haut": 59.7,
     "sortie": "2026-10-15",
     "rang": 33,
     "prix_cle": null
@@ -12538,6 +13004,8 @@
     "effort": "xhigh",
     "editeur": "xAI",
     "score": 56.0,
+    "bas": 52.9,
+    "haut": 59.1,
     "sortie": "2026-09-21",
     "rang": 34,
     "prix_cle": "xai/grok-4.7"
@@ -12547,6 +13015,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 55.8,
+    "bas": 52.7,
+    "haut": 58.9,
     "sortie": "2026-05-19",
     "rang": 35,
     "prix_cle": "alibaba/qwen3.7-max"
@@ -12556,6 +13026,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 54.1,
+    "bas": 51.0,
+    "haut": 57.2,
     "sortie": "2026-11-16",
     "rang": 36,
     "prix_cle": "alibaba/qwen4-max"
@@ -12565,6 +13037,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 53.0,
+    "bas": 49.9,
+    "haut": 56.1,
     "sortie": "2026-05-28",
     "rang": 37,
     "prix_cle": "anthropic/claude-opus-4-8"
@@ -12574,6 +13048,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 52.9,
+    "bas": 49.8,
+    "haut": 56.0,
     "sortie": "2026-08-13",
     "rang": 38,
     "prix_cle": null
@@ -12583,6 +13059,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 52.0,
+    "bas": 48.9,
+    "haut": 55.1,
     "sortie": "2026-04-20",
     "rang": 39,
     "prix_cle": null
@@ -12592,6 +13070,8 @@
     "effort": "xhigh",
     "editeur": "Anthropic",
     "score": 51.7,
+    "bas": 48.6,
+    "haut": 54.8,
     "sortie": "2026-04-16",
     "rang": 40,
     "prix_cle": "anthropic/claude-opus-4-7"
@@ -12601,6 +13081,8 @@
     "effort": "max",
     "editeur": "Moonshot",
     "score": 50.6,
+    "bas": 47.5,
+    "haut": 53.7,
     "sortie": "2026-07-16",
     "rang": 41,
     "prix_cle": "moonshotai/kimi-k3"
@@ -12610,6 +13092,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 50.1,
+    "bas": 47.0,
+    "haut": 53.2,
     "sortie": "2025-08-07",
     "rang": 42,
     "prix_cle": null
@@ -12619,6 +13103,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 49.4,
+    "bas": 46.3,
+    "haut": 52.5,
     "sortie": "2025-04-16",
     "rang": 43,
     "prix_cle": null
@@ -12628,6 +13114,8 @@
     "effort": "high",
     "editeur": "xAI",
     "score": 49.3,
+    "bas": 46.2,
+    "haut": 52.4,
     "sortie": "2026-08-12",
     "rang": 44,
     "prix_cle": "xai/grok-4.6"
@@ -12637,6 +13125,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 48.7,
+    "bas": 45.6,
+    "haut": 51.8,
     "sortie": "2025-09-24",
     "rang": 45,
     "prix_cle": null
@@ -12646,6 +13136,8 @@
     "effort": "high",
     "editeur": "xAI",
     "score": 48.3,
+    "bas": 45.2,
+    "haut": 51.4,
     "sortie": "2026-07-08",
     "rang": 46,
     "prix_cle": "xai/grok-4.5"
@@ -12655,6 +13147,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 48.0,
+    "bas": 44.9,
+    "haut": 51.1,
     "sortie": "2025-11-13",
     "rang": 47,
     "prix_cle": "openai/gpt-5.1"
@@ -12664,6 +13158,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 47.3,
+    "bas": 44.2,
+    "haut": 50.4,
     "sortie": "2026-09-01",
     "rang": 48,
     "prix_cle": null
@@ -12673,6 +13169,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 47.0,
+    "bas": 43.9,
+    "haut": 50.1,
     "sortie": "2026-02-05",
     "rang": 49,
     "prix_cle": "anthropic/claude-opus-4-6"
@@ -12682,6 +13180,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 47.0,
+    "bas": 43.9,
+    "haut": 50.1,
     "sortie": "2026-04-24",
     "rang": 50,
     "prix_cle": "deepseek/deepseek-v4-pro"
@@ -12691,6 +13191,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 46.5,
+    "bas": 43.4,
+    "haut": 49.6,
     "sortie": "2026-09-28",
     "rang": 51,
     "prix_cle": "anthropic/claude-sonnet-5-5"
@@ -12700,6 +13202,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 46.3,
+    "bas": 43.2,
+    "haut": 49.4,
     "sortie": "2026-03-05",
     "rang": 52,
     "prix_cle": "openai/gpt-5.4-pro"
@@ -12709,6 +13213,8 @@
     "effort": "xhigh",
     "editeur": "Alibaba",
     "score": 45.8,
+    "bas": 42.7,
+    "haut": 48.9,
     "sortie": "2026-08-02",
     "rang": 53,
     "prix_cle": "alibaba/qwen3.8-max"
@@ -12718,6 +13224,8 @@
     "effort": "32K",
     "editeur": "Anthropic",
     "score": 45.7,
+    "bas": 42.6,
+    "haut": 48.8,
     "sortie": "2025-11-24",
     "rang": 54,
     "prix_cle": "anthropic/claude-opus-4-5-20251101"
@@ -12727,6 +13235,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 45.1,
+    "bas": 42.0,
+    "haut": 48.2,
     "sortie": "2026-03-05",
     "rang": 55,
     "prix_cle": "openai/gpt-5.4"
@@ -12736,6 +13246,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 44.7,
+    "bas": 41.6,
+    "haut": 47.8,
     "sortie": "2026-06-23",
     "rang": 56,
     "prix_cle": null
@@ -12745,6 +13257,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 44.1,
+    "bas": 41.1,
+    "haut": 47.2,
     "sortie": "2026-03-31",
     "rang": 57,
     "prix_cle": "alibaba/qwen3.6-plus"
@@ -12754,6 +13268,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 43.2,
+    "bas": 40.1,
+    "haut": 46.3,
     "sortie": "2026-07-09",
     "rang": 58,
     "prix_cle": "openai/gpt-5.6-terra"
@@ -12763,6 +13279,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 42.9,
+    "bas": 39.8,
+    "haut": 46.0,
     "sortie": "2026-09-09",
     "rang": 59,
     "prix_cle": null
@@ -12772,6 +13290,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 42.5,
+    "bas": 39.4,
+    "haut": 45.6,
     "sortie": "2026-10-17",
     "rang": 60,
     "prix_cle": null
@@ -12781,6 +13301,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 41.9,
+    "bas": 38.8,
+    "haut": 45.0,
     "sortie": "2026-11-02",
     "rang": 61,
     "prix_cle": null
@@ -12790,6 +13312,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 41.4,
+    "bas": 38.3,
+    "haut": 44.5,
     "sortie": "2026-09-22",
     "rang": 62,
     "prix_cle": "openai/gpt-6-luna"
@@ -12799,6 +13323,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 41.1,
+    "bas": 38.0,
+    "haut": 44.2,
     "sortie": "2024-12-17",
     "rang": 63,
     "prix_cle": null
@@ -12808,6 +13334,8 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 41.0,
+    "bas": 38.0,
+    "haut": 44.0,
     "sortie": "2026-08-14",
     "rang": 64,
     "prix_cle": "zai/glm-5.3"
@@ -12817,6 +13345,8 @@
     "effort": "max",
     "editeur": "OpenAI",
     "score": 41.0,
+    "bas": 38.0,
+    "haut": 44.0,
     "sortie": "2026-07-09",
     "rang": 65,
     "prix_cle": "openai/gpt-5.6-luna"
@@ -12826,6 +13356,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 40.4,
+    "bas": 37.4,
+    "haut": 43.5,
     "sortie": "2025-07-25",
     "rang": 66,
     "prix_cle": null
@@ -12835,6 +13367,8 @@
     "effort": "xhigh",
     "editeur": "Thinking Machines",
     "score": 40.3,
+    "bas": 37.3,
+    "haut": 43.3,
     "sortie": "2026-07-15",
     "rang": 67,
     "prix_cle": null
@@ -12844,6 +13378,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 39.4,
+    "bas": 36.4,
+    "haut": 42.4,
     "sortie": "2026-02-14",
     "rang": 68,
     "prix_cle": null
@@ -12853,6 +13389,8 @@
     "effort": null,
     "editeur": "Amazon",
     "score": 39.3,
+    "bas": 36.3,
+    "haut": 42.3,
     "sortie": "2026-12-01",
     "rang": 69,
     "prix_cle": null
@@ -12862,6 +13400,8 @@
     "effort": "xhigh",
     "editeur": "OpenAI",
     "score": 37.1,
+    "bas": 34.1,
+    "haut": 40.1,
     "sortie": "2025-12-11",
     "rang": 70,
     "prix_cle": "openai/gpt-5.2"
@@ -12871,6 +13411,8 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 37.0,
+    "bas": 34.0,
+    "haut": 40.0,
     "sortie": "2026-11-23",
     "rang": 71,
     "prix_cle": "zai/glm-5.4"
@@ -12880,6 +13422,8 @@
     "effort": null,
     "editeur": "Moonshot",
     "score": 36.5,
+    "bas": 33.5,
+    "haut": 39.5,
     "sortie": "2026-06-12",
     "rang": 72,
     "prix_cle": "moonshotai/kimi-k2.7-code"
@@ -12889,6 +13433,8 @@
     "effort": "high",
     "editeur": "Anthropic",
     "score": 35.5,
+    "bas": 32.5,
+    "haut": 38.5,
     "sortie": "2026-02-17",
     "rang": 73,
     "prix_cle": "anthropic/claude-sonnet-4-6"
@@ -12898,6 +13444,8 @@
     "effort": null,
     "editeur": "Moonshot",
     "score": 34.9,
+    "bas": 31.9,
+    "haut": 37.9,
     "sortie": "2026-04-20",
     "rang": 74,
     "prix_cle": "moonshotai/kimi-k2.6"
@@ -12907,6 +13455,8 @@
     "effort": null,
     "editeur": "Moonshot",
     "score": 34.3,
+    "bas": 31.4,
+    "haut": 37.2,
     "sortie": "2026-01-27",
     "rang": 75,
     "prix_cle": null
@@ -12916,6 +13466,8 @@
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
     "score": 34.2,
+    "bas": 31.3,
+    "haut": 37.1,
     "sortie": "2026-06-16",
     "rang": 76,
     "prix_cle": "zai/glm-5.2"
@@ -12925,6 +13477,8 @@
     "effort": null,
     "editeur": "Z.ai (Zhipu AI)",
     "score": 34.0,
+    "bas": 31.1,
+    "haut": 36.9,
     "sortie": "2026-04-07",
     "rang": 77,
     "prix_cle": "zai/glm-5.1"
@@ -12934,6 +13488,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 33.7,
+    "bas": 30.8,
+    "haut": 36.6,
     "sortie": "2026-06-30",
     "rang": 78,
     "prix_cle": "anthropic/claude-sonnet-5"
@@ -12943,6 +13499,8 @@
     "effort": "max",
     "editeur": "DeepSeek",
     "score": 33.6,
+    "bas": 30.7,
+    "haut": 36.6,
     "sortie": "2026-07-31",
     "rang": 79,
     "prix_cle": null
@@ -12952,6 +13510,8 @@
     "effort": "high",
     "editeur": "xAI",
     "score": 33.2,
+    "bas": 30.3,
+    "haut": 36.1,
     "sortie": "2026-04-17",
     "rang": 80,
     "prix_cle": "xai/grok-4.3"
@@ -12961,6 +13521,8 @@
     "effort": null,
     "editeur": "Z.ai (Zhipu AI)",
     "score": 32.2,
+    "bas": 29.3,
+    "haut": 35.1,
     "sortie": "2025-12-22",
     "rang": 81,
     "prix_cle": "zai/glm-4.7"
@@ -12970,6 +13532,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 31.5,
+    "bas": 28.6,
+    "haut": 34.4,
     "sortie": "2026-04-28",
     "rang": 82,
     "prix_cle": null
@@ -12979,6 +13543,8 @@
     "effort": null,
     "editeur": "OpenAI",
     "score": 31.1,
+    "bas": 28.2,
+    "haut": 34.0,
     "sortie": "2025-04-14",
     "rang": 83,
     "prix_cle": "openai/gpt-4.1"
@@ -12988,6 +13554,8 @@
     "effort": "59K",
     "editeur": "Anthropic",
     "score": 30.7,
+    "bas": 27.8,
+    "haut": 33.6,
     "sortie": "2025-09-29",
     "rang": 84,
     "prix_cle": null
@@ -12997,6 +13565,8 @@
     "effort": null,
     "editeur": "xAI",
     "score": 30.2,
+    "bas": 27.4,
+    "haut": 33.0,
     "sortie": "2026-02-17",
     "rang": 85,
     "prix_cle": "xai/grok-4.20-0309-reasoning"
@@ -13006,6 +13576,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 29.7,
+    "bas": 26.9,
+    "haut": 32.5,
     "sortie": "2026-06-23",
     "rang": 86,
     "prix_cle": null
@@ -13015,6 +13587,8 @@
     "effort": "max",
     "editeur": "Mistral AI,Nvidia",
     "score": 29.6,
+    "bas": 26.8,
+    "haut": 32.4,
     "sortie": "2026-12-17",
     "rang": 87,
     "prix_cle": null
@@ -13024,6 +13598,8 @@
     "effort": "max",
     "editeur": "Meta AI",
     "score": 29.6,
+    "bas": 26.8,
+    "haut": 32.4,
     "sortie": "2026-12-08",
     "rang": 88,
     "prix_cle": "meta/muse-ember-1.1"
@@ -13033,6 +13609,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 29.4,
+    "bas": 26.6,
+    "haut": 32.2,
     "sortie": "2026-03-17",
     "rang": 89,
     "prix_cle": "openai/gpt-5.4-mini"
@@ -13042,6 +13620,8 @@
     "effort": null,
     "editeur": "OpenAI",
     "score": 26.0,
+    "bas": 23.3,
+    "haut": 28.7,
     "sortie": "2024-08-06",
     "rang": 90,
     "prix_cle": "openai/gpt-4o-2024-08-06"
@@ -13051,6 +13631,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 25.4,
+    "bas": 22.7,
+    "haut": 28.1,
     "sortie": "2026-02-16",
     "rang": 91,
     "prix_cle": "alibaba/qwen3.5-plus"
@@ -13060,6 +13642,8 @@
     "effort": "max",
     "editeur": "Anthropic",
     "score": 23.8,
+    "bas": 21.2,
+    "haut": 26.4,
     "sortie": "2026-10-07",
     "rang": 92,
     "prix_cle": "anthropic/claude-haiku-5-5"
@@ -13069,6 +13653,8 @@
     "effort": "high",
     "editeur": "Mistral AI",
     "score": 22.4,
+    "bas": 19.8,
+    "haut": 25.0,
     "sortie": "2026-10-29",
     "rang": 93,
     "prix_cle": null
@@ -13078,6 +13664,8 @@
     "effort": "high",
     "editeur": "OpenAI",
     "score": 21.6,
+    "bas": 19.0,
+    "haut": 24.2,
     "sortie": "2025-08-07",
     "rang": 94,
     "prix_cle": null
@@ -13087,6 +13675,8 @@
     "effort": "high",
     "editeur": "ByteDance",
     "score": 20.8,
+    "bas": 18.3,
+    "haut": 23.3,
     "sortie": "2025-12-18",
     "rang": 95,
     "prix_cle": null
@@ -13096,6 +13686,8 @@
     "effort": null,
     "editeur": "Alibaba",
     "score": 20.3,
+    "bas": 17.8,
+    "haut": 22.8,
     "sortie": "2026-02-25",
     "rang": 96,
     "prix_cle": "alibaba/qwen3.5-flash"
@@ -13105,6 +13697,8 @@
     "effort": "high",
     "editeur": "Mistral AI",
     "score": 20.0,
+    "bas": 17.5,
+    "haut": 22.5,
     "sortie": "2026-10-06",
     "rang": 97,
     "prix_cle": null
@@ -13114,6 +13708,8 @@
     "effort": "low",
     "editeur": "OpenAI",
     "score": 19.6,
+    "bas": 17.1,
+    "haut": 22.1,
     "sortie": "2025-04-16",
     "rang": 98,
     "prix_cle": null
@@ -13123,6 +13719,8 @@
     "effort": "xhigh",
     "editeur": "Thinking Machines",
     "score": 19.1,
+    "bas": 16.7,
+    "haut": 21.5,
     "sortie": "2026-07-15",
     "rang": 99,
     "prix_cle": null
@@ -13132,6 +13730,8 @@
     "effort": null,
     "editeur": "ByteDance",
     "score": 17.4,
+    "bas": 15.0,
+    "haut": 19.8,
     "sortie": "2025-06-11",
     "rang": 100,
     "prix_cle": null

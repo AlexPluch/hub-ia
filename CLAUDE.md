@@ -6,18 +6,22 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `make test` : tests hors ligne (aucune requête réseau).
 - `make simuler` : collecte complète sans rien écrire (`--dry-run`).
 - `make collecter` : collecte et écriture dans `donnees/`. Code 1 si une source a échoué ; ses anciennes données sont conservées.
+- `make site` : génère `docs/` à partir de `donnees/` et `assets/` (`python3 -m hub_ia site --dry-run` pour simuler).
+- `make apercu` : site en local sur http://127.0.0.1:8770/.
 
 ## Structure
 - `config/sources.json` : classements, éditeurs et flux suivis. Ajouter une source ici, pas dans le code.
 - `config/correspondances.json` : nom de modèle dans un classement → clé de `prix.json`, seulement quand le lien est certain.
-- `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `noms` (rapprochement), `stockage` (écriture atomique), `cli`.
-- `donnees/` : JSON générés, à ne pas modifier à la main.
+- `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `noms` (rapprochement), `site` (pages HTML), `stockage` (écriture atomique), `cli`.
+- `donnees/` et `docs/` : générés, à ne pas modifier à la main. Styles et script : `assets/`.
 
 ## Règles
 - Toujours simuler avant de collecter pour de vrai. Toute correction de lecture vient avec un test.
 - Ne jamais deviner un prix : un nom non reconnu ou ambigu reste sans prix.
 - Afficher la source et la date de chaque classement (CC-BY 4.0 : Arena, Epoch AI ; MIT : models.dev).
 - Nouveautés : titre et lien seulement, jamais le texte des éditeurs.
+- Tout texte externe passe par `escape()`, tout lien par `lien()` (https obligatoire).
+- Vérifier une modification de page sur ordinateur et à 375 px de large, en clair et en sombre.
 
 ## Interdits
 - Pas de collecte depuis OpenRouter (conditions d'utilisation) ni de publication des données d'Artificial Analysis (offre gratuite : usage interne).

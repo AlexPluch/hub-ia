@@ -12,8 +12,11 @@ def lire(chemin, defaut):
 
 
 def ecrire(chemin, donnees):
+    ecrire_texte(chemin, json.dumps(donnees, ensure_ascii=False, indent=1) + "\n")
+
+
+def ecrire_texte(chemin, texte):
     chemin.parent.mkdir(parents=True, exist_ok=True)
-    texte = json.dumps(donnees, ensure_ascii=False, indent=1) + "\n"
     descripteur, temporaire = tempfile.mkstemp(dir=chemin.parent, suffix=".tmp")
     try:
         with os.fdopen(descripteur, "w", encoding="utf-8") as fichier:

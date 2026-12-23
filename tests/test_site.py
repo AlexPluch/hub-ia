@@ -1,0 +1,105 @@
+"""Tests du générateur de pages, sur des données fabriquées."""
+import json
+import shutil
+import tempfile
+import unittest
+from pathlib import Path
+
+from hub_ia import site
+
+RACINE = Path(__file__).resolve().parents[1]
+PIEGE = "<script>alert(1)</script>"
+
+
+def modele(rang, nom, score, cle=None, licence="Proprietary"):
+    return {"rang": rang, "nom": nom, "editeur": "e", "licence": licence, "score": score,
+            "bas": score - 5, "haut": score + 5, "votes": 1, "prix_cle": cle}
+
+
+def tarifs(cle, entree, sortie):
+    return {"cle": cle, "id": cle, "nom": cle.upper(), "editeur": "E", "sortie": "2026-12-01",
+            "prix_entree": entree, "prix_sortie": sortie, "contexte": 1048576, "poids_ouverts": False,
+            "raisonnement": True, "statut": None, "entrees": [], "sorties": []}
+
+
+class Formats(unittest.TestCase):
+    def test_nombres_et_dates(self):
+        self.assertEqual(site.nombre(1547.46, 1), "1\u202f547,5")
+        self.assertEqual(site.date_fr("2026-12-01"), "1er décembre 2026")
+        self.assertEqual(site.tarif(tarifs("a", 0.042, 2.5)), "0,042\u00a0/\u00a02,50\u202f$")
+        self.assertEqual([site.montant(v) for v in (4, 0.105, 0.1)], ["4", "0,105", "0,10"])
+        self.assertIsNone(site.tarif(tarifs("a", 0, 0)), "un prix nul n'est pas un vrai prix")
+        self.assertEqual(site.contexte(tarifs("a", 1, 1)), "1\u202fM")
+        self.assertEqual(site.contexte({"contexte": 262144}), "262\u202fk")
+
+    def test_lien_non_https_refuse(self):
+        with self.assertRaises(ValueError):
+            site.lien("javascript:alert(1)", "x")
+
+
+class Derives(unittest.TestCase):
+    def setUp(self):
+        self.c = {"modeles": [modele(1, "A", 100, "a"), modele(2, "B", 92, "b"), modele(3, "C", 80, "c")]}
+        self.prix = {"a": tarifs("a", 5, 20), "b": tarifs("b", 1, 4), "c": tarifs("c", 0, 0)}
+
+    def test_ex_aequo(self):
+        self.assertEqual([m["nom"] for m in site.ex_aequo(self.c)], ["B"])
+
+    def test_sans_marge_pas_d_ex_aequo(self):
+        for m in self.c["modeles"]:
+            del m["bas"], m["haut"]
+        self.assertIsNone(site.ex_aequo(self.c))
+
+    def test_moins_cher_ignore_les_prix_inconnus(self):
+        self.assertEqual(site.moins_cher(self.c, self.prix)["nom"], "B")
+        self.assertIsNone(site.moins_cher(self.c, {}))
+
+
+class Pages(unittest.TestCase):
+    def setUp(self):
+        self.racine = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, self.racine)
+        for dossier in ("config", "assets"):
+            shutil.copytree(RACINE / dossier, self.racine / dossier)
+        config = json.loads((self.racine / "config/sources.json").read_text())
+        self.ecrire("classements.json", [
+            {"id": x["id"], "titre": x["titre"], "source": "Arena", "lien": "https://a.test", "unite": "score Arena",
+             "date": "2026-12-20", "modeles": [modele(1, PIEGE, 100, "a"), modele(2, "Libre", 98, None, "MIT")]}
+            for x in config["arena"]])
+        self.ecrire("prix.json", [tarifs("a", 5, 20)])
+        self.ecrire("nouveautes.json", [
+            {"id": "1", "date": "2026-12-20", "type": "annonce", "editeur": PIEGE, "titre": PIEGE,
+             "lien": "https://a.test", "mineure": False},
+            {"id": "2", "date": "2026-01-01", "type": "annonce", "editeur": "E", "titre": "trop ancien",
+             "lien": "https://a.test", "mineure": False}])
+        self.etat = {"arena": {"dernier_succes": "2026-12-23T08:00:00+00:00", "erreur": None}}
+        self.ecrire("etat.json", self.etat)
+
+    def ecrire(self, nom, donnees):
+        (self.racine / "donnees").mkdir(exist_ok=True)
+        (self.racine / "donnees" / nom).write_text(json.dumps(donnees))
+
+    def test_contenu_externe_echappe(self):
+        for nom, texte in site.construire(self.racine).items():
+            self.assertNotIn(PIEGE.lower(), texte.lower(), nom)
+
+    def test_nouveautes_anciennes_masquees(self):
+        self.assertNotIn("trop ancien", site.construire(self.racine)["nouveautes.html"])
+
+    def test_panne_affichee(self):
+        self.assertNotIn("Données incomplètes", site.construire(self.racine)["index.html"])
+        self.ecrire("etat.json", {**self.etat, "epoch": {"dernier_succes": None, "erreur": "panne"}})
+        self.assertIn("Données incomplètes", site.construire(self.racine)["index.html"])
+
+    def test_simulation_puis_generation_stable(self):
+        muet = lambda *_: None
+        site.generer(self.racine, True, muet)
+        self.assertFalse((self.racine / "docs").exists())
+        site.generer(self.racine, False, muet)
+        sorties = []
+        site.generer(self.racine, True, sorties.append)
+        self.assertFalse([s for s in sorties if "modifié" in s])
+
+
+if __name__ == "__main__":
+    unittest.main()

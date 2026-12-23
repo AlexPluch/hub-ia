@@ -1,10 +1,10 @@
-"""Commande : python3 -m hub_ia collecter [--dry-run]"""
+"""Commandes : python3 -m hub_ia collecter|site [--dry-run]"""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import classements, nouveautes, prix, stockage
+from . import classements, nouveautes, prix, site, stockage
 from .noms import index_prix, rapprocher
 from .reseau import telecharger as telecharger_reseau
 
@@ -95,5 +95,9 @@ def main(arguments=None):
     commandes = analyseur.add_subparsers(dest="commande", required=True)
     c = commandes.add_parser("collecter", help="récupère classements, prix et nouveautés")
     c.add_argument("--dry-run", action="store_true", help="affiche le résultat sans rien écrire")
+    s = commandes.add_parser("site", help="génère les pages dans docs/ à partir de donnees/")
+    s.add_argument("--dry-run", action="store_true", help="liste les pages modifiées sans rien écrire")
     options = analyseur.parse_args(arguments)
+    if options.commande == "site":
+        return site.generer(RACINE, options.dry_run)
     return collecter(RACINE, options.dry_run)

@@ -8,6 +8,8 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 
 ATOM = "{http://www.w3.org/2005/Atom}"
+# Déclinaison d'un modèle déjà sorti : repliée par défaut dans la frise.
+VARIANTE = re.compile(r"[ -](healthcare|legal|highspeed|ultraspeed|exp)\b", re.I)
 PREVERSION = re.compile(r"alpha|beta|preview|nightly|canary|dev|(?<![a-z])rc", re.I)
 
 
@@ -88,7 +90,8 @@ def depuis_prix(anciens, nouveaux, aujourdhui):
         evenements.append({
             "id": f"{genre}:{modele['cle']}:{date}", "date": date, "type": genre,
             "editeur": modele["editeur"], "titre": titre,
-            "lien": "https://models.dev", "mineure": False})
+            "lien": "https://models.dev", "modele": modele["cle"],
+            "mineure": genre == "modèle" and bool(VARIANTE.search(modele["nom"]))})
 
     for m in nouveaux:
         if m["sortie"] and re.fullmatch(r"\d{4}-\d{2}-\d{2}", m["sortie"]):

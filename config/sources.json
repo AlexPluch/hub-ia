@@ -1,40 +1,180 @@
 {
   "arena": [
-    {"id": "conversation", "titre": "Conversation générale", "config": "text", "categorie": "overall"},
-    {"id": "francais", "titre": "Réponses en français", "config": "text", "categorie": "french"},
-    {"id": "redaction", "titre": "Rédaction", "config": "text", "categorie": "creative_writing"},
-    {"id": "maths", "titre": "Mathématiques", "config": "text", "categorie": "math"},
-    {"id": "code-web", "titre": "Code (applications web)", "config": "webdev", "categorie": "overall"},
-    {"id": "agents", "titre": "Agents", "config": "agent", "categorie": "overall"},
-    {"id": "vision", "titre": "Lecture d'images", "config": "vision", "categorie": "overall"},
-    {"id": "recherche", "titre": "Recherche web", "config": "search", "categorie": "overall"},
-    {"id": "image", "titre": "Création d'images", "config": "text_to_image", "categorie": "overall"},
-    {"id": "retouche", "titre": "Retouche d'images", "config": "image_edit", "categorie": "overall"},
-    {"id": "video", "titre": "Création de vidéos", "config": "text_to_video", "categorie": "overall"}
+    {
+      "id": "conversation",
+      "titre": "Conversation générale",
+      "config": "text",
+      "categorie": "overall",
+      "note": "Des internautes comparent deux réponses anonymes et votent pour la meilleure."
+    },
+    {
+      "id": "francais",
+      "titre": "Réponses en français",
+      "config": "text",
+      "categorie": "french",
+      "note": "Même principe, uniquement sur les échanges en français."
+    },
+    {
+      "id": "redaction",
+      "titre": "Rédaction",
+      "config": "text",
+      "categorie": "creative_writing",
+      "note": "Même principe, sur les demandes d'écriture créative."
+    },
+    {
+      "id": "maths",
+      "titre": "Mathématiques",
+      "config": "text",
+      "categorie": "math",
+      "note": "Même principe, sur les questions de mathématiques."
+    },
+    {
+      "id": "code-web",
+      "titre": "Code (applications web)",
+      "config": "webdev",
+      "categorie": "overall",
+      "note": "Deux modèles construisent la même application web ; les internautes votent pour la meilleure."
+    },
+    {
+      "id": "agents",
+      "titre": "Agents",
+      "config": "agent",
+      "categorie": "overall",
+      "note": "Mesure le comportement des modèles sur de vraies tâches menées avec des outils."
+    },
+    {
+      "id": "vision",
+      "titre": "Lecture d'images",
+      "config": "vision",
+      "categorie": "overall",
+      "note": "Votes sur des questions posées à propos d'une image."
+    },
+    {
+      "id": "recherche",
+      "titre": "Recherche web",
+      "config": "search",
+      "categorie": "overall",
+      "note": "Votes sur des réponses appuyées par une recherche web."
+    },
+    {
+      "id": "image",
+      "titre": "Création d'images",
+      "config": "text_to_image",
+      "categorie": "overall",
+      "note": "Votes sur des images créées à partir d'un texte."
+    },
+    {
+      "id": "retouche",
+      "titre": "Retouche d'images",
+      "config": "image_edit",
+      "categorie": "overall",
+      "note": "Votes sur des images modifiées à la demande."
+    },
+    {
+      "id": "video",
+      "titre": "Création de vidéos",
+      "config": "text_to_video",
+      "categorie": "overall",
+      "note": "Votes sur des vidéos créées à partir d'un texte."
+    }
   ],
   "epoch": [
-    {"id": "raisonnement-scientifique", "titre": "Raisonnement scientifique (GPQA Diamond)", "fichier": "gpqa_diamond.csv"},
-    {"id": "maths-avancees", "titre": "Maths avancées (FrontierMath, niveaux 1 à 3)", "fichier": "frontiermath_tiers_1_3_v2.csv"},
-    {"id": "exactitude", "titre": "Exactitude des faits (SimpleQA Verified)", "fichier": "simpleqa_verified.csv"}
+    {
+      "id": "raisonnement-scientifique",
+      "titre": "Raisonnement scientifique (GPQA Diamond)",
+      "fichier": "gpqa_diamond.csv",
+      "note": "Questions à choix multiple de niveau doctorat en biologie, physique et chimie."
+    },
+    {
+      "id": "maths-avancees",
+      "titre": "Maths avancées (FrontierMath, niveaux 1 à 3)",
+      "fichier": "frontiermath_tiers_1_3_v2.csv",
+      "note": "Problèmes de mathématiques inédits et très difficiles, à réponse vérifiable."
+    },
+    {
+      "id": "exactitude",
+      "titre": "Exactitude des faits (SimpleQA Verified)",
+      "fichier": "simpleqa_verified.csv",
+      "note": "Questions factuelles courtes : le modèle connaît-il la bonne réponse ?"
+    }
   ],
   "editeurs": {
-    "openai": "OpenAI", "anthropic": "Anthropic", "google": "Google", "mistral": "Mistral AI",
-    "deepseek": "DeepSeek", "xai": "xAI", "alibaba": "Alibaba (Qwen)", "meta": "Meta",
-    "moonshotai": "Moonshot AI (Kimi)", "zai": "Z.ai (GLM)", "minimax": "MiniMax",
-    "cohere": "Cohere", "xiaomi": "Xiaomi (MiMo)"
+    "openai": "OpenAI",
+    "anthropic": "Anthropic",
+    "google": "Google",
+    "mistral": "Mistral AI",
+    "deepseek": "DeepSeek",
+    "xai": "xAI",
+    "alibaba": "Alibaba (Qwen)",
+    "meta": "Meta",
+    "moonshotai": "Moonshot AI (Kimi)",
+    "zai": "Z.ai (GLM)",
+    "minimax": "MiniMax",
+    "cohere": "Cohere",
+    "xiaomi": "Xiaomi (MiMo)"
   },
   "flux": [
-    {"editeur": "OpenAI", "type": "annonce", "url": "https://openai.com/news/rss.xml"},
-    {"editeur": "Google", "type": "annonce", "url": "https://blog.google/technology/ai/rss/"},
-    {"editeur": "Google DeepMind", "type": "annonce", "url": "https://deepmind.google/blog/rss.xml"},
-    {"editeur": "Mistral AI", "type": "annonce", "url": "https://mistral.ai/rss.xml"},
-    {"editeur": "Hugging Face", "type": "annonce", "url": "https://huggingface.co/blog/feed.xml"},
-    {"editeur": "Anthropic", "type": "outil", "produit": "Claude Code", "url": "https://github.com/anthropics/claude-code/releases.atom"},
-    {"editeur": "OpenAI", "type": "outil", "produit": "Codex", "url": "https://github.com/openai/codex/releases.atom"},
-    {"editeur": "Google", "type": "outil", "produit": "Gemini CLI", "url": "https://github.com/google-gemini/gemini-cli/releases.atom"},
-    {"editeur": "Ollama", "type": "outil", "produit": "Ollama", "url": "https://github.com/ollama/ollama/releases.atom"},
-    {"editeur": "n8n", "type": "outil", "produit": "n8n", "url": "https://github.com/n8n-io/n8n/releases.atom"},
-    {"editeur": "ComfyUI", "type": "outil", "produit": "ComfyUI", "url": "https://github.com/comfyanonymous/ComfyUI/releases.atom"}
+    {
+      "editeur": "OpenAI",
+      "type": "annonce",
+      "url": "https://openai.com/news/rss.xml"
+    },
+    {
+      "editeur": "Google",
+      "type": "annonce",
+      "url": "https://blog.google/technology/ai/rss/"
+    },
+    {
+      "editeur": "Google DeepMind",
+      "type": "annonce",
+      "url": "https://deepmind.google/blog/rss.xml"
+    },
+    {
+      "editeur": "Mistral AI",
+      "type": "annonce",
+      "url": "https://mistral.ai/rss.xml"
+    },
+    {
+      "editeur": "Hugging Face",
+      "type": "annonce",
+      "url": "https://huggingface.co/blog/feed.xml"
+    },
+    {
+      "editeur": "Anthropic",
+      "type": "outil",
+      "produit": "Claude Code",
+      "url": "https://github.com/anthropics/claude-code/releases.atom"
+    },
+    {
+      "editeur": "OpenAI",
+      "type": "outil",
+      "produit": "Codex",
+      "url": "https://github.com/openai/codex/releases.atom"
+    },
+    {
+      "editeur": "Google",
+      "type": "outil",
+      "produit": "Gemini CLI",
+      "url": "https://github.com/google-gemini/gemini-cli/releases.atom"
+    },
+    {
+      "editeur": "Ollama",
+      "type": "outil",
+      "produit": "Ollama",
+      "url": "https://github.com/ollama/ollama/releases.atom"
+    },
+    {
+      "editeur": "n8n",
+      "type": "outil",
+      "produit": "n8n",
+      "url": "https://github.com/n8n-io/n8n/releases.atom"
+    },
+    {
+      "editeur": "ComfyUI",
+      "type": "outil",
+      "produit": "ComfyUI",
+      "url": "https://github.com/comfyanonymous/ComfyUI/releases.atom"
+    }
   ],
   "notes_anthropic": "https://platform.claude.com/docs/en/release-notes/overview.md"
 }

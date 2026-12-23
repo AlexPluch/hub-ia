@@ -44,20 +44,23 @@ def lire_epoch(archive, test):
     # Un modèle apparaît une fois par niveau de réflexion : on garde son meilleur résultat.
     meilleurs = {}
     for x in lignes:
-        if not x.get("mean_score") or not x.get("Model version"):
+        if not x.get("mean_score") or not x.get("stderr") or not x.get("Model version"):
             continue
         version, _, effort = x["Model version"].partition("_")
-        score = round(float(x["mean_score"]) * 100, 1)
+        score = float(x["mean_score"]) * 100
+        marge = 1.96 * float(x["stderr"]) * 100  # intervalle de confiance à 95 %
         if version not in meilleurs or score > meilleurs[version]["score"]:
             meilleurs[version] = {
                 "nom": version, "effort": effort or None, "editeur": x["Organization"],
-                "score": score, "sortie": (x.get("Release date") or "")[:10],
+                "score": score, "bas": max(0, score - marge), "haut": min(100, score + marge),
+                "sortie": (x.get("Release date") or "")[:10],
             }
     if not meilleurs:
         raise ValueError(f"Epoch AI : aucun résultat dans {test['fichier']}")
     modeles = sorted(meilleurs.values(), key=lambda m: (-m["score"], m["nom"]))
     for rang, modele in enumerate(modeles, 1):
         modele["rang"] = rang
+        modele.update({c: round(modele[c], 1) for c in ("score", "bas", "haut")})
     return {
         "id": test["id"], "titre": test["titre"], "source": "Epoch AI", "lien": EPOCH_PAGE,
         "licence_donnees": "CC-BY-4.0", "unite": "% de réussite",

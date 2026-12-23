@@ -40,9 +40,9 @@ def arena():
 
 
 def epoch(fichiers):
-    csv = ("Model version,mean_score,Release date,Organization\n"
-           "gpt-5-2025-08-07_low,0.5,2025-08-07,OpenAI\n"
-           "gpt-5-2025-08-07_high,0.7,2025-08-07,OpenAI\nvide_high,,2025-01-01,X\n")
+    csv = ("Model version,mean_score,stderr,Release date,Organization\n"
+           "gpt-5-2025-08-07_low,0.5,0.01,2025-08-07,OpenAI\n"
+           "gpt-5-2025-08-07_high,0.7,0.01,2025-08-07,OpenAI\nvide_high,,,2025-01-01,X\n")
     tampon = io.BytesIO()
     with zipfile.ZipFile(tampon, "w") as z:
         for f in fichiers:
@@ -116,6 +116,7 @@ class Lecture(unittest.TestCase):
             c = classements.lire_epoch(z, {"id": "t", "titre": "T", "fichier": "t.csv"})
         self.assertEqual([(m["nom"], m["score"], m["effort"]) for m in c["modeles"]],
                          [("gpt-5-2025-08-07", 70.0, "high")])
+        self.assertEqual((c["modeles"][0]["bas"], c["modeles"][0]["haut"]), (68.0, 72.0))
 
     def test_http_refuse(self):
         with self.assertRaises(reseau.ErreurReseau):
