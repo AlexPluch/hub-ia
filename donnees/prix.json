@@ -1,0 +1,4463 @@
+[
+ {
+  "cle": "alibaba/qwen-flash",
+  "id": "qwen-flash",
+  "nom": "Qwen Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2025-07-28",
+  "prix_entree": 0.05,
+  "prix_sortie": 0.4,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen-flash-character",
+  "id": "qwen-flash-character",
+  "nom": "Qwen Flash Character",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-01-13",
+  "prix_entree": 0.05,
+  "prix_sortie": 0.4,
+  "contexte": 32768,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen-max",
+  "id": "qwen-max",
+  "nom": "Qwen Max",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2024-04-03",
+  "prix_entree": 1.6,
+  "prix_sortie": 6.4,
+  "contexte": 32768,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen-mt-flash",
+  "id": "qwen-mt-flash",
+  "nom": "Qwen-MT Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2025-11-11",
+  "prix_entree": 0.16,
+  "prix_sortie": 0.49,
+  "contexte": 16384,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen-mt-lite",
+  "id": "qwen-mt-lite",
+  "nom": "Qwen-MT Lite",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2025-11-19",
+  "prix_entree": 0.12,
+  "prix_sortie": 0.36,
+  "contexte": 16384,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen-mt-plus",
+  "id": "qwen-mt-plus",
+  "nom": "Qwen-MT Plus",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2025-01",
+  "prix_entree": 2.46,
+  "prix_sortie": 7.37,
+  "contexte": 16384,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen-plus",
+  "id": "qwen-plus",
+  "nom": "Qwen Plus",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2024-01-25",
+  "prix_entree": 0.4,
+  "prix_sortie": 1.2,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen-plus-character",
+  "id": "qwen-plus-character",
+  "nom": "Qwen Plus Character",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-01-30",
+  "prix_entree": 0.5,
+  "prix_sortie": 1.4,
+  "contexte": 131072,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen-plus-character-ja",
+  "id": "qwen-plus-character-ja",
+  "nom": "Qwen Plus Character (Japanese)",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2024-01",
+  "prix_entree": 0.5,
+  "prix_sortie": 1.4,
+  "contexte": 8192,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen-vl-ocr",
+  "id": "qwen-vl-ocr",
+  "nom": "Qwen-VL OCR",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2024-10-28",
+  "prix_entree": 0.07,
+  "prix_sortie": 0.16,
+  "contexte": 38192,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3-asr-flash",
+  "id": "qwen3-asr-flash",
+  "nom": "Qwen3-ASR Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2025-09-08",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 53248,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "audio"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3-coder-flash",
+  "id": "qwen3-coder-flash",
+  "nom": "Qwen3 Coder Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2025-07-28",
+  "prix_entree": 0.3,
+  "prix_sortie": 1.5,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3-omni-flash",
+  "id": "qwen3-omni-flash",
+  "nom": "Qwen3-Omni Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2025-09-15",
+  "prix_entree": 0.43,
+  "prix_sortie": 1.66,
+  "contexte": 65536,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video"
+  ],
+  "sorties": [
+   "text",
+   "audio"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3-vl-30b-a3b",
+  "id": "qwen3-vl-30b-a3b",
+  "nom": "Qwen3-VL 30B-A3B",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2025-04",
+  "prix_entree": 0.2,
+  "prix_sortie": 0.8,
+  "contexte": 131072,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3-vl-plus",
+  "id": "qwen3-vl-plus",
+  "nom": "Qwen3-VL Plus",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2025-09-23",
+  "prix_entree": 0.2,
+  "prix_sortie": 1.6,
+  "contexte": 262144,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.5-122b-a10b",
+  "id": "qwen3.5-122b-a10b",
+  "nom": "Qwen3.5 122B-A10B",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-02-23",
+  "prix_entree": 0.4,
+  "prix_sortie": 3.2,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.5-27b",
+  "id": "qwen3.5-27b",
+  "nom": "Qwen3.5 27B",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-02-23",
+  "prix_entree": 0.3,
+  "prix_sortie": 2.4,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.5-35b-a3b",
+  "id": "qwen3.5-35b-a3b",
+  "nom": "Qwen3.5 35B-A3B",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-02-23",
+  "prix_entree": 0.25,
+  "prix_sortie": 2,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.5-397b-a17b",
+  "id": "qwen3.5-397b-a17b",
+  "nom": "Qwen3.5 397B-A17B",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-02-15",
+  "prix_entree": 0.6,
+  "prix_sortie": 3.6,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.5-flash",
+  "id": "qwen3.5-flash",
+  "nom": "Qwen3.5 Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-02-23",
+  "prix_entree": 0.1,
+  "prix_sortie": 0.4,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.5-omni-flash",
+  "id": "qwen3.5-omni-flash",
+  "nom": "Qwen3.5 Omni Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-03-30",
+  "prix_entree": 0.4,
+  "prix_sortie": 2.2,
+  "contexte": 262144,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video"
+  ],
+  "sorties": [
+   "text",
+   "audio"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.5-omni-plus",
+  "id": "qwen3.5-omni-plus",
+  "nom": "Qwen3.5 Omni Plus",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-03-30",
+  "prix_entree": 1.4,
+  "prix_sortie": 8.3,
+  "contexte": 262144,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video"
+  ],
+  "sorties": [
+   "text",
+   "audio"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.5-plus",
+  "id": "qwen3.5-plus",
+  "nom": "Qwen3.5 Plus",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-02-16",
+  "prix_entree": 0.4,
+  "prix_sortie": 2.4,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.6-27b",
+  "id": "qwen3.6-27b",
+  "nom": "Qwen3.6 27B",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-04-22",
+  "prix_entree": 0.6,
+  "prix_sortie": 3.6,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.6-35b-a3b",
+  "id": "qwen3.6-35b-a3b",
+  "nom": "Qwen3.6 35B-A3B",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-04-17",
+  "prix_entree": 0.375,
+  "prix_sortie": 2.25,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.6-flash",
+  "id": "qwen3.6-flash",
+  "nom": "Qwen3.6 Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-04-27",
+  "prix_entree": 0.25,
+  "prix_sortie": 1.5,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.6-plus",
+  "id": "qwen3.6-plus",
+  "nom": "Qwen3.6 Plus",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-04-02",
+  "prix_entree": 0.5,
+  "prix_sortie": 3,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.7-flash",
+  "id": "qwen3.7-flash",
+  "nom": "Qwen3.7 Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-07-15",
+  "prix_entree": 0.03,
+  "prix_sortie": 0.13,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.7-max",
+  "id": "qwen3.7-max",
+  "nom": "Qwen3.7 Max",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-05-21",
+  "prix_entree": 2.5,
+  "prix_sortie": 7.5,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.7-plus",
+  "id": "qwen3.7-plus",
+  "nom": "Qwen3.7 Plus",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-06-02",
+  "prix_entree": 0.276,
+  "prix_sortie": 1.101,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.8-flash",
+  "id": "qwen3.8-flash",
+  "nom": "Qwen3.8 Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-08-26",
+  "prix_entree": 0.113,
+  "prix_sortie": 0.382,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.8-max",
+  "id": "qwen3.8-max",
+  "nom": "Qwen3.8 Max",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-08-03",
+  "prix_entree": 2,
+  "prix_sortie": 6,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen3.8-omni-flash",
+  "id": "qwen3.8-omni-flash",
+  "nom": "Qwen3.8 Omni Flash",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-09-17",
+  "prix_entree": 0.15,
+  "prix_sortie": 0.47,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen4-35b-a3b",
+  "id": "qwen4-35b-a3b",
+  "nom": "Qwen4 35B-A3B",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-12-04",
+  "prix_entree": 0.06,
+  "prix_sortie": 0.36,
+  "contexte": 1000000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "alibaba/qwen4-max",
+  "id": "qwen4-max",
+  "nom": "Qwen4 Max",
+  "editeur": "Alibaba (Qwen)",
+  "sortie": "2026-11-16",
+  "prix_entree": 1.413,
+  "prix_sortie": 4.24,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-fable-5",
+  "id": "claude-fable-5",
+  "nom": "Claude Fable 5",
+  "editeur": "Anthropic",
+  "sortie": "2026-06-07",
+  "prix_entree": 10,
+  "prix_sortie": 50,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-fable-5-1",
+  "id": "claude-fable-5-1",
+  "nom": "Claude Fable 5.1",
+  "editeur": "Anthropic",
+  "sortie": "2026-09-01",
+  "prix_entree": 10,
+  "prix_sortie": 50,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-fable-5-2",
+  "id": "claude-fable-5-2",
+  "nom": "Claude Fable 5.2",
+  "editeur": "Anthropic",
+  "sortie": "2026-11-09",
+  "prix_entree": 8,
+  "prix_sortie": 40,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-haiku-4-5",
+  "id": "claude-haiku-4-5",
+  "nom": "Claude Haiku 4.5 (latest)",
+  "editeur": "Anthropic",
+  "sortie": "2025-10-15",
+  "prix_entree": 1,
+  "prix_sortie": 5,
+  "contexte": 200000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-haiku-4-5-20251001",
+  "id": "claude-haiku-4-5-20251001",
+  "nom": "Claude Haiku 4.5",
+  "editeur": "Anthropic",
+  "sortie": "2025-10-15",
+  "prix_entree": 1,
+  "prix_sortie": 5,
+  "contexte": 200000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-haiku-5-5",
+  "id": "claude-haiku-5-5",
+  "nom": "Claude Haiku 5.5",
+  "editeur": "Anthropic",
+  "sortie": "2026-10-07",
+  "prix_entree": 0.1,
+  "prix_sortie": 0.5,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-opus-4-5",
+  "id": "claude-opus-4-5",
+  "nom": "Claude Opus 4.5 (latest)",
+  "editeur": "Anthropic",
+  "sortie": "2025-11-24",
+  "prix_entree": 5,
+  "prix_sortie": 25,
+  "contexte": 200000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-opus-4-5-20251101",
+  "id": "claude-opus-4-5-20251101",
+  "nom": "Claude Opus 4.5",
+  "editeur": "Anthropic",
+  "sortie": "2025-11-24",
+  "prix_entree": 5,
+  "prix_sortie": 25,
+  "contexte": 200000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-opus-4-6",
+  "id": "claude-opus-4-6",
+  "nom": "Claude Opus 4.6",
+  "editeur": "Anthropic",
+  "sortie": "2026-02-04",
+  "prix_entree": 5,
+  "prix_sortie": 25,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-opus-4-7",
+  "id": "claude-opus-4-7",
+  "nom": "Claude Opus 4.7",
+  "editeur": "Anthropic",
+  "sortie": "2026-04-14",
+  "prix_entree": 5,
+  "prix_sortie": 25,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-opus-4-8",
+  "id": "claude-opus-4-8",
+  "nom": "Claude Opus 4.8",
+  "editeur": "Anthropic",
+  "sortie": "2026-05-28",
+  "prix_entree": 5,
+  "prix_sortie": 25,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-opus-5",
+  "id": "claude-opus-5",
+  "nom": "Claude Opus 5",
+  "editeur": "Anthropic",
+  "sortie": "2026-07-24",
+  "prix_entree": 5,
+  "prix_sortie": 25,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-opus-5-5",
+  "id": "claude-opus-5-5",
+  "nom": "Claude Opus 5.5",
+  "editeur": "Anthropic",
+  "sortie": "2026-09-22",
+  "prix_entree": 4,
+  "prix_sortie": 20,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-opus-5-6",
+  "id": "claude-opus-5-6",
+  "nom": "Claude Opus 5.6",
+  "editeur": "Anthropic",
+  "sortie": "2026-12-21",
+  "prix_entree": 4,
+  "prix_sortie": 20,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-sonnet-4-6",
+  "id": "claude-sonnet-4-6",
+  "nom": "Claude Sonnet 4.6",
+  "editeur": "Anthropic",
+  "sortie": "2026-02-17",
+  "prix_entree": 3,
+  "prix_sortie": 15,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-sonnet-5",
+  "id": "claude-sonnet-5",
+  "nom": "Claude Sonnet 5",
+  "editeur": "Anthropic",
+  "sortie": "2026-06-29",
+  "prix_entree": 2,
+  "prix_sortie": 10,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-sonnet-5-5",
+  "id": "claude-sonnet-5-5",
+  "nom": "Claude Sonnet 5.5",
+  "editeur": "Anthropic",
+  "sortie": "2026-09-28",
+  "prix_entree": 2,
+  "prix_sortie": 10,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "anthropic/claude-sonnet-5-6",
+  "id": "claude-sonnet-5-6",
+  "nom": "Claude Sonnet 5.6",
+  "editeur": "Anthropic",
+  "sortie": "2026-12-21",
+  "prix_entree": 2,
+  "prix_sortie": 10,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/c4ai-aya-expanse-32b",
+  "id": "c4ai-aya-expanse-32b",
+  "nom": "Aya Expanse 32B",
+  "editeur": "Cohere",
+  "sortie": "2024-10-24",
+  "prix_entree": 0.5,
+  "prix_sortie": 1.5,
+  "contexte": 128000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/c4ai-aya-vision-32b",
+  "id": "c4ai-aya-vision-32b",
+  "nom": "Aya Vision 32B",
+  "editeur": "Cohere",
+  "sortie": "2025-03-04",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 16000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/command-a-03-2025",
+  "id": "command-a-03-2025",
+  "nom": "Command A",
+  "editeur": "Cohere",
+  "sortie": "2025-03-13",
+  "prix_entree": 2.5,
+  "prix_sortie": 10,
+  "contexte": 256000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/command-a-plus-05-2026",
+  "id": "command-a-plus-05-2026",
+  "nom": "Command A Plus",
+  "editeur": "Cohere",
+  "sortie": "2026-05-20",
+  "prix_entree": 0,
+  "prix_sortie": 0,
+  "contexte": 128000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/command-a-reasoning-08-2025",
+  "id": "command-a-reasoning-08-2025",
+  "nom": "Command A Reasoning",
+  "editeur": "Cohere",
+  "sortie": "2025-08-21",
+  "prix_entree": 2.5,
+  "prix_sortie": 10,
+  "contexte": 256000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/command-a-translate-08-2025",
+  "id": "command-a-translate-08-2025",
+  "nom": "Command A Translate",
+  "editeur": "Cohere",
+  "sortie": "2025-08-28",
+  "prix_entree": 2.5,
+  "prix_sortie": 10,
+  "contexte": 8000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/command-a-vision-07-2025",
+  "id": "command-a-vision-07-2025",
+  "nom": "Command A Vision",
+  "editeur": "Cohere",
+  "sortie": "2025-07-31",
+  "prix_entree": 2.5,
+  "prix_sortie": 10,
+  "contexte": 128000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/command-r-08-2024",
+  "id": "command-r-08-2024",
+  "nom": "Command R",
+  "editeur": "Cohere",
+  "sortie": "2024-08-30",
+  "prix_entree": 0.15,
+  "prix_sortie": 0.6,
+  "contexte": 128000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/command-r-plus-08-2024",
+  "id": "command-r-plus-08-2024",
+  "nom": "Command R+",
+  "editeur": "Cohere",
+  "sortie": "2024-08-30",
+  "prix_entree": 2.5,
+  "prix_sortie": 10,
+  "contexte": 128000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/command-r7b-12-2024",
+  "id": "command-r7b-12-2024",
+  "nom": "Command R7B",
+  "editeur": "Cohere",
+  "sortie": "2024-12-13",
+  "prix_entree": 0.0375,
+  "prix_sortie": 0.15,
+  "contexte": 128000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/command-r7b-arabic-02-2025",
+  "id": "command-r7b-arabic-02-2025",
+  "nom": "Command R7B Arabic",
+  "editeur": "Cohere",
+  "sortie": "2025-02-27",
+  "prix_entree": 0.0375,
+  "prix_sortie": 0.15,
+  "contexte": 128000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/north-mini-code-1-0",
+  "id": "north-mini-code-1-0",
+  "nom": "North Mini Code",
+  "editeur": "Cohere",
+  "sortie": "2026-06-09",
+  "prix_entree": 0,
+  "prix_sortie": 0,
+  "contexte": 256000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/north-mini-code-1.0",
+  "id": "north-mini-code-1.0",
+  "nom": "North Mini Code",
+  "editeur": "Cohere",
+  "sortie": "2026-06-09",
+  "prix_entree": 0,
+  "prix_sortie": 0,
+  "contexte": 256000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/north-small-translate-09-2026",
+  "id": "north-small-translate-09-2026",
+  "nom": "North Small Translate",
+  "editeur": "Cohere",
+  "sortie": "2026-09-09",
+  "prix_entree": 0,
+  "prix_sortie": 0,
+  "contexte": 32768,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/north-small-translate-1.0",
+  "id": "north-small-translate-1.0",
+  "nom": "North Small Translate",
+  "editeur": "Cohere",
+  "sortie": "2026-09-09",
+  "prix_entree": 0,
+  "prix_sortie": 0,
+  "contexte": 32768,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/tiny-aya-earth",
+  "id": "tiny-aya-earth",
+  "nom": "Tiny Aya Earth",
+  "editeur": "Cohere",
+  "sortie": "2026-02-17",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 8000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/tiny-aya-fire",
+  "id": "tiny-aya-fire",
+  "nom": "Tiny Aya Fire",
+  "editeur": "Cohere",
+  "sortie": "2026-02-17",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 8000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/tiny-aya-global",
+  "id": "tiny-aya-global",
+  "nom": "Tiny Aya Global",
+  "editeur": "Cohere",
+  "sortie": "2026-02-17",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 8000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "cohere/tiny-aya-water",
+  "id": "tiny-aya-water",
+  "nom": "Tiny Aya Water",
+  "editeur": "Cohere",
+  "sortie": "2026-02-17",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 8000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "deepseek/deepseek-flash",
+  "id": "deepseek-flash",
+  "nom": "DeepSeek V4.1 Flash 1214",
+  "editeur": "DeepSeek",
+  "sortie": "2026-12-14",
+  "prix_entree": 0.15,
+  "prix_sortie": 0.6,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "deepseek/deepseek-v4-pro",
+  "id": "deepseek-v4-pro",
+  "nom": "DeepSeek V4 Pro",
+  "editeur": "DeepSeek",
+  "sortie": "2026-08-13",
+  "prix_entree": 0.66,
+  "prix_sortie": 1.98,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/deep-research-max-preview-04-2026",
+  "id": "deep-research-max-preview-04-2026",
+  "nom": "Deep Research Max Preview (Apr-21-2026)",
+  "editeur": "Google",
+  "sortie": "2026-04-21",
+  "prix_entree": 2,
+  "prix_sortie": 12,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text",
+   "image"
+  ]
+ },
+ {
+  "cle": "google/deep-research-preview-04-2026",
+  "id": "deep-research-preview-04-2026",
+  "nom": "Deep Research Preview (Apr-21-2026)",
+  "editeur": "Google",
+  "sortie": "2026-04-21",
+  "prix_entree": 2,
+  "prix_sortie": 12,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text",
+   "image"
+  ]
+ },
+ {
+  "cle": "google/gemini-2.5-flash",
+  "id": "gemini-2.5-flash",
+  "nom": "Gemini 2.5 Flash",
+  "editeur": "Google",
+  "sortie": "2025-06-17",
+  "prix_entree": 0.3,
+  "prix_sortie": 2.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-2.5-flash-image",
+  "id": "gemini-2.5-flash-image",
+  "nom": "Nano Banana",
+  "editeur": "Google",
+  "sortie": "2025-10-02",
+  "prix_entree": 0.3,
+  "prix_sortie": 2.5,
+  "contexte": 65536,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text",
+   "image"
+  ]
+ },
+ {
+  "cle": "google/gemini-2.5-flash-lite",
+  "id": "gemini-2.5-flash-lite",
+  "nom": "Gemini 2.5 Flash-Lite",
+  "editeur": "Google",
+  "sortie": "2025-07-22",
+  "prix_entree": 0.1,
+  "prix_sortie": 0.4,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-2.5-flash-preview-tts",
+  "id": "gemini-2.5-flash-preview-tts",
+  "nom": "Gemini 2.5 Flash Preview TTS",
+  "editeur": "Google",
+  "sortie": "2025-05-01",
+  "prix_entree": 0.5,
+  "prix_sortie": 10,
+  "contexte": 8192,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "beta",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "audio"
+  ]
+ },
+ {
+  "cle": "google/gemini-2.5-pro",
+  "id": "gemini-2.5-pro",
+  "nom": "Gemini 2.5 Pro",
+  "editeur": "Google",
+  "sortie": "2025-06-17",
+  "prix_entree": 1.5,
+  "prix_sortie": 7.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-2.5-pro-preview-tts",
+  "id": "gemini-2.5-pro-preview-tts",
+  "nom": "Gemini 2.5 Pro Preview TTS",
+  "editeur": "Google",
+  "sortie": "2025-05-01",
+  "prix_entree": 1,
+  "prix_sortie": 20,
+  "contexte": 8192,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "beta",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "audio"
+  ]
+ },
+ {
+  "cle": "google/gemini-3-flash-preview",
+  "id": "gemini-3-flash-preview",
+  "nom": "Gemini 3 Flash Preview",
+  "editeur": "Google",
+  "sortie": "2025-12-17",
+  "prix_entree": 0.5,
+  "prix_sortie": 3,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-3-pro-image",
+  "id": "gemini-3-pro-image",
+  "nom": "Nano Banana Pro",
+  "editeur": "Google",
+  "sortie": "2026-05-28",
+  "prix_entree": 2,
+  "prix_sortie": 12,
+  "contexte": 65536,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text",
+   "image"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.1-flash-image",
+  "id": "gemini-3.1-flash-image",
+  "nom": "Nano Banana 2",
+  "editeur": "Google",
+  "sortie": "2026-05-28",
+  "prix_entree": 0.5,
+  "prix_sortie": 3,
+  "contexte": 131072,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text",
+   "image"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.1-flash-lite",
+  "id": "gemini-3.1-flash-lite",
+  "nom": "Gemini 3.1 Flash Lite",
+  "editeur": "Google",
+  "sortie": "2026-05-07",
+  "prix_entree": 0.25,
+  "prix_sortie": 1.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.1-flash-lite-image",
+  "id": "gemini-3.1-flash-lite-image",
+  "nom": "Nano Banana 2 Lite",
+  "editeur": "Google",
+  "sortie": "2026-06-30",
+  "prix_entree": 0.25,
+  "prix_sortie": 1.5,
+  "contexte": 65536,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text",
+   "image"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.1-flash-live-preview",
+  "id": "gemini-3.1-flash-live-preview",
+  "nom": "Gemini 3.1 Flash Live Preview",
+  "editeur": "Google",
+  "sortie": "2026-03-26",
+  "prix_entree": 0.75,
+  "prix_sortie": 4.5,
+  "contexte": 131072,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio"
+  ],
+  "sorties": [
+   "text",
+   "audio"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.1-flash-tts-preview",
+  "id": "gemini-3.1-flash-tts-preview",
+  "nom": "Gemini 3.1 Flash TTS Preview",
+  "editeur": "Google",
+  "sortie": "2026-04-15",
+  "prix_entree": 1,
+  "prix_sortie": 20,
+  "contexte": 8192,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "beta",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "audio"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.1-pro-preview",
+  "id": "gemini-3.1-pro-preview",
+  "nom": "Gemini 3.1 Pro Preview",
+  "editeur": "Google",
+  "sortie": "2026-02-19",
+  "prix_entree": 2,
+  "prix_sortie": 12,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.1-pro-preview-customtools",
+  "id": "gemini-3.1-pro-preview-customtools",
+  "nom": "Gemini 3.1 Pro Preview Custom Tools",
+  "editeur": "Google",
+  "sortie": "2026-02-19",
+  "prix_entree": 2,
+  "prix_sortie": 12,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.5-flash",
+  "id": "gemini-3.5-flash",
+  "nom": "Gemini 3.5 Flash",
+  "editeur": "Google",
+  "sortie": "2026-05-19",
+  "prix_entree": 1.5,
+  "prix_sortie": 7.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.5-flash-lite",
+  "id": "gemini-3.5-flash-lite",
+  "nom": "Gemini 3.5 Flash Lite",
+  "editeur": "Google",
+  "sortie": "2026-07-21",
+  "prix_entree": 0.3,
+  "prix_sortie": 2.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.5-live-translate-preview",
+  "id": "gemini-3.5-live-translate-preview",
+  "nom": "Gemini 3.5 Live Translate Preview",
+  "editeur": "Google",
+  "sortie": "2026-06-09",
+  "prix_entree": 3.5,
+  "prix_sortie": 21,
+  "contexte": 16384,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "beta",
+  "entrees": [
+   "audio"
+  ],
+  "sorties": [
+   "audio",
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.6-flash",
+  "id": "gemini-3.6-flash",
+  "nom": "Gemini 3.6 Flash",
+  "editeur": "Google",
+  "sortie": "2026-07-21",
+  "prix_entree": 1.5,
+  "prix_sortie": 7.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.7-flash",
+  "id": "gemini-3.7-flash",
+  "nom": "Gemini 3.7 Flash",
+  "editeur": "Google",
+  "sortie": "2026-08-13",
+  "prix_entree": 1.5,
+  "prix_sortie": 7.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-3.8-flash",
+  "id": "gemini-3.8-flash",
+  "nom": "Gemini 3.8 Flash",
+  "editeur": "Google",
+  "sortie": "2026-09-02",
+  "prix_entree": 1.5,
+  "prix_sortie": 7.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-4-argon",
+  "id": "gemini-4-argon",
+  "nom": "Gemini 4 Argon",
+  "editeur": "Google",
+  "sortie": "2026-10-13",
+  "prix_entree": 4,
+  "prix_sortie": 20,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-4-carbon",
+  "id": "gemini-4-carbon",
+  "nom": "Gemini 4 Carbon",
+  "editeur": "Google",
+  "sortie": "2026-11-10",
+  "prix_entree": 4,
+  "prix_sortie": 20,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-4-hydrogen",
+  "id": "gemini-4-hydrogen",
+  "nom": "Gemini 4 Hydrogen",
+  "editeur": "Google",
+  "sortie": "2026-11-12",
+  "prix_entree": 1.5,
+  "prix_sortie": 7.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-4-neon",
+  "id": "gemini-4-neon",
+  "nom": "Gemini 4 Neon",
+  "editeur": "Google",
+  "sortie": "2026-11-18",
+  "prix_entree": 3,
+  "prix_sortie": 15,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-embedding-001",
+  "id": "gemini-embedding-001",
+  "nom": "Gemini Embedding 001",
+  "editeur": "Google",
+  "sortie": "2025-07-14",
+  "prix_entree": 0.15,
+  "prix_sortie": 0,
+  "contexte": 2048,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-embedding-2",
+  "id": "gemini-embedding-2",
+  "nom": "Gemini Embedding 2",
+  "editeur": "Google",
+  "sortie": "2026-04-22",
+  "prix_entree": 0.2,
+  "prix_sortie": 0,
+  "contexte": 8192,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemini-helium",
+  "id": "gemini-helium",
+  "nom": "Gemini Helium",
+  "editeur": "Google",
+  "sortie": "2026-12-18",
+  "prix_entree": 1.5,
+  "prix_sortie": 7.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemma-4-26b-a4b-it",
+  "id": "gemma-4-26b-a4b-it",
+  "nom": "Gemma 4 26B A4B IT",
+  "editeur": "Google",
+  "sortie": "2026-04-02",
+  "prix_entree": 0,
+  "prix_sortie": 0,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/gemma-4-31b-it",
+  "id": "gemma-4-31b-it",
+  "nom": "Gemma 4 31B IT",
+  "editeur": "Google",
+  "sortie": "2026-04-02",
+  "prix_entree": 0,
+  "prix_sortie": 0,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "google/lyria-3-clip-preview",
+  "id": "lyria-3-clip-preview",
+  "nom": "Lyria 3 Clip Preview",
+  "editeur": "Google",
+  "sortie": "2026-03-25",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 131072,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text",
+   "audio"
+  ]
+ },
+ {
+  "cle": "google/lyria-3-pro-preview",
+  "id": "lyria-3-pro-preview",
+  "nom": "Lyria 3 Pro Preview",
+  "editeur": "Google",
+  "sortie": "2026-03-25",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 131072,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text",
+   "audio"
+  ]
+ },
+ {
+  "cle": "meta/muse-ember-1.0",
+  "id": "muse-ember-1.0",
+  "nom": "Muse Ember",
+  "editeur": "Meta",
+  "sortie": "2026-11-09",
+  "prix_entree": 0.1,
+  "prix_sortie": 0.5,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf",
+   "audio"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "meta/muse-ember-1.1",
+  "id": "muse-ember-1.1",
+  "nom": "Muse Ember 1.1",
+  "editeur": "Meta",
+  "sortie": "2026-12-08",
+  "prix_entree": 0.07,
+  "prix_sortie": 0.35,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf",
+   "audio"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "meta/muse-spark-1.1",
+  "id": "muse-spark-1.1",
+  "nom": "Muse Spark 1.1",
+  "editeur": "Meta",
+  "sortie": "2026-04-08",
+  "prix_entree": 1.25,
+  "prix_sortie": 4.25,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf",
+   "video",
+   "audio"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "meta/muse-spark-1.2",
+  "id": "muse-spark-1.2",
+  "nom": "Muse Spark 1.2",
+  "editeur": "Meta",
+  "sortie": "2026-08-05",
+  "prix_entree": 1.25,
+  "prix_sortie": 4.25,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf",
+   "audio"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "meta/muse-spark-1.3",
+  "id": "muse-spark-1.3",
+  "nom": "Muse Spark 1.3",
+  "editeur": "Meta",
+  "sortie": "2026-09-02",
+  "prix_entree": 1.25,
+  "prix_sortie": 4.25,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf",
+   "audio"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "meta/muse-wonder-1.0",
+  "id": "muse-wonder-1.0",
+  "nom": "Muse Wonder",
+  "editeur": "Meta",
+  "sortie": "2026-10-12",
+  "prix_entree": 4,
+  "prix_sortie": 20,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf",
+   "audio"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "minimax/MiniMax-M2",
+  "id": "MiniMax-M2",
+  "nom": "MiniMax-M2",
+  "editeur": "MiniMax",
+  "sortie": "2025-10-27",
+  "prix_entree": 0.3,
+  "prix_sortie": 1.2,
+  "contexte": 204800,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "minimax/MiniMax-M2.1",
+  "id": "MiniMax-M2.1",
+  "nom": "MiniMax-M2.1",
+  "editeur": "MiniMax",
+  "sortie": "2025-12-23",
+  "prix_entree": 0.3,
+  "prix_sortie": 1.2,
+  "contexte": 204800,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "minimax/MiniMax-M2.5",
+  "id": "MiniMax-M2.5",
+  "nom": "MiniMax-M2.5",
+  "editeur": "MiniMax",
+  "sortie": "2026-02-12",
+  "prix_entree": 0.3,
+  "prix_sortie": 1.2,
+  "contexte": 204800,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "minimax/MiniMax-M2.5-highspeed",
+  "id": "MiniMax-M2.5-highspeed",
+  "nom": "MiniMax-M2.5-highspeed",
+  "editeur": "MiniMax",
+  "sortie": "2026-02-13",
+  "prix_entree": 0.6,
+  "prix_sortie": 2.4,
+  "contexte": 204800,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "minimax/MiniMax-M2.7",
+  "id": "MiniMax-M2.7",
+  "nom": "MiniMax-M2.7",
+  "editeur": "MiniMax",
+  "sortie": "2026-03-18",
+  "prix_entree": 0.3,
+  "prix_sortie": 1.2,
+  "contexte": 204800,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "minimax/MiniMax-M2.7-highspeed",
+  "id": "MiniMax-M2.7-highspeed",
+  "nom": "MiniMax-M2.7-highspeed",
+  "editeur": "MiniMax",
+  "sortie": "2026-03-18",
+  "prix_entree": 0.6,
+  "prix_sortie": 2.4,
+  "contexte": 204800,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "minimax/MiniMax-M3",
+  "id": "MiniMax-M3",
+  "nom": "MiniMax-M3",
+  "editeur": "MiniMax",
+  "sortie": "2026-06-01",
+  "prix_entree": 0.3,
+  "prix_sortie": 1.2,
+  "contexte": 1000000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "minimax/MiniMax-M3.1-Flash",
+  "id": "MiniMax-M3.1-Flash",
+  "nom": "MiniMax-M3.1-Flash",
+  "editeur": "MiniMax",
+  "sortie": "2026-10-19",
+  "prix_entree": 0.15,
+  "prix_sortie": 0.6,
+  "contexte": 1000000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "minimax/MiniMax-M4",
+  "id": "MiniMax-M4",
+  "nom": "MiniMax-M4",
+  "editeur": "MiniMax",
+  "sortie": "2026-12-03",
+  "prix_entree": 0.8,
+  "prix_sortie": 3.1,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "minimax/MiniMax-M4-Highspeed",
+  "id": "MiniMax-M4-Highspeed",
+  "nom": "MiniMax-M4-Highspeed",
+  "editeur": "MiniMax",
+  "sortie": "2026-12-14",
+  "prix_entree": 1.6,
+  "prix_sortie": 6.2,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/codestral-2508",
+  "id": "codestral-2508",
+  "nom": "Codestral 25.08",
+  "editeur": "Mistral AI",
+  "sortie": "2025-07-30",
+  "prix_entree": 0.3,
+  "prix_sortie": 0.9,
+  "contexte": 256000,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/ministral-14b-2512",
+  "id": "ministral-14b-2512",
+  "nom": "Ministral 3 14B",
+  "editeur": "Mistral AI",
+  "sortie": "2025-12-02",
+  "prix_entree": 0.2,
+  "prix_sortie": 0.2,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/ministral-3b-2512",
+  "id": "ministral-3b-2512",
+  "nom": "Ministral 3 3B",
+  "editeur": "Mistral AI",
+  "sortie": "2025-12-02",
+  "prix_entree": 0.1,
+  "prix_sortie": 0.1,
+  "contexte": 131072,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/ministral-8b-2512",
+  "id": "ministral-8b-2512",
+  "nom": "Ministral 3 8B",
+  "editeur": "Mistral AI",
+  "sortie": "2025-12-02",
+  "prix_entree": 0.15,
+  "prix_sortie": 0.15,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/mistral-5-flash",
+  "id": "mistral-5-flash",
+  "nom": "Mistral 5 Flash",
+  "editeur": "Mistral AI",
+  "sortie": "2026-12-17",
+  "prix_entree": 0.21,
+  "prix_sortie": 0.6,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/mistral-5-nano",
+  "id": "mistral-5-nano",
+  "nom": "Mistral 5 Nano",
+  "editeur": "Mistral AI",
+  "sortie": "2026-12-17",
+  "prix_entree": 0.105,
+  "prix_sortie": 0.3,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/mistral-embed",
+  "id": "mistral-embed",
+  "nom": "Mistral Embed",
+  "editeur": "Mistral AI",
+  "sortie": "2023-12-11",
+  "prix_entree": 0.1,
+  "prix_sortie": 0,
+  "contexte": 8000,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/mistral-large-2512",
+  "id": "mistral-large-2512",
+  "nom": "Mistral Large 3",
+  "editeur": "Mistral AI",
+  "sortie": "2025-12-02",
+  "prix_entree": 0.5,
+  "prix_sortie": 1.5,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/mistral-large-4",
+  "id": "mistral-large-4",
+  "nom": "Mistral Large 4",
+  "editeur": "Mistral AI",
+  "sortie": "2026-10-05",
+  "prix_entree": 0.7,
+  "prix_sortie": 2.1,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/mistral-medium-2604",
+  "id": "mistral-medium-2604",
+  "nom": "Mistral Medium 3.5",
+  "editeur": "Mistral AI",
+  "sortie": "2026-04-28",
+  "prix_entree": 1.5,
+  "prix_sortie": 7.5,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/mistral-small-2603",
+  "id": "mistral-small-2603",
+  "nom": "Mistral Small 4",
+  "editeur": "Mistral AI",
+  "sortie": "2026-03-16",
+  "prix_entree": 0.15,
+  "prix_sortie": 0.6,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "mistral/voxtral-small-2507",
+  "id": "voxtral-small-2507",
+  "nom": "Voxtral Small",
+  "editeur": "Mistral AI",
+  "sortie": "2025-07-15",
+  "prix_entree": 0.1,
+  "prix_sortie": 0.3,
+  "contexte": 32768,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "audio",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "moonshotai/kimi-k2.6",
+  "id": "kimi-k2.6",
+  "nom": "Kimi K2.6",
+  "editeur": "Moonshot AI (Kimi)",
+  "sortie": "2026-04-20",
+  "prix_entree": 0.95,
+  "prix_sortie": 4,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "moonshotai/kimi-k2.7-code",
+  "id": "kimi-k2.7-code",
+  "nom": "Kimi K2.7 Code",
+  "editeur": "Moonshot AI (Kimi)",
+  "sortie": "2026-06-12",
+  "prix_entree": 0.95,
+  "prix_sortie": 4,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "moonshotai/kimi-k2.7-code-highspeed",
+  "id": "kimi-k2.7-code-highspeed",
+  "nom": "Kimi K2.7 Code HighSpeed",
+  "editeur": "Moonshot AI (Kimi)",
+  "sortie": "2026-06-12",
+  "prix_entree": 1.9,
+  "prix_sortie": 8,
+  "contexte": 262144,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "moonshotai/kimi-k3",
+  "id": "kimi-k3",
+  "nom": "Kimi K3",
+  "editeur": "Moonshot AI (Kimi)",
+  "sortie": "2026-07-16",
+  "prix_entree": 3,
+  "prix_sortie": 15,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "moonshotai/kimi-k3.1-pro",
+  "id": "kimi-k3.1-pro",
+  "nom": "Kimi K3.1 Pro",
+  "editeur": "Moonshot AI (Kimi)",
+  "sortie": "2026-10-23",
+  "prix_entree": 2,
+  "prix_sortie": 10,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "moonshotai/kimi-k3.1-pro-highspeed",
+  "id": "kimi-k3.1-pro-highspeed",
+  "nom": "Kimi K3.1 Pro Highspeed",
+  "editeur": "Moonshot AI (Kimi)",
+  "sortie": "2026-10-23",
+  "prix_entree": 4,
+  "prix_sortie": 20,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-4.1",
+  "id": "gpt-4.1",
+  "nom": "GPT-4.1",
+  "editeur": "OpenAI",
+  "sortie": "2025-04-14",
+  "prix_entree": 2,
+  "prix_sortie": 8,
+  "contexte": 1047576,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-4.1-mini",
+  "id": "gpt-4.1-mini",
+  "nom": "GPT-4.1 mini",
+  "editeur": "OpenAI",
+  "sortie": "2025-04-14",
+  "prix_entree": 0.4,
+  "prix_sortie": 1.6,
+  "contexte": 1047576,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-4o",
+  "id": "gpt-4o",
+  "nom": "GPT-4o",
+  "editeur": "OpenAI",
+  "sortie": "2024-05-13",
+  "prix_entree": 2.5,
+  "prix_sortie": 10,
+  "contexte": 128000,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-4o-2024-08-06",
+  "id": "gpt-4o-2024-08-06",
+  "nom": "GPT-4o (2024-08-06)",
+  "editeur": "OpenAI",
+  "sortie": "2024-08-06",
+  "prix_entree": 2.5,
+  "prix_sortie": 10,
+  "contexte": 128000,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-4o-2024-11-20",
+  "id": "gpt-4o-2024-11-20",
+  "nom": "GPT-4o (2024-11-20)",
+  "editeur": "OpenAI",
+  "sortie": "2024-11-20",
+  "prix_entree": 2.5,
+  "prix_sortie": 10,
+  "contexte": 128000,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-4o-mini",
+  "id": "gpt-4o-mini",
+  "nom": "GPT-4o mini",
+  "editeur": "OpenAI",
+  "sortie": "2024-07-18",
+  "prix_entree": 0.15,
+  "prix_sortie": 0.6,
+  "contexte": 128000,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.1",
+  "id": "gpt-5.1",
+  "nom": "GPT-5.1",
+  "editeur": "OpenAI",
+  "sortie": "2025-11-13",
+  "prix_entree": 1.25,
+  "prix_sortie": 10,
+  "contexte": 400000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.2",
+  "id": "gpt-5.2",
+  "nom": "GPT-5.2",
+  "editeur": "OpenAI",
+  "sortie": "2025-12-11",
+  "prix_entree": 1.75,
+  "prix_sortie": 14,
+  "contexte": 400000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.2-pro",
+  "id": "gpt-5.2-pro",
+  "nom": "GPT-5.2 Pro",
+  "editeur": "OpenAI",
+  "sortie": "2025-12-11",
+  "prix_entree": 21,
+  "prix_sortie": 168,
+  "contexte": 400000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.3-codex",
+  "id": "gpt-5.3-codex",
+  "nom": "GPT-5.3 Codex",
+  "editeur": "OpenAI",
+  "sortie": "2026-02-05",
+  "prix_entree": 1.75,
+  "prix_sortie": 14,
+  "contexte": 400000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.4",
+  "id": "gpt-5.4",
+  "nom": "GPT-5.4",
+  "editeur": "OpenAI",
+  "sortie": "2026-03-05",
+  "prix_entree": 2.5,
+  "prix_sortie": 15,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.4-mini",
+  "id": "gpt-5.4-mini",
+  "nom": "GPT-5.4 mini",
+  "editeur": "OpenAI",
+  "sortie": "2026-03-17",
+  "prix_entree": 0.75,
+  "prix_sortie": 4.5,
+  "contexte": 400000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.4-nano",
+  "id": "gpt-5.4-nano",
+  "nom": "GPT-5.4 nano",
+  "editeur": "OpenAI",
+  "sortie": "2026-03-17",
+  "prix_entree": 0.2,
+  "prix_sortie": 1.25,
+  "contexte": 400000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.4-pro",
+  "id": "gpt-5.4-pro",
+  "nom": "GPT-5.4 Pro",
+  "editeur": "OpenAI",
+  "sortie": "2026-03-05",
+  "prix_entree": 30,
+  "prix_sortie": 180,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.5",
+  "id": "gpt-5.5",
+  "nom": "GPT-5.5",
+  "editeur": "OpenAI",
+  "sortie": "2026-04-23",
+  "prix_entree": 5,
+  "prix_sortie": 30,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.5-pro",
+  "id": "gpt-5.5-pro",
+  "nom": "GPT-5.5 Pro",
+  "editeur": "OpenAI",
+  "sortie": "2026-04-23",
+  "prix_entree": 30,
+  "prix_sortie": 180,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.6-luna",
+  "id": "gpt-5.6-luna",
+  "nom": "GPT-5.6 Luna",
+  "editeur": "OpenAI",
+  "sortie": "2026-07-09",
+  "prix_entree": 0.2,
+  "prix_sortie": 1.2,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.6-sol",
+  "id": "gpt-5.6-sol",
+  "nom": "GPT-5.6 Sol",
+  "editeur": "OpenAI",
+  "sortie": "2026-07-09",
+  "prix_entree": 5,
+  "prix_sortie": 30,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-5.6-terra",
+  "id": "gpt-5.6-terra",
+  "nom": "GPT-5.6 Terra",
+  "editeur": "OpenAI",
+  "sortie": "2026-07-09",
+  "prix_entree": 2,
+  "prix_sortie": 12,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6-astra",
+  "id": "gpt-6-astra",
+  "nom": "GPT-6 Astra",
+  "editeur": "OpenAI",
+  "sortie": "2026-09-04",
+  "prix_entree": 10,
+  "prix_sortie": 50,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6-astra-healthcare",
+  "id": "gpt-6-astra-healthcare",
+  "nom": "GPT-6 Astra Healthcare",
+  "editeur": "OpenAI",
+  "sortie": "2026-11-24",
+  "prix_entree": 10,
+  "prix_sortie": 50,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6-luna",
+  "id": "gpt-6-luna",
+  "nom": "GPT-6 Luna",
+  "editeur": "OpenAI",
+  "sortie": "2026-09-22",
+  "prix_entree": 0.1,
+  "prix_sortie": 0.5,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6-luna-healthcare",
+  "id": "gpt-6-luna-healthcare",
+  "nom": "GPT-6 Luna Healthcare",
+  "editeur": "OpenAI",
+  "sortie": "2026-12-11",
+  "prix_entree": 0.1,
+  "prix_sortie": 0.5,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6-sol",
+  "id": "gpt-6-sol",
+  "nom": "GPT-6 Sol",
+  "editeur": "OpenAI",
+  "sortie": "2026-09-22",
+  "prix_entree": 2,
+  "prix_sortie": 10,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6.1-sol",
+  "id": "gpt-6.1-sol",
+  "nom": "GPT-6.1 Sol",
+  "editeur": "OpenAI",
+  "sortie": "2026-09-29",
+  "prix_entree": 2,
+  "prix_sortie": 10,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6.1-sol-healthcare",
+  "id": "gpt-6.1-sol-healthcare",
+  "nom": "GPT-6.1 Sol Healthcare",
+  "editeur": "OpenAI",
+  "sortie": "2026-11-24",
+  "prix_entree": 2,
+  "prix_sortie": 10,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6.1-terra",
+  "id": "gpt-6.1-terra",
+  "nom": "GPT-6.1 Terra",
+  "editeur": "OpenAI",
+  "sortie": "2026-10-26",
+  "prix_entree": 1,
+  "prix_sortie": 5,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6.1-terra-healthcare",
+  "id": "gpt-6.1-terra-healthcare",
+  "nom": "GPT-6.1 Terra Healthcare",
+  "editeur": "OpenAI",
+  "sortie": "2026-12-11",
+  "prix_entree": 1,
+  "prix_sortie": 5,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6.2-astra",
+  "id": "gpt-6.2-astra",
+  "nom": "GPT-6.2 Astra",
+  "editeur": "OpenAI",
+  "sortie": "2026-11-17",
+  "prix_entree": 8,
+  "prix_sortie": 40,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6.2-astra-healthcare",
+  "id": "gpt-6.2-astra-healthcare",
+  "nom": "GPT-6.2 Astra Healthcare",
+  "editeur": "OpenAI",
+  "sortie": "2026-11-24",
+  "prix_entree": 8,
+  "prix_sortie": 40,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6.2-sol",
+  "id": "gpt-6.2-sol",
+  "nom": "GPT-6.2 Sol",
+  "editeur": "OpenAI",
+  "sortie": "2026-11-17",
+  "prix_entree": 2,
+  "prix_sortie": 10,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6.2-sol-healthcare",
+  "id": "gpt-6.2-sol-healthcare",
+  "nom": "GPT-6.2 Sol Healthcare",
+  "editeur": "OpenAI",
+  "sortie": "2026-11-24",
+  "prix_entree": 2,
+  "prix_sortie": 10,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6.3-astra",
+  "id": "gpt-6.3-astra",
+  "nom": "GPT-6.3 Astra",
+  "editeur": "OpenAI",
+  "sortie": "2026-12-11",
+  "prix_entree": 8,
+  "prix_sortie": 40,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf",
+   "audio"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-6.3-astra-healthcare",
+  "id": "gpt-6.3-astra-healthcare",
+  "nom": "GPT-6.3 Astra Healthcare",
+  "editeur": "OpenAI",
+  "sortie": "2026-12-11",
+  "prix_entree": 8,
+  "prix_sortie": 40,
+  "contexte": 1050000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf",
+   "audio"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/gpt-image-2",
+  "id": "gpt-image-2",
+  "nom": "gpt-image-2",
+  "editeur": "OpenAI",
+  "sortie": "2026-04-21",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 0,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": "deprecated",
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "image"
+  ]
+ },
+ {
+  "cle": "openai/text-embedding-3-large",
+  "id": "text-embedding-3-large",
+  "nom": "text-embedding-3-large",
+  "editeur": "OpenAI",
+  "sortie": "2024-01-25",
+  "prix_entree": 0.13,
+  "prix_sortie": 0,
+  "contexte": 8191,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/text-embedding-3-small",
+  "id": "text-embedding-3-small",
+  "nom": "text-embedding-3-small",
+  "editeur": "OpenAI",
+  "sortie": "2024-01-25",
+  "prix_entree": 0.02,
+  "prix_sortie": 0,
+  "contexte": 8191,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "openai/text-embedding-ada-002",
+  "id": "text-embedding-ada-002",
+  "nom": "text-embedding-ada-002",
+  "editeur": "OpenAI",
+  "sortie": "2022-12-15",
+  "prix_entree": 0.1,
+  "prix_sortie": 0,
+  "contexte": 8192,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "xai/grok-4.20-0309-non-reasoning",
+  "id": "grok-4.20-0309-non-reasoning",
+  "nom": "Grok 4.20 (Non-Reasoning)",
+  "editeur": "xAI",
+  "sortie": "2026-03-09",
+  "prix_entree": 1.25,
+  "prix_sortie": 2.5,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "xai/grok-4.20-0309-reasoning",
+  "id": "grok-4.20-0309-reasoning",
+  "nom": "Grok 4.20 (Reasoning)",
+  "editeur": "xAI",
+  "sortie": "2026-03-09",
+  "prix_entree": 1.25,
+  "prix_sortie": 2.5,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "xai/grok-4.20-multi-agent-0309",
+  "id": "grok-4.20-multi-agent-0309",
+  "nom": "Grok 4.20 Multi-Agent",
+  "editeur": "xAI",
+  "sortie": "2026-03-09",
+  "prix_entree": 1.25,
+  "prix_sortie": 2.5,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": "beta",
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "xai/grok-4.3",
+  "id": "grok-4.3",
+  "nom": "Grok 4.3",
+  "editeur": "xAI",
+  "sortie": "2026-04-17",
+  "prix_entree": 1.25,
+  "prix_sortie": 2.5,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "xai/grok-4.5",
+  "id": "grok-4.5",
+  "nom": "Grok 4.5",
+  "editeur": "xAI",
+  "sortie": "2026-07-08",
+  "prix_entree": 2,
+  "prix_sortie": 6,
+  "contexte": 500000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "xai/grok-4.6",
+  "id": "grok-4.6",
+  "nom": "Grok 4.6",
+  "editeur": "xAI",
+  "sortie": "2026-08-12",
+  "prix_entree": 2,
+  "prix_sortie": 6,
+  "contexte": 500000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "xai/grok-4.7",
+  "id": "grok-4.7",
+  "nom": "Grok 4.7",
+  "editeur": "xAI",
+  "sortie": "2026-09-21",
+  "prix_entree": 2,
+  "prix_sortie": 6,
+  "contexte": 500000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "xai/grok-imagine-image",
+  "id": "grok-imagine-image",
+  "nom": "Grok Imagine Image",
+  "editeur": "xAI",
+  "sortie": "2026-01-28",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 16000,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "image"
+  ]
+ },
+ {
+  "cle": "xai/grok-imagine-video",
+  "id": "grok-imagine-video",
+  "nom": "Grok Imagine Video",
+  "editeur": "xAI",
+  "sortie": "2026-01-28",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 0,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "video"
+  ]
+ },
+ {
+  "cle": "xai/grok-imagine-video-1.5",
+  "id": "grok-imagine-video-1.5",
+  "nom": "Grok Imagine Video 1.5",
+  "editeur": "xAI",
+  "sortie": "2026-05-30",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 1024,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "audio"
+  ],
+  "sorties": [
+   "video"
+  ]
+ },
+ {
+  "cle": "xai/grok-imagine-video-1.5-lite",
+  "id": "grok-imagine-video-1.5-lite",
+  "nom": "Grok Imagine Video 1.5 Lite",
+  "editeur": "xAI",
+  "sortie": "2026-10-01",
+  "prix_entree": null,
+  "prix_sortie": null,
+  "contexte": 1024,
+  "poids_ouverts": false,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image"
+  ],
+  "sorties": [
+   "video"
+  ]
+ },
+ {
+  "cle": "xiaomi/mimo-v2.6-flash",
+  "id": "mimo-v2.6-flash",
+  "nom": "MiMo-V2.6-Flash",
+  "editeur": "Xiaomi (MiMo)",
+  "sortie": "2026-09-22",
+  "prix_entree": 0.14,
+  "prix_sortie": 0.28,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "xiaomi/mimo-v2.6-pro",
+  "id": "mimo-v2.6-pro",
+  "nom": "MiMo-V2.6-Pro",
+  "editeur": "Xiaomi (MiMo)",
+  "sortie": "2026-09-22",
+  "prix_entree": 0.435,
+  "prix_sortie": 0.87,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "xiaomi/mimo-v2.6-pro-ultraspeed",
+  "id": "mimo-v2.6-pro-ultraspeed",
+  "nom": "MiMo-V2.6-Pro-UltraSpeed",
+  "editeur": "Xiaomi (MiMo)",
+  "sortie": "2026-09-22",
+  "prix_entree": 4.35,
+  "prix_sortie": 8.7,
+  "contexte": 1048576,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "audio",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4-32b-0414-128k",
+  "id": "glm-4-32b-0414-128k",
+  "nom": "GLM-4-32B-0414-128K",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2025-04-14",
+  "prix_entree": 0.1,
+  "prix_sortie": 0.1,
+  "contexte": 128000,
+  "poids_ouverts": true,
+  "raisonnement": false,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4.5",
+  "id": "glm-4.5",
+  "nom": "GLM-4.5",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2025-07-28",
+  "prix_entree": 0.6,
+  "prix_sortie": 2.2,
+  "contexte": 131072,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4.5-air",
+  "id": "glm-4.5-air",
+  "nom": "GLM-4.5-Air",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2025-07-28",
+  "prix_entree": 0.2,
+  "prix_sortie": 1.1,
+  "contexte": 131072,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4.5-flash",
+  "id": "glm-4.5-flash",
+  "nom": "GLM-4.5-Flash",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2025-07-28",
+  "prix_entree": 0,
+  "prix_sortie": 0,
+  "contexte": 131072,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4.5v",
+  "id": "glm-4.5v",
+  "nom": "GLM-4.5V",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2025-08-11",
+  "prix_entree": 0.6,
+  "prix_sortie": 1.8,
+  "contexte": 65536,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4.6",
+  "id": "glm-4.6",
+  "nom": "GLM-4.6",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2025-09-30",
+  "prix_entree": 0.6,
+  "prix_sortie": 2.2,
+  "contexte": 202752,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4.6v",
+  "id": "glm-4.6v",
+  "nom": "GLM-4.6V",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2025-12-08",
+  "prix_entree": 0.3,
+  "prix_sortie": 0.9,
+  "contexte": 131072,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4.6v-flash",
+  "id": "glm-4.6v-flash",
+  "nom": "GLM-4.6V-Flash",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2025-12-08",
+  "prix_entree": 0,
+  "prix_sortie": 0,
+  "contexte": 131072,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4.7",
+  "id": "glm-4.7",
+  "nom": "GLM-4.7",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2025-12-22",
+  "prix_entree": 0.6,
+  "prix_sortie": 2.2,
+  "contexte": 202752,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4.7-flash",
+  "id": "glm-4.7-flash",
+  "nom": "GLM-4.7-Flash",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-01-19",
+  "prix_entree": 0,
+  "prix_sortie": 0,
+  "contexte": 202752,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-4.7-flashx",
+  "id": "glm-4.7-flashx",
+  "nom": "GLM-4.7-FlashX",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-01-19",
+  "prix_entree": 0.07,
+  "prix_sortie": 0.4,
+  "contexte": 202752,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-5",
+  "id": "glm-5",
+  "nom": "GLM-5",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-02-12",
+  "prix_entree": 1,
+  "prix_sortie": 3.2,
+  "contexte": 202752,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-5-turbo",
+  "id": "glm-5-turbo",
+  "nom": "GLM-5-Turbo",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-03-15",
+  "prix_entree": 1.2,
+  "prix_sortie": 4,
+  "contexte": 202752,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-5.1",
+  "id": "glm-5.1",
+  "nom": "GLM-5.1",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-04-07",
+  "prix_entree": 1.4,
+  "prix_sortie": 4.4,
+  "contexte": 202752,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-5.2",
+  "id": "glm-5.2",
+  "nom": "GLM-5.2",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-06-16",
+  "prix_entree": 1.4,
+  "prix_sortie": 4.4,
+  "contexte": 1000000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-5.3",
+  "id": "glm-5.3",
+  "nom": "GLM-5.3",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-08-14",
+  "prix_entree": 1.4,
+  "prix_sortie": 4.4,
+  "contexte": 1000000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-5.3-flash",
+  "id": "glm-5.3-flash",
+  "nom": "GLM-5.3-Flash",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-08-26",
+  "prix_entree": 0.15,
+  "prix_sortie": 0.5,
+  "contexte": 1000000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-5.3-flashx",
+  "id": "glm-5.3-flashx",
+  "nom": "GLM-5.3-FlashX",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-09-18",
+  "prix_entree": 0.37,
+  "prix_sortie": 1.25,
+  "contexte": 1000000,
+  "poids_ouverts": true,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-5.3-flashx-legal",
+  "id": "glm-5.3-flashx-legal",
+  "nom": "GLM-5.3-FlashX-Legal",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-11-02",
+  "prix_entree": 0.37,
+  "prix_sortie": 1.25,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-5.4",
+  "id": "glm-5.4",
+  "nom": "GLM-5.4",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-11-23",
+  "prix_entree": 1.4,
+  "prix_sortie": 4.4,
+  "contexte": 1000000,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
+  "cle": "zai/glm-5v-turbo",
+  "id": "glm-5v-turbo",
+  "nom": "GLM-5V-Turbo",
+  "editeur": "Z.ai (GLM)",
+  "sortie": "2026-04-02",
+  "prix_entree": 1.2,
+  "prix_sortie": 4,
+  "contexte": 202752,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video",
+   "pdf"
+  ],
+  "sorties": [
+   "text"
+  ]
+ }
+]

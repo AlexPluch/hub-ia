@@ -1,0 +1,31 @@
+"""Lecture et écriture des JSON. Écriture atomique : jamais de fichier à moitié écrit."""
+import json
+import os
+import tempfile
+
+
+def lire(chemin, defaut):
+    try:
+        return json.loads(chemin.read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return defaut
+
+
+def ecrire(chemin, donnees):
+    chemin.parent.mkdir(parents=True, exist_ok=True)
+    texte = json.dumps(donnees, ensure_ascii=False, indent=1) + "\n"
+    descripteur, temporaire = tempfile.mkstemp(dir=chemin.parent, suffix=".tmp")
+    try:
+        with os.fdopen(descripteur, "w", encoding="utf-8") as fichier:
+            fichier.write(texte)
+        os.chmod(temporaire, 0o644)
+        os.replace(temporaire, chemin)
+    except BaseException:
+        os.unlink(temporaire)
+        raise
+
+
+def verifier_volume(nom, avant, apres):
+    """Refuse une collecte qui perd plus de la moitié des données : source sans doute cassée."""
+    if avant and apres < avant / 2:
+        raise ValueError(f"{nom} : {apres} éléments au lieu de {avant}, anciennes données gardées")

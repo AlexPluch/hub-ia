@@ -1,0 +1,21 @@
+# Secrets : NE JAMAIS COMMITER
+.env
+.env.*
+*.pem
+*.key
+
+# Python / outils
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Réglages locaux de Claude Code
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Données privées et suivi personnel (dépôt destiné à être public)
+prive/
+About.md
+*.tmp

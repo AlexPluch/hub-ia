@@ -1,0 +1,40 @@
+{
+  "arena": [
+    {"id": "conversation", "titre": "Conversation générale", "config": "text", "categorie": "overall"},
+    {"id": "francais", "titre": "Réponses en français", "config": "text", "categorie": "french"},
+    {"id": "redaction", "titre": "Rédaction", "config": "text", "categorie": "creative_writing"},
+    {"id": "maths", "titre": "Mathématiques", "config": "text", "categorie": "math"},
+    {"id": "code-web", "titre": "Code (applications web)", "config": "webdev", "categorie": "overall"},
+    {"id": "agents", "titre": "Agents", "config": "agent", "categorie": "overall"},
+    {"id": "vision", "titre": "Lecture d'images", "config": "vision", "categorie": "overall"},
+    {"id": "recherche", "titre": "Recherche web", "config": "search", "categorie": "overall"},
+    {"id": "image", "titre": "Création d'images", "config": "text_to_image", "categorie": "overall"},
+    {"id": "retouche", "titre": "Retouche d'images", "config": "image_edit", "categorie": "overall"},
+    {"id": "video", "titre": "Création de vidéos", "config": "text_to_video", "categorie": "overall"}
+  ],
+  "epoch": [
+    {"id": "raisonnement-scientifique", "titre": "Raisonnement scientifique (GPQA Diamond)", "fichier": "gpqa_diamond.csv"},
+    {"id": "maths-avancees", "titre": "Maths avancées (FrontierMath, niveaux 1 à 3)", "fichier": "frontiermath_tiers_1_3_v2.csv"},
+    {"id": "exactitude", "titre": "Exactitude des faits (SimpleQA Verified)", "fichier": "simpleqa_verified.csv"}
+  ],
+  "editeurs": {
+    "openai": "OpenAI", "anthropic": "Anthropic", "google": "Google", "mistral": "Mistral AI",
+    "deepseek": "DeepSeek", "xai": "xAI", "alibaba": "Alibaba (Qwen)", "meta": "Meta",
+    "moonshotai": "Moonshot AI (Kimi)", "zai": "Z.ai (GLM)", "minimax": "MiniMax",
+    "cohere": "Cohere", "xiaomi": "Xiaomi (MiMo)"
+  },
+  "flux": [
+    {"editeur": "OpenAI", "type": "annonce", "url": "https://openai.com/news/rss.xml"},
+    {"editeur": "Google", "type": "annonce", "url": "https://blog.google/technology/ai/rss/"},
+    {"editeur": "Google DeepMind", "type": "annonce", "url": "https://deepmind.google/blog/rss.xml"},
+    {"editeur": "Mistral AI", "type": "annonce", "url": "https://mistral.ai/rss.xml"},
+    {"editeur": "Hugging Face", "type": "annonce", "url": "https://huggingface.co/blog/feed.xml"},
+    {"editeur": "Anthropic", "type": "outil", "produit": "Claude Code", "url": "https://github.com/anthropics/claude-code/releases.atom"},
+    {"editeur": "OpenAI", "type": "outil", "produit": "Codex", "url": "https://github.com/openai/codex/releases.atom"},
+    {"editeur": "Google", "type": "outil", "produit": "Gemini CLI", "url": "https://github.com/google-gemini/gemini-cli/releases.atom"},
+    {"editeur": "Ollama", "type": "outil", "produit": "Ollama", "url": "https://github.com/ollama/ollama/releases.atom"},
+    {"editeur": "n8n", "type": "outil", "produit": "n8n", "url": "https://github.com/n8n-io/n8n/releases.atom"},
+    {"editeur": "ComfyUI", "type": "outil", "produit": "ComfyUI", "url": "https://github.com/comfyanonymous/ComfyUI/releases.atom"}
+  ],
+  "notes_anthropic": "https://platform.claude.com/docs/en/release-notes/overview.md"
+}
