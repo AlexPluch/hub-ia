@@ -1,0 +1,144 @@
+{
+ "dGqjg21qvp4": {
+  "resume": "Une introduction aux LLM pour débutants : comment ils sont entraînés, pourquoi ils inventent et comment mieux leur parler.",
+  "points": [
+   [
+    0,
+    "Un LLM prédit le token suivant (un mot ou un morceau de mot) d'après les textes vus pendant son entraînement."
+   ],
+   [
+    2,
+    "Le pré-entraînement représente l'essentiel du travail. Vient ensuite un affinage, qui lui apprend à répondre utilement."
+   ],
+   [
+    2,
+    "Plus de paramètres ne veut pas dire meilleur choix : un modèle plus petit ou plus ancien suffit souvent, pour moins cher."
+   ],
+   [
+    6,
+    "Pour limiter les inventions : lui fournir des sources (RAG) et baisser la température, qui règle la variété des réponses."
+   ],
+   [
+    12,
+    "Un bon prompt est précis, donne du contexte et un rôle, montre quelques exemples et demande un raisonnement par étapes."
+   ]
+  ],
+  "attention": "Vidéo de mars 2025 : les prix et les écrans montrés ont pu changer. Le fine-tuning y est présenté comme la voie normale pour spécialiser un modèle ; pour ajouter des connaissances, on commence en général par le RAG. Lien de parrainage pour une banque vers 4 min."
+ },
+ "BXUiK-wLn0Q": {
+  "resume": "Pourquoi la facture d'une application à base de LLM grimpe, et cinq leviers pour la réduire.",
+  "points": [
+   [
+    4,
+    "Les tokens de sortie coûtent plusieurs fois plus cher que ceux d'entrée, car ils sont produits un par un."
+   ],
+   [
+    6,
+    "Un agent renvoie tout l'historique à chaque appel : c'est ce contexte répété qui finit par peser le plus."
+   ],
+   [
+    9,
+    "Mettre en cache le début du prompt (consignes, outils, documents) et placer à la fin ce qui change."
+   ],
+   [
+    10,
+    "Choisir le modèle selon la tâche : un petit pour extraire ou classer, un grand pour raisonner."
+   ],
+   [
+    12,
+    "Passer par l'API batch, environ deux fois moins chère, pour ce qui peut attendre."
+   ],
+   [
+    15,
+    "Dans Claude Code : /clear entre deux sujets, serveurs MCP inutiles désactivés, demandes ciblées sur les bons fichiers."
+   ]
+  ],
+  "attention": "Vers 5 et 6 min, l'auteur inverse entrée et sortie par erreur : c'est bien la sortie la plus chère. Les pourcentages d'économie sont ses estimations. Chez certains fournisseurs, la première mise en cache coûte un peu plus cher que l'entrée normale."
+ },
+ "v8hMT8HYoNk": {
+  "resume": "Confier l'installation et l'entretien de ses serveurs à Claude Code, avec les clés rangées dans Doppler.",
+  "points": [
+   [
+    4,
+    "L'agent s'occupe du DNS, des ports, du pare-feu et des installations ; l'auteur décrit seulement ce qu'il veut."
+   ],
+   [
+    4,
+    "Un serveur par rôle : production, préproduction, outils open source, agent."
+   ],
+   [
+    9,
+    "L'extension de l'hébergeur donne à Claude Code l'accès à tout le compte, pas à un seul serveur."
+   ],
+   [
+    11,
+    "Premier réflexe sur un serveur neuf : connexion par clé SSH seulement, pare-feu actif, Fail2Ban, Docker."
+   ],
+   [
+    13,
+    "Doppler garde les clés d'API à la place des fichiers .env dispersés sur le poste et les serveurs."
+   ]
+  ],
+  "attention": "L'hébergeur montré sponsorise la chaîne. La vidéo parle peu des risques : donner un compte entier à un agent demande des droits limités, des sauvegardes testées et une relecture des commandes sensibles."
+ },
+ "_i12oRKm8pc": {
+  "resume": "Ce qui fait la valeur d'un agent n'est pas l'outil, mais la méthode qu'on lui donne et les contrôles placés autour.",
+  "points": [
+   [
+    0,
+    "Un agent, c'est un modèle, des consignes et des outils, lancés dans un environnement comme n8n ou Hermes."
+   ],
+   [
+    8,
+    "Les agents tout faits déçoivent : ils appliquent la méthode de quelqu'un d'autre, que personne ne sait corriger."
+   ],
+   [
+    14,
+    "Avancer par paliers : à la main, puis assisté, puis validation du résultat final, et enfin en autonomie."
+   ],
+   [
+    18,
+    "Ne jamais laisser l'action finale directement au modèle : une étape de vérification passe avant l'envoi."
+   ],
+   [
+    19,
+    "Demander une réponse en JSON permet de la contrôler avec du code classique ou un second modèle."
+   ],
+   [
+    26,
+    "Même action à chaque fois : un script suffit. Méthode connue mais cas variables : un agent. Sinon : un humain."
+   ]
+  ],
+  "attention": "Les taux de réussite cités sont des ordres de grandeur donnés par l'auteur, sans mesure publiée. Il fait aussi la promotion de sa propre masterclass."
+ },
+ "x-KZfxHeih4": {
+  "resume": "Chercher par le sens dans ses propres documents, en local, avec deux outils légers : QMD et LEANN.",
+  "points": [
+   [
+    0,
+    "Un RAG retrouve les passages proches du sens de la question, même sans mot commun, puis le modèle rédige la réponse."
+   ],
+   [
+    3,
+    "QMD est le plus simple à prendre en main, mais ne lit que le Markdown. LEANN accepte aussi le texte et les PDF."
+   ],
+   [
+    6,
+    "Avec QMD : créer une collection à partir d'un dossier, puis calculer les vecteurs. Le premier calcul est le plus long."
+   ],
+   [
+    10,
+    "« qmd search » cherche les mots exacts ; « qmd query » combine les mots et le sens."
+   ],
+   [
+    12,
+    "Branchés en serveur MCP, les deux outils sont utilisables depuis Claude Code ou OpenCode."
+   ],
+   [
+    23,
+    "Garder la date, l'adresse et les mots-clés dans les fichiers améliore nettement les réponses."
+   ]
+  ],
+  "attention": "Les deux outils sont jeunes : l'auteur rencontre des erreurs pendant la démonstration. L'index reste sur la machine, mais les passages trouvés partent chez le fournisseur du modèle si l'on utilise Claude Code."
+ }
+}

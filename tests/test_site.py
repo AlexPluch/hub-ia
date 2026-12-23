@@ -1,5 +1,6 @@
 """Tests du générateur de pages, sur des données fabriquées."""
 import json
+import re
 import shutil
 import tempfile
 import unittest
@@ -76,6 +77,10 @@ class Pages(unittest.TestCase):
                                      "minutes": 10, "ajout": "2026-12-23", "retrait": None}])
         (self.racine / "config/bibliotheque.json").write_text(json.dumps(
             {"rubriques": [{"id": "code", "titre": "Code"}], "videos": {"aaaaaaaaaaa": "code"}}))
+        (self.racine / "config/resumes.json").write_text(json.dumps(
+            {"aaaaaaaaaaa": {"resume": PIEGE, "points": [[2, "Point clé " + PIEGE]], "attention": PIEGE}}))
+        (self.racine / "config/liens.json").write_text(json.dumps(
+            [{"rubrique": "code", "titre": PIEGE, "url": "https://a.test", "description": PIEGE}]))
         self.etat = {"arena": {"dernier_succes": "2026-12-23T08:00:00+00:00", "erreur": None}}
         self.ecrire("etat.json", self.etat)
 
@@ -85,7 +90,8 @@ class Pages(unittest.TestCase):
 
     def test_contenu_externe_echappe(self):
         for nom, texte in site.construire(self.racine).items():
-            self.assertNotIn(PIEGE.lower(), texte.lower(), nom)
+            if isinstance(texte, str):  # images et polices : octets, sans texte externe
+                self.assertNotIn(PIEGE.lower(), texte.lower(), nom)
 
     def test_statut_des_videos(self):
         v = lambda jour, retrait=None: {"date": jour, "retrait": retrait}
@@ -94,6 +100,36 @@ class Pages(unittest.TestCase):
                 (v("2026-06-01"), "fondamentaux", "à jour"), (v(None), "code", "à revérifier"),
                 (v("2026-12-01", "2026-12-20"), "code", "dépassé")]:
             self.assertEqual(site.statut(video, rubrique, "2026-12-23"), attendu)
+
+    def test_resume_renvoie_au_bon_moment(self):
+        texte = site.construire(self.racine)["bibliotheque.html"]
+        self.assertIn("Point clé", texte)
+        self.assertIn("watch?v=aaaaaaaaaaa&amp;t=120s", texte)
+
+    def test_icones_images_et_licences_presentes(self):
+        pages = site.construire(self.racine)
+        html = "".join(t for nom, t in pages.items() if nom.endswith(".html"))
+        connues = set(re.findall(r'<symbol id="([^"]+)"', pages["icones.svg"]))
+        cites = {*re.findall(r'icones\.svg#([^"]+)"', html), *site.ICONES_USAGES.values(),
+                 *site.ICONES_RUBRIQUES.values(), *("m-" + m for m in site.MARQUES.values())}
+        self.assertLessEqual(cites, connues)
+        self.assertNotRegex(pages["icones.svg"], r"(?i)<script|\son\w+=|href=")
+        for nom in site.IMAGES:
+            self.assertIn(f"images/{nom}.webp", pages)
+        self.assertEqual(3, sum(nom.startswith("licences/") for nom in pages))
+
+    def test_logo(self):
+        self.assertIn("#m-google", site.logo("Google DeepMind"))
+        self.assertEqual("", site.logo("Inconnu"))
+        self.assertEqual("", site.logo(None))
+
+    def test_config_reelle_coherente(self):
+        lire = lambda nom: json.loads((RACINE / "config" / nom).read_text())
+        config, resumes = lire("bibliotheque.json"), lire("resumes.json")
+        rubriques = {r["id"] for r in config["rubriques"]}
+        self.assertLessEqual(set(config["videos"].values()), rubriques)
+        self.assertLessEqual({x["rubrique"] for x in lire("liens.json")}, rubriques)
+        self.assertLessEqual(set(resumes), set(config["videos"]))
 
     def test_nouveautes_anciennes_masquees(self):
         self.assertNotIn("trop ancien", site.construire(self.racine)["nouveautes.html"])

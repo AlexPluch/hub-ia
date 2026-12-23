@@ -16,11 +16,15 @@ def ecrire(chemin, donnees):
 
 
 def ecrire_texte(chemin, texte):
+    ecrire_octets(chemin, texte.encode("utf-8"))
+
+
+def ecrire_octets(chemin, octets):
     chemin.parent.mkdir(parents=True, exist_ok=True)
     descripteur, temporaire = tempfile.mkstemp(dir=chemin.parent, suffix=".tmp")
     try:
-        with os.fdopen(descripteur, "w", encoding="utf-8") as fichier:
-            fichier.write(texte)
+        with os.fdopen(descripteur, "wb") as fichier:
+            fichier.write(octets)
         os.chmod(temporaire, 0o644)
         os.replace(temporaire, chemin)
     except BaseException:

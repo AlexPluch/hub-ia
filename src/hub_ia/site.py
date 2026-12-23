@@ -12,11 +12,36 @@ PAGES = [("index.html", "Accueil"), ("comparatifs.html", "Comparatifs"), ("nouve
 FRAICHEUR = {"fondamentaux": 365, "societe": 365}
 FRAICHEUR_DEFAUT = 90
 FINE = "\u202f"  # espace fine insécable
-CSP = ("default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; "
+CSP = ("default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; "
        "img-src 'self' data:; base-uri 'none'; form-action 'none'")
 ICONE = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E"
-         "%3Crect width='16' height='16' rx='3' fill='%230a5c63'/%3E%3Cpath d='M3 11h6M5 8h6M7 5h6' "
-         "stroke='white' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E")
+         "%3Crect width='16' height='16' rx='4' fill='%23ff7a52'/%3E%3Cpath d='M8 14V9M8 9 4 3M8 9l4-6M8 7V2' "
+         "stroke='%2317171c' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")
+ICONES_USAGES = {
+    "conversation": "message-circle", "francais": "languages", "redaction": "pen-line", "maths": "sigma",
+    "code-web": "code", "agents": "bot", "vision": "scan-eye", "recherche": "globe", "image": "image",
+    "retouche": "wand-sparkles", "video": "clapperboard", "raisonnement-scientifique": "flask-conical",
+    "maths-avancees": "square-function", "exactitude": "badge-check"}
+ICONES_RUBRIQUES = {
+    "modeles": "box", "code": "code", "local": "cpu", "image": "image", "audio": "audio-lines",
+    "automatisation": "workflow", "fondamentaux": "graduation-cap", "societe": "users"}
+# Début ou partie du nom d'éditeur → logo de assets/icones.svg. Sans correspondance, pas de logo.
+MARQUES = {
+    "hugging": "huggingface", "openai": "openai", "anthropic": "anthropic", "google": "google", "mistral": "mistral",
+    "meta": "meta", "alibaba": "qwen", "qwen": "qwen", "z.ai": "zai", "zai": "zai", "xai": "xai", "minimax": "minimax",
+    "moonshot": "moonshot", "xiaomi": "xiaomimimo", "deepseek": "deepseek", "cohere": "cohere", "ollama": "ollama",
+    "comfyui": "comfyui", "n8n": "n8n"}
+IMAGES = {  # fichier : (largeur, hauteur, description, crédit, page d'origine)
+    "neurone": (900, 1222, "Dessin à l'encre de deux neurones aux ramifications denses", "Santiago Ramón y Cajal, neurones de Purkinje",
+                "https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg"),
+    "turc": (900, 911, "Gravure d'un automate joueur d'échecs, un homme caché dans son meuble", "Joseph Racknitz, le Turc mécanique, 1789",
+             "https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_3.jpg"),
+    "machine": (700, 864, "Gravure des colonnes de roues chiffrées d'une machine à calculer", "La machine à différences de Babbage, 1853",
+                "https://commons.wikimedia.org/wiki/File:Difference_engine_plate_1853.jpg"),
+    "presse": (1000, 665, "Gravure d'une foule autour d'une grande presse à imprimer", "Harper's Weekly, 23 décembre 1876",
+               "https://commons.wikimedia.org/wiki/File:1876_printing_press_Harpers_Weekly_Dec23.png"),
+    "lecture": (1000, 579, "Gravure d'une immense salle de lecture sous une coupole", "Salle de lecture du British Museum, 1859",
+                "https://commons.wikimedia.org/wiki/File:Reading-room_of_the_British_Museum_LCCN2007682650.jpg")}
 
 
 # --- Mise en forme -----------------------------------------------------------
@@ -59,6 +84,26 @@ def lien(url, texte, langue=None):
     return f'<a href="{escape(url)}"{attribut} rel="noopener">{escape(texte)}</a>'
 
 
+def icone(nom):
+    return f'<svg class="ic" aria-hidden="true"><use href="icones.svg#{nom}"/></svg>'
+
+
+def logo(editeur):
+    nom = (editeur or "").lower()
+    return next((icone("m-" + fichier) for cle, fichier in MARQUES.items() if cle in nom), "")
+
+
+def image(nom, differee=True):
+    largeur, hauteur, description, _, _ = IMAGES[nom]
+    return (f'<img src="images/{nom}.webp" width="{largeur}" height="{hauteur}" alt="{escape(description)}"'
+            f'{" loading=lazy" if differee else ""}>')
+
+
+def banniere(titre, chapo, nom_image, couleur):
+    return (f'<div class="tuile banniere {couleur}"><div><h1>{titre}</h1><p class="chapo">{chapo}</p></div>'
+            f'{image(nom_image, differee=False)}</div>')
+
+
 # --- Données dérivées --------------------------------------------------------
 
 def nom_affiche(modele, prix):
@@ -93,6 +138,7 @@ def moins_cher(classement, prix, parmi=10):
 def page(fichier, titre, description, corps, collecte):
     menu = "".join(
         f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{t}</a>' for f, t in PAGES)
+    credits = "".join(f"<li>{lien(url, credit)}</li>" for _, _, _, credit, url in IMAGES.values())
     return f"""<!doctype html>
 <html lang="fr">
 <head>
@@ -102,6 +148,7 @@ def page(fichier, titre, description, corps, collecte):
 <title>{escape(titre)}</title>
 <meta name="description" content="{escape(description)}">
 <link rel="icon" href="{ICONE}">
+<link rel="preload" href="polices/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 <script src="hub.js" defer></script>
 </head>
@@ -120,13 +167,18 @@ def page(fichier, titre, description, corps, collecte):
 {lien("https://epoch.ai/benchmarks", "Epoch AI")}, sous licence
 {lien("https://creativecommons.org/licenses/by/4.0/deed.fr", "CC BY 4.0")}. Prix et caractéristiques :
 {lien("https://models.dev", "models.dev")}, sous licence MIT.</p>
+<details><summary>Crédits des images, icônes et logos</summary>
+<p>Gravures et dessins du domaine public, par Wikimedia Commons :</p><ul>{credits}</ul>
+<p>Icônes {lien("https://lucide.dev", "Lucide")} (ISC), logos {lien("https://github.com/lobehub/lobe-icons", "Lobe Icons")} (MIT),
+police {lien("https://github.com/schibsted/schibsted-grotesk", "Schibsted Grotesk")} (OFL). Les logos sont des marques
+de leurs propriétaires ; ce site n'est lié à aucun d'eux.</p></details>
 </footer>
 </body>
 </html>
 """
 
 
-def accueil(classements, prix, frise, etat):
+def accueil(classements, prix, frise, etat, nb_videos, nb_liens):
     lignes = []
     for c in classements:
         premier, egaux, eco = c["modeles"][0], ex_aequo(c), moins_cher(c, prix)
@@ -142,8 +194,8 @@ def accueil(classements, prix, frise, etat):
         else:
             choix = '<span class="absent">prix non connus</span>'
         lignes.append(
-            f'<tr><th scope="row"><a href="comparatifs.html#{c["id"]}">{escape(c["titre"].partition(" (")[0])}</a></th>'
-            f'<td data-nom="En tête"><strong>{escape(nom_affiche(premier, prix))}</strong> {suite}</td>'
+            f'<tr><th scope="row"><a href="comparatifs.html#{c["id"]}">{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"].partition(" (")[0])}</a></th>'
+            f'<td data-nom="En tête">{logo(premier.get("editeur"))}<strong>{escape(nom_affiche(premier, prix))}</strong> {suite}</td>'
             f'<td data-nom="Le moins cher du top 10">{choix}</td></tr>')
 
     sorties = [e for e in frise if e["type"] == "modèle" and not e["mineure"]][:8]
@@ -157,8 +209,22 @@ def accueil(classements, prix, frise, etat):
     pannes = [nom for nom, s in etat.items() if s["erreur"]]
     alerte = (f'<p class="alerte"><strong>Données incomplètes.</strong> Sources en échec à la dernière collecte : '
               f'{escape(", ".join(pannes))}. Leurs dernières données connues sont affichées.</p>') if pannes else ""
-    return f"""{alerte}<h1>Quel modèle d'IA pour quel usage</h1>
+    recent = ""
+    if sorties:
+        e = sorties[0]
+        m = prix.get(e.get("modele"))
+        recent = f"""<a class="tuile jaune recent" href="nouveautes.html"><h2>Vient de sortir</h2>
+<p class="nom">{logo(e["editeur"])}{escape(e["titre"])}</p>
+<p>{escape(e["editeur"])}, {date_fr(e["date"], annee=False)}{f"<br>{tarif(m)} par million de tokens" if tarif(m) else ""}</p></a>"""
+    return f"""{alerte}<div class="mosaique">
+<div class="tuile corail heros"><div><h1>Quel modèle d'IA pour quel usage</h1>
 <p class="chapo">Les meilleurs modèles du moment, usage par usage, et ce qui vient de sortir.</p>
+<p><a class="bouton" href="comparatifs.html">Voir les classements</a></p></div>{image("neurone", differee=False)}</div>
+{recent}
+<a class="tuile vert rayons" href="bibliotheque.html"><h2>Bibliothèque</h2>
+<p>{nb_videos} vidéos et {nb_liens} liens choisis, classés par sujet.</p>{image("lecture", differee=False)}</a>
+</div>
+<h2 class="titre">En tête, usage par usage</h2>
 <table class="usages">
 <thead><tr><th scope="col">Usage</th><th scope="col">En tête</th><th scope="col">Le moins cher du top 10</th></tr></thead>
 <tbody>{"".join(lignes)}</tbody></table>
@@ -168,7 +234,11 @@ Prix en dollars par million de tokens, en entrée / en sortie.</p>
 <section><h2>Derniers modèles</h2><ol class="frise">{modeles}</ol>
 <p><a href="nouveautes.html">Toutes les nouveautés</a></p></section>
 <section><h2>Dernières versions des outils</h2><ol class="frise">{"".join(outils)}</ol></section>
-</div>"""
+</div>
+<section class="tuile lilas recit"><div><h2>Un bon score peut cacher quelque chose</h2>
+<p>À partir de 1770, le Turc mécanique a battu ses adversaires aux échecs. Un joueur était caché dans le meuble.</p>
+<p>Les classements ont aussi leurs angles morts. Avant de choisir, regarder la marge d'erreur, la date du relevé et le prix,
+puis essayer le modèle sur son propre travail.</p></div>{image("turc")}</section>"""
 
 
 def entree(e, prix):
@@ -188,7 +258,7 @@ def entree(e, prix):
     return (f'<li data-type="{escape(e["type"])}" data-editeur="{escape(e["editeur"])}"'
             f'{" data-mineure" if e["mineure"] else ""}>'
             f'<time datetime="{e["date"]}">{date_fr(e["date"], annee=False)}</time>'
-            f'<div>{titre} <span class="editeur">{escape(e["editeur"])}</span>{details}</div></li>')
+            f'<div>{titre} <span class="editeur">{logo(e["editeur"])}{escape(e["editeur"])}</span>{details}</div></li>')
 
 
 def tableau(c, prix):
@@ -220,7 +290,7 @@ def tableau(c, prix):
             f'<tr data-nom="{escape(nom.lower())}"{" data-ouvert" if ouvert(m, prix) else ""}'
             f'{" class=suite" if i >= VISIBLES else ""}>'
             f'<td class="n" data-tri="{m["rang"]}">{m["rang"]}</td>'
-            f'<th scope="row">{escape(nom)} {etiquettes}</th>'
+            f'<th scope="row">{logo(m.get("editeur"))}{escape(nom)} {etiquettes}</th>'
             f'<td class="n" data-tri="{-m["score"]}">{score}</td><td class="trace">{trace}</td>'
             f'<td class="n" data-tri="{connu["prix_sortie"] if cout else ""}">{cout or "<span class=absent>–</span>"}</td>'
             f'<td class="n ctx" data-tri="{-connu["contexte"] if ctx else ""}">{ctx or "<span class=absent>–</span>"}</td></tr>')
@@ -230,7 +300,7 @@ def tableau(c, prix):
     bouton = f'<button type="button" class="plus" hidden>Afficher {reste} modèles de plus</button>' if reste > 0 else ""
     tri = lambda t: f'<button type="button">{t}</button>'
     return f"""<section class="classement" id="{c["id"]}">
-<h2>{escape(c["titre"])}</h2>
+<h2>{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"])}</h2>
 <p>{escape(c["note"])} <span class="source">{lien(c["lien"], c["source"])}, {
         "relevé" if c["source"] == "Arena" else "dernier modèle testé sorti le" if c["source"] == "Epoch AI" else ""} {
         "du " if c["source"] == "Arena" else ""}{date_fr(c["date"])}</span></p>
@@ -242,9 +312,8 @@ def tableau(c, prix):
 
 
 def comparatifs(classements, prix):
-    menu = "".join(f'<a href="#{c["id"]}">{escape(c["titre"].partition(" (")[0])}</a>' for c in classements)
-    return f"""<h1>Comparatifs</h1>
-<p class="chapo">Un classement par usage, jamais de note globale : ces tests ne mesurent pas la même chose.</p>
+    menu = "".join(f'<a href="#{c["id"]}">{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"].partition(" (")[0])}</a>' for c in classements)
+    return f"""{banniere("Comparatifs", "Un classement par usage, jamais de note globale : ces tests ne mesurent pas la même chose.", "machine", "lilas")}
 <nav class="sommaire" aria-label="Classements">{menu}</nav>
 <form class="filtres" id="filtre-modeles" hidden>
 <label>Chercher un modèle <input type="search" name="nom" autocomplete="off"></label>
@@ -274,13 +343,15 @@ def nouveautes(frise, prix, jusqua):
         f'{l} ({sum(e["type"] == t for e in recentes)})</label>'
         for t, l in libelles.items() if t in presents)
     editeurs = "".join(f"<option>{escape(x)}</option>" for x in sorted({e["editeur"] for e in recentes}, key=str.lower))
-    return f"""<h1>Nouveautés</h1>
-<p class="chapo">Modèles, outils, prix et annonces des {JOURS} derniers jours.</p>
+    return f"""{banniere("Nouveautés", f"Modèles, outils, prix et annonces des {JOURS} derniers jours.", "presse", "jaune")}
 <form class="filtres" id="filtre-frise" hidden>{cases}
 <label class="case"><input type="checkbox" name="mineure"> Versions mineures</label>
 <label>Éditeur <select name="editeur"><option value="">Tous</option>{editeurs}</select></label>
 <output></output></form>
 {"".join(blocs)}"""
+
+
+NOMS_STATUTS = {"lien": "Outils et liens"}
 
 
 def statut(video, rubrique, jour):
@@ -292,11 +363,22 @@ def statut(video, rubrique, jour):
     return "à revérifier" if age > FRAICHEUR.get(rubrique, FRAICHEUR_DEFAUT) else "à jour"
 
 
-def bibliotheque(videos, config, jour):
+def bloc_resume(identifiant, resume):
+    if not resume:
+        return ""
+    points = "".join(
+        f'<li>{escape(texte)} {lien(f"https://www.youtube.com/watch?v={identifiant}&t={minute * 60}s", f"{minute} min")}</li>'
+        for minute, texte in resume["points"])
+    attention = f'<p><strong>À savoir.</strong> {escape(resume["attention"])}</p>' if resume.get("attention") else ""
+    return (f'<details><summary>Résumé</summary><p>{escape(resume["resume"])}</p>'
+            f'<ul>{points}</ul>{attention}</details>')
+
+
+def bibliotheque(videos, config, liens, resumes, jour):
     par_rubrique = {r["id"]: [] for r in config["rubriques"]}
     for v in videos:
         par_rubrique[config["videos"][v["id"]]].append(v)
-    blocs, options, comptes = [], [], {"à jour": 0, "à revérifier": 0, "dépassé": 0}
+    blocs, options, comptes = [], [], {"à jour": 0, "à revérifier": 0, "dépassé": 0, "lien": len(liens)}
     for r in config["rubriques"]:
         fiches = []
         for v in par_rubrique[r["id"]]:
@@ -304,20 +386,26 @@ def bibliotheque(videos, config, jour):
             comptes[etat] += 1
             quand = f'<time datetime="{v["date"]}">{date_fr(v["date"])}</time>' if v["date"] else "<span>Date inconnue</span>"
             duree = f"{v['minutes']}{FINE}min" if v["minutes"] else ""
+            resume = resumes.get(v["id"])
+            mots = " ".join([v["titre"], v["chaine"], *([resume["resume"], *(t for _, t in resume["points"])] if resume else [])])
             fiches.append(
-                f'<li data-statut="{etat}" data-nom="{escape((v["titre"] + " " + v["chaine"]).lower())}">{quand}'
+                f'<li data-statut="{etat}" data-nom="{escape(mots.lower())}">{quand}'
                 f'<div>{lien("https://www.youtube.com/watch?v=" + v["id"], v["titre"])}'
                 f'<small>{escape(v["chaine"])}{", " + duree if duree else ""}'
-                f'{"" if etat == "à jour" else f' <span class="etiquette">{etat}</span>'}</small></div></li>')
+                f'{"" if etat == "à jour" else f' <span class="etiquette">{etat}</span>'}</small>{bloc_resume(v["id"], resume)}</div></li>')
+        favoris = [
+            f'<li data-statut="lien" data-nom="{escape((x["titre"] + " " + x["description"]).lower())}"><span>{icone("link")}Lien</span>'
+            f'<div>{lien(x["url"], x["titre"])}<small>{escape(x["description"])}</small></div></li>'
+            for x in liens if x["rubrique"] == r["id"]]
+        fiches = favoris + fiches
         if fiches:
             options.append(f'<option value="{r["id"]}">{escape(r["titre"])} ({len(fiches)})</option>')
-            blocs.append(f'<section class="rubrique" id="{r["id"]}"><h2>{escape(r["titre"])}</h2>'
+            blocs.append(f'<section class="rubrique" id="{r["id"]}"><h2>{icone(ICONES_RUBRIQUES.get(r["id"], "library"))}{escape(r["titre"])}</h2>'
                          f'<ol class="frise longue">{"".join(fiches)}</ol></section>')
     cases = "".join(f'<label class="case"><input type="checkbox" name="statut" value="{s}"'
-                    f'{"" if s == "dépassé" else " checked"}> {s.capitalize()} ({n})</label>'
+                    f'{"" if s == "dépassé" else " checked"}> {NOMS_STATUTS.get(s, s.capitalize())} ({n})</label>'
                     for s, n in comptes.items() if n)
-    return f"""<h1>Bibliothèque</h1>
-<p class="chapo">Les vidéos que j'ai gardées sur l'IA, classées par sujet.</p>
+    return f"""{banniere("Bibliothèque", "Les vidéos, outils et liens que j'ai gardés sur l'IA, classés par sujet.", "lecture", "vert")}
 <form class="filtres" id="filtre-biblio" hidden>
 <label>Chercher <input type="search" name="nom" autocomplete="off"></label>
 <label>Sujet <select name="rubrique"><option value="">Tous</option>{"".join(options)}</select></label>
@@ -338,6 +426,8 @@ def construire(racine):
     frise = stockage.lire(donnees / "nouveautes.json", [])
     etat = stockage.lire(donnees / "etat.json", {})
     videos = stockage.lire(donnees / "videos.json", [])
+    liens = stockage.lire(racine / "config/liens.json", [])
+    resumes = stockage.lire(racine / "config/resumes.json", {})
     rubriques = stockage.lire(racine / "config/bibliotheque.json", {})
     if not (classements and prix and frise):
         raise SystemExit("Données absentes : lancer d'abord « make collecter ».")
@@ -345,7 +435,7 @@ def construire(racine):
     return {
         "index.html": page("index.html", "Hub IA : quel modèle pour quel usage",
                            "Les meilleurs modèles d'IA par usage, leurs prix et les dernières sorties.",
-                           accueil(classements, prix, frise, etat), collecte),
+                           accueil(classements, prix, frise, etat, sum(not v["retrait"] for v in videos), len(liens)), collecte),
         "comparatifs.html": page("comparatifs.html", "Comparatifs des modèles | Hub IA",
                                  "Classements des modèles d'IA par usage, avec score, marge d'erreur, prix et contexte.",
                                  comparatifs(classements, prix), collecte),
@@ -353,10 +443,13 @@ def construire(racine):
                                 "Les sorties de modèles et d'outils d'IA, filtrables par éditeur et par type.",
                                 nouveautes(frise, prix, collecte), collecte),
         "bibliotheque.html": page("bibliotheque.html", "Bibliothèque | Hub IA",
-                                  "Une sélection de vidéos sur l'IA, classées par sujet et par fraîcheur.",
-                                  bibliotheque(videos, rubriques, collecte), collecte),
+                                  "Une sélection de vidéos et d'outils sur l'IA, classées par sujet et par fraîcheur.",
+                                  bibliotheque(videos, rubriques, liens, resumes, collecte), collecte),
         "style.css": (racine / "assets/style.css").read_text(encoding="utf-8"),
         "hub.js": (racine / "assets/hub.js").read_text(encoding="utf-8"),
+        "icones.svg": (racine / "assets/icones.svg").read_text(encoding="utf-8"),
+        **{f"{dossier}/{f.name}": f.read_bytes()
+           for dossier in ("images", "polices", "licences") for f in sorted((racine / "assets" / dossier).iterdir())},
         ".nojekyll": "",
     }
 
@@ -365,9 +458,10 @@ def generer(racine, simulation, afficher=print):
     sortie = racine / "docs"
     for nom, contenu in construire(racine).items():
         chemin = sortie / nom
-        inchange = chemin.exists() and chemin.read_text(encoding="utf-8") == contenu
-        afficher(f"  {'inchangé' if inchange else 'modifié '}  {nom}  ({len(contenu.encode()) // 1024} Ko)")
+        contenu = contenu if isinstance(contenu, bytes) else contenu.encode("utf-8")
+        inchange = chemin.exists() and chemin.read_bytes() == contenu
+        afficher(f"  {'inchangé' if inchange else 'modifié '}  {nom}  ({len(contenu) // 1024} Ko)")
         if not simulation and not inchange:
-            stockage.ecrire_texte(chemin, contenu)
+            stockage.ecrire_octets(chemin, contenu)
     afficher("(simulation : rien n'a été écrit)" if simulation else f"Site dans {sortie}")
     return 0

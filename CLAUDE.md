@@ -14,15 +14,17 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `config/sources.json` : classements, éditeurs et flux suivis. Ajouter une source ici, pas dans le code.
 - `config/correspondances.json` : nom de modèle dans un classement → clé de `prix.json`, seulement quand le lien est certain.
 - `config/bibliotheque.json` : rubriques, et rubrique de chaque vidéo. Une vidéo sans rubrique n'est pas publiée.
+- `config/liens.json` : outils et liens validés par Alexandre. `config/resumes.json` : résumé de vidéo, points `[minute, texte]`, note « À savoir ». Jamais de transcription publiée.
 - `prive/` (hors Git) : `reglages.json` (playlist), `videos-a-classer.json` (nouveautés à valider), `videos-masquees.json` (exclues, avec la raison).
 - `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `site` (pages HTML), `stockage` (écriture atomique), `cli`.
-- `donnees/` et `docs/` : générés, à ne pas modifier à la main. Styles et script : `assets/`.
+- `donnees/` et `docs/` : générés, à ne pas modifier à la main. Styles, script, icônes, images, police et licences : `assets/`.
 
 ## Règles
 - Toujours simuler avant de collecter pour de vrai. Toute correction de lecture vient avec un test.
 - Ne jamais deviner un prix : un nom non reconnu ou ambigu reste sans prix.
 - Afficher la source et la date de chaque classement (CC-BY 4.0 : Arena, Epoch AI ; MIT : models.dev).
 - Nouveautés : titre et lien seulement, jamais le texte des éditeurs.
+- Images : domaine public seulement, déclarées dans `IMAGES` (`site.py`) avec crédit et page d'origine. Icône ou logo : symbole de `assets/icones.svg`.
 - Tout texte externe passe par `escape()`, tout lien par `lien()` (https obligatoire).
 - Vérifier une modification de page sur ordinateur et à 375 px de large, en clair et en sombre.
 

@@ -1,0 +1,134 @@
+[
+ {
+  "rubrique": "modeles",
+  "titre": "Claude",
+  "url": "https://claude.ai",
+  "description": "Assistant d'Anthropic."
+ },
+ {
+  "rubrique": "modeles",
+  "titre": "Perplexity",
+  "url": "https://www.perplexity.ai",
+  "description": "Moteur de réponse qui cite ses sources."
+ },
+ {
+  "rubrique": "modeles",
+  "titre": "Gemini Notebook",
+  "url": "https://notebooklm.google.com",
+  "description": "Interroger ses propres documents. Anciennement NotebookLM."
+ },
+ {
+  "rubrique": "modeles",
+  "titre": "Future Tools",
+  "url": "https://futuretools.io",
+  "description": "Annuaire d'outils d'IA, en anglais."
+ },
+ {
+  "rubrique": "code",
+  "titre": "GitHub Copilot",
+  "url": "https://github.com/features/copilot",
+  "description": "Assistant de code de GitHub."
+ },
+ {
+  "rubrique": "code",
+  "titre": "morluto/rea",
+  "url": "https://github.com/morluto/rea",
+  "description": "Rétro-ingénierie de logiciels à l'aide d'agents, open source."
+ },
+ {
+  "rubrique": "code",
+  "titre": "freefall",
+  "url": "https://github.com/walidboulanouar/freefall",
+  "description": "Agent open source piloté à la voix, qui agit à l'écran."
+ },
+ {
+  "rubrique": "code",
+  "titre": "ai-sprint-skills",
+  "url": "https://github.com/Melvynx/ai-sprint-skills",
+  "description": "Kit gratuit de skills pour se créer un second cerveau, en français."
+ },
+ {
+  "rubrique": "code",
+  "titre": "baoyu-youtube-transcript",
+  "url": "https://skills.sh/jimliu/baoyu-skills/baoyu-youtube-transcript",
+  "description": "Skill pour récupérer la transcription d'une vidéo YouTube."
+ },
+ {
+  "rubrique": "audio",
+  "titre": "Whisper",
+  "url": "https://github.com/openai/whisper",
+  "description": "Transcription de la parole en texte, open source."
+ },
+ {
+  "rubrique": "audio",
+  "titre": "Vocalinux",
+  "url": "https://github.com/VocaHQ/vocalinux",
+  "description": "Dictée vocale hors ligne pour Linux, open source."
+ },
+ {
+  "rubrique": "audio",
+  "titre": "Voxygen",
+  "url": "https://www.voxygen.fr/home",
+  "description": "Synthèse vocale française."
+ },
+ {
+  "rubrique": "audio",
+  "titre": "Retranscrire de l'audio / vidéo facilement avec l'IA de Whisper",
+  "url": "https://www.youtube.com/watch?v=3AhOl2q-TW4",
+  "description": "Vidéo de Korben."
+ },
+ {
+  "rubrique": "image",
+  "titre": "ArtCraft",
+  "url": "https://app.getartcraft.com",
+  "description": "Application de bureau pour créer des images et des vidéos."
+ },
+ {
+  "rubrique": "image",
+  "titre": "NightCafe",
+  "url": "https://creator.nightcafe.studio",
+  "description": "Création d'images en ligne, avec une communauté."
+ },
+ {
+  "rubrique": "automatisation",
+  "titre": "n8n",
+  "url": "https://n8n.io",
+  "description": "Automatisation par blocs, installable sur son propre serveur."
+ },
+ {
+  "rubrique": "automatisation",
+  "titre": "Installer n8n avec npm",
+  "url": "https://docs.n8n.io/deploy/host-n8n/install-options/install-with-npm",
+  "description": "Documentation officielle."
+ },
+ {
+  "rubrique": "automatisation",
+  "titre": "Zapier",
+  "url": "https://zapier.com",
+  "description": "Automatisation en ligne entre applications."
+ },
+ {
+  "rubrique": "automatisation",
+  "titre": "Make",
+  "url": "https://www.make.com/en",
+  "description": "Automatisation visuelle en ligne."
+ },
+ {
+  "rubrique": "automatisation",
+  "titre": "Devenir SURPUISSANT grâce à n8n",
+  "url": "https://www.youtube.com/watch?v=vQOjiORrfXU",
+  "description": "Vidéo de Shubham Sharma."
+ },
+ {
+  "rubrique": "automatisation",
+  "titre": "n8n Installation on a Debian System",
+  "url": "https://www.youtube.com/watch?v=XKhkpQ-He8g",
+  "description": "Vidéo de Jason McFeetors, en anglais."
+ },
+ {
+  "rubrique": "fondamentaux",
+  "titre": "Construire un chatbot à l'heure des LLMs",
+  "url": "https://blog.octo.com/construire-un-chatbot-a-l'heure-des-llms-1",
+  "description": "Article d'OCTO Technology."
+ }
+]

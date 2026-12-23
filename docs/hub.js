@@ -98,7 +98,7 @@ if (filtreBiblio) {
   filtreBiblio.hidden = false;
   // Recherche sans tenir compte des accents ni des majuscules.
   const simple = (t) => t.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
-  const fiches = [...document.querySelectorAll(".rubrique li")].map((li) => ({ li, texte: simple(li.dataset.nom) }));
+  const fiches = [...document.querySelectorAll(".rubrique .frise > li")].map((li) => ({ li, texte: simple(li.dataset.nom) }));
   const appliquer = () => {
     const mots = simple(filtreBiblio.nom.value).split(/\s+/).filter(Boolean);
     const statuts = new Set([...filtreBiblio.querySelectorAll("[name=statut]:checked")].map((c) => c.value));
@@ -110,9 +110,9 @@ if (filtreBiblio) {
       li.hidden = !garde;
       total += garde;
     });
-    document.querySelectorAll(".rubrique").forEach((s) => { s.hidden = !s.querySelector("li:not([hidden])"); });
+    document.querySelectorAll(".rubrique").forEach((s) => { s.hidden = !s.querySelector(".frise > li:not([hidden])"); });
     filtreBiblio.querySelector("output").textContent = total
-      ? `${total} vidéo${total > 1 ? "s" : ""}` : "Aucune vidéo avec ces filtres.";
+      ? `${total} résultat${total > 1 ? "s" : ""}` : "Rien avec ces filtres.";
   };
   filtreBiblio.addEventListener("input", appliquer);
   filtreBiblio.addEventListener("submit", (e) => e.preventDefault());
