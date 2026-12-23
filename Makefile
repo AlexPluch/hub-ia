@@ -1,4 +1,4 @@
-.PHONY: test simuler collecter videos site apercu
+.PHONY: test simuler collecter videos site apercu faits
 export PYTHONPATH := src
 
 test:        ## Tests hors ligne
@@ -15,6 +15,9 @@ videos:      ## Importe la playlist YouTube (lecture seule)
 
 site:        ## Génère les pages dans docs/
 	python3 -m hub_ia site
+
+faits:       ## Podcast : faits des 7 derniers jours
+	python3 -m hub_ia faits
 
 apercu:      ## Site en local : http://127.0.0.1:8770/
 	python3 -m http.server 8770 --bind 127.0.0.1 --directory docs

@@ -8,6 +8,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `make collecter` : collecte et écriture dans `donnees/`. Code 1 si une source a échoué ; ses anciennes données sont conservées.
 - `make videos` : importe la playlist YouTube avec `yt-dlp`, en lecture seule (`python3 -m hub_ia videos --dry-run` pour simuler).
 - `make site` : génère `docs/` à partir de `donnees/` et `assets/` (`python3 -m hub_ia site --dry-run` pour simuler).
+- `make faits` : podcast, faits des 7 derniers jours. `python3 -m hub_ia voix <episode.json> <sortie.json>` prépare le texte pour la voix (`--dry-run` pour simuler).
 - `make apercu` : site en local sur http://127.0.0.1:8770/.
 
 ## Structure
@@ -15,6 +16,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `config/correspondances.json` : nom de modèle dans un classement → clé de `prix.json`, seulement quand le lien est certain.
 - `config/bibliotheque.json` : rubriques, et rubrique de chaque vidéo. Une vidéo sans rubrique n'est pas publiée.
 - `config/liens.json` : outils et liens validés par Alexandre. `config/resumes.json` : résumé de vidéo, points `[minute, texte]`, note « À savoir ». Jamais de transcription publiée.
+- `config/prononciation.json` : nom → écriture phonétique pour la voix. `donnees/tetes.json` : historique des premiers de classement.
 - `prive/` (hors Git) : `reglages.json` (playlist), `videos-a-classer.json` (nouveautés à valider), `videos-masquees.json` (exclues, avec la raison).
 - `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `site` (pages HTML), `stockage` (écriture atomique), `cli`.
 - `donnees/` et `docs/` : générés, à ne pas modifier à la main. Styles, script, icônes, images, police et licences : `assets/`.

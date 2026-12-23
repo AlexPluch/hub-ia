@@ -1,10 +1,10 @@
-"""Commandes : python3 -m hub_ia collecter|videos|site [--dry-run]"""
+"""Commandes : python3 -m hub_ia collecter|videos|site|faits|voix [--dry-run]"""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import classements, nouveautes, prix, site, stockage, videos
+from . import classements, nouveautes, podcast, prix, site, stockage, videos
 from .noms import index_prix, rapprocher
 from .reseau import telecharger as telecharger_reseau
 
@@ -86,6 +86,8 @@ def collecter(racine, simulation, telecharger=telecharger_reseau, maintenant=Non
         stockage.ecrire(donnees / "classements.json", tous)
         stockage.ecrire(donnees / "nouveautes.json", frise)
         stockage.ecrire(donnees / "etat.json", etat)
+        historique = stockage.lire(donnees / "tetes.json", [])
+        stockage.ecrire(donnees / "tetes.json", podcast.noter_tetes(historique, tous, aujourdhui))
         afficher(f"Écrit dans {donnees}")
     return 1 if echecs else 0
 
@@ -99,7 +101,16 @@ def main(arguments=None):
     s.add_argument("--dry-run", action="store_true", help="liste les pages modifiées sans rien écrire")
     v = commandes.add_parser("videos", help="importe la playlist YouTube, en lecture seule")
     v.add_argument("--dry-run", action="store_true", help="compte les vidéos sans rien écrire")
+    commandes.add_parser("faits", help="podcast : affiche les faits des 7 derniers jours")
+    x = commandes.add_parser("voix", help="podcast : prépare le texte d'un épisode pour la synthèse vocale")
+    x.add_argument("episode", type=Path)
+    x.add_argument("sortie", type=Path)
+    x.add_argument("--dry-run", action="store_true", help="affiche le texte sans rien écrire")
     options = analyseur.parse_args(arguments)
+    if options.commande == "faits":
+        return podcast.afficher_faits(RACINE, datetime.now(timezone.utc).date().isoformat())
+    if options.commande == "voix":
+        return podcast.preparer_voix(RACINE, options.episode, options.sortie, options.dry_run)
     if options.commande == "site":
         return site.generer(RACINE, options.dry_run)
     if options.commande == "videos":
