@@ -1,0 +1,19 @@
+[Unit]
+Description=Hub IA : collecte des classements, prix et nouveautés (écrit dans donnees/, ne publie rien)
+# Trois essais au plus. Le Wi-Fi peut manquer juste après le réveil du PC.
+StartLimitIntervalSec=2h
+StartLimitBurst=3
+OnFailure=hub-ia-collecte-echec.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/projets/hub-ia
+ExecStart=/usr/bin/make collecter
+Restart=on-failure
+RestartSec=10min
+# « direct » : la notification d'échec part après le dernier essai, pas à chaque essai.
+RestartMode=direct
+TimeoutStartSec=10min
+Nice=10
+NoNewPrivileges=true
+Environment=PYTHONDONTWRITEBYTECODE=1

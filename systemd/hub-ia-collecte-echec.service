@@ -1,0 +1,6 @@
+[Unit]
+Description=Hub IA : notification quand la collecte échoue
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/notify-send --app-name="Hub IA" "Collecte incomplète" "Une source ne répond pas, ses anciennes données sont gardées. Détail : journalctl --user -u hub-ia-collecte"
