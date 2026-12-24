@@ -140,5 +140,549 @@
    ]
   ],
   "attention": "Les deux outils sont jeunes : l'auteur rencontre des erreurs pendant la démonstration. L'index reste sur la machine, mais les passages trouvés partent chez le fournisseur du modèle si l'on utilise Claude Code."
+ },
+ "MHR_i4doDMQ": {
+  "resume": "Un tour des fonctions de Claude Code, du premier lancement aux usages avancés, avec un fil rouge : garder un contexte court.",
+  "points": [
+   [
+    1,
+    "/init explore le projet et écrit un CLAUDE.md, relu au début de chaque session."
+   ],
+   [
+    4,
+    "Garder ce fichier court, et le faire renvoyer vers d'autres documents, lus seulement quand la tâche en a besoin."
+   ],
+   [
+    6,
+    "/context montre ce qui remplit la fenêtre ; /compact la résume ; /clear repart de zéro pour une nouvelle tâche."
+   ],
+   [
+    8,
+    "Sur un gros travail, le mode plan permet de relire et de valider la démarche avant toute modification."
+   ],
+   [
+    12,
+    "Des sous-agents traitent plusieurs parties en parallèle, chacun avec son propre contexte."
+   ],
+   [
+    17,
+    "/rewind revient à un message précédent, sans garder les échanges inutiles."
+   ],
+   [
+    21,
+    "Avec --worktree, chaque session travaille sur sa propre copie du projet, sans écraser les fichiers des autres."
+   ]
+  ],
+  "attention": "La vidéo date d'Opus 4.7. /loop expire aujourd'hui au bout de 30 jours, pas d'une journée, et /hooks sert à consulter les hooks : il n'active pas de notification à lui seul. Sauter toutes les autorisations est à réserver à une machine isolée. L'auteur vend ses services et renvoie vers sa communauté."
+ },
+ "Lb3jplNeiXo": {
+  "resume": "Sept conseils pour écrire des skills utiles : des modes d'emploi que l'IA n'ouvre que lorsque la tâche s'y prête.",
+  "points": [
+   [
+    1,
+    "Un skill est un dossier avec un fichier SKILL.md : une description, des instructions, parfois des documents et de petits programmes."
+   ],
+   [
+    3,
+    "Réussir d'abord la tâche avec l'IA, étape par étape, puis lui demander d'en faire un skill."
+   ],
+   [
+    6,
+    "La description décide de tout : c'est elle que l'IA lit pour savoir quand se servir du skill."
+   ],
+   [
+    8,
+    "Écrire des règles vérifiables (« 25 mots par diapositive » plutôt que « sois concis ») et dire pourquoi elles existent."
+   ],
+   [
+    9,
+    "Comparer le résultat avec et sans le skill : s'il n'apporte rien, l'alléger ou le supprimer."
+   ],
+   [
+    12,
+    "Lire un skill en entier avant de l'installer, programmes compris."
+   ]
+  ],
+  "attention": "L'étude citée à la fin existe : sur 31 132 skills analysés, 26,1 % avaient au moins une faille et 5,2 % des signes d'intention malveillante. En revanche, « 99 % d'amélioration » et « l'erreur n'arrivera plus jamais » sont des formules : un skill guide le modèle, il ne garantit rien."
+ },
+ "RPS5U6oa03o": {
+  "resume": "Avec les modèles récents, simplifier : moins de règles, moins de skills, et un agent capable de vérifier lui-même son travail.",
+  "points": [
+   [
+    1,
+    "Donner une tâche, ses limites et ce qui permet de dire qu'elle est finie, plutôt que de détailler chaque étape."
+   ],
+   [
+    4,
+    "Régler l'effort de réflexion avant de changer de modèle : Opus en effort bas peut valoir Sonnet en effort moyen."
+   ],
+   [
+    5,
+    "Donner un navigateur à l'agent pour qu'il teste et corrige son travail en boucle."
+   ],
+   [
+    7,
+    "Un CLAUDE.md trop long dégrade les réponses : viser moins de 100 lignes."
+   ],
+   [
+    11,
+    "Bloquer une action dangereuse par un hook, au lieu de l'interdire par une phrase : l'agent ne peut plus l'oublier."
+   ],
+   [
+    15,
+    "Préférer l'outil en ligne de commande d'un service, quand il existe, à un connecteur."
+   ]
+  ],
+  "attention": "Le mode plan existe toujours, et reste utile pour valider avant d'agir. « Mieux sans skill » est discutable : dans l'étude SkillsBench, des skills bien choisis font passer la réussite moyenne de 33,9 à 50,5 %. Connecter l'agent à ses comptes ou lui donner tous les droits demande une machine isolée. Vidéo sponsorisée par un vendeur de proxys, avec promotion d'une formation."
+ },
+ "o57vze1mzQE": {
+  "resume": "Ce qui remplit vraiment la mémoire de travail de Claude, et pourquoi les réponses des connecteurs pèsent plus que leur simple présence.",
+  "points": [
+   [
+    1,
+    "Avant le premier message, plus de la moitié de la fenêtre est déjà prise ou réservée dans son installation."
+   ],
+   [
+    3,
+    "Brancher un connecteur ne coûte presque rien : ses outils ne sont chargés qu'au moment de servir."
+   ],
+   [
+    4,
+    "Même recherche dans Notion : 3,6 fois plus de tokens avec le connecteur qu'avec l'outil en ligne de commande."
+   ],
+   [
+    8,
+    "Quand la fenêtre est pleine, la conversation est résumée. C'est normal, mais chaque résumé perd des détails."
+   ],
+   [
+    10,
+    "Un script qui enchaîne plusieurs actions ne renvoie que le résultat final, pas toutes les étapes."
+   ],
+   [
+    14,
+    "Une tâche par session, et un contexte qu'on nettoie de temps en temps."
+   ]
+  ],
+  "attention": "Les mesures viennent de deux essais sur son propre poste, avec une fenêtre de 200 000 tokens : elles donnent un ordre de grandeur. Un token n'est pas un mot entier, contrairement au raccourci de la vidéo. L'auteur renvoie plusieurs fois vers sa formation."
+ },
+ "YUPcbsMsA8A": {
+  "resume": "Cinq valeurs que l'IA ne remplace pas facilement, pour juger la solidité de son employeur et la sienne. Une réflexion, pas un tutoriel.",
+  "points": [
+   [
+    1,
+    "La confiance : plus il y a de contenus générés, plus une réputation construite dans la durée compte."
+   ],
+   [
+    7,
+    "Le contexte : les données et l'expérience accumulées, que le modèle seul n'a pas."
+   ],
+   [
+    9,
+    "La distribution : produire devient facile, être vu et écouté reste difficile."
+   ],
+   [
+    13,
+    "Le jugement : savoir quoi faire. Ses 100 « TODO » confiés à l'IA ont presque tous fini à la poubelle."
+   ],
+   [
+    17,
+    "La responsabilité : même si l'agent écrit le code, quelqu'un doit en répondre."
+   ],
+   [
+    19,
+    "Dire « j'aurais dû mieux demander » plutôt que « Claude s'est trompé »."
+   ]
+  ],
+  "attention": "C'est une opinion, inspirée d'un article de Nate B. Jones, sans étude à l'appui. L'auteur le dit lui-même : une seule de ces cinq valeurs, bien tenue, suffit. Il invite à rejoindre sa newsletter."
+ },
+ "GjS6_dKhETs": {
+  "resume": "Un seul agent polyvalent avec des skills, plutôt qu'un agent par métier. Démonstration avec des miniatures YouTube.",
+  "points": [
+   [
+    3,
+    "Créer un « spécialiste » par tâche complique tout : un agent unique peut charger la bonne compétence au bon moment."
+   ],
+   [
+    9,
+    "Faire d'abord le travail une fois dans la conversation, sans skill."
+   ],
+   [
+    12,
+    "Améliorer par petites demandes jusqu'au résultat voulu, puis seulement l'enregistrer comme skill."
+   ],
+   [
+    17,
+    "Un skill se crée pour tout l'ordinateur ou pour un seul dossier."
+   ],
+   [
+    19,
+    "AGENTS.md est lu à chaque demande ; un skill, seulement quand il sert."
+   ],
+   [
+    22,
+    "Le skill relancé sur une autre vidéo refait tout le travail en une demande."
+   ]
+  ],
+  "attention": "Le titre exagère : les sous-agents existent toujours et restent utiles pour travailler en parallèle ou garder un contexte propre. Un skill peut lancer des commandes, donc se méfier de ceux trouvés en ligne. La démonstration s'appuie sur les outils de l'auteur, qui vend une formation."
+ },
+ "8c8Rrhd2oxo": {
+  "resume": "Un parcours pour devenir ingénieur IA sans diplôme d'informatique : quoi apprendre, quoi construire, comment se faire connaître.",
+  "points": [
+   [
+    0,
+    "L'ingénieur IA construit des applications avec des modèles existants ; l'ingénieur en machine learning entraîne les siens."
+   ],
+   [
+    2,
+    "D'abord Python, avec les bases du métier : Git, tests, ligne de commande. Les maths demandent surtout de l'intuition."
+   ],
+   [
+    5,
+    "Le cœur du métier : choisir un modèle, gérer le contexte, chercher dans des documents (RAG) et mesurer la qualité des réponses."
+   ],
+   [
+    7,
+    "Docker, CI/CD, journaux et surveillance font passer d'une démo à un service utilisable."
+   ],
+   [
+    10,
+    "Commencer par un petit projet personnel, codé en grande partie à la main, puis l'améliorer jusqu'à la mise en production."
+   ],
+   [
+    13,
+    "Résoudre ensuite le problème de quelqu'un d'autre : association, petite entreprise, projet open source."
+   ]
+  ],
+  "attention": "Vidéo en anglais, sponsorisée par Supabase ; l'autrice présente aussi son programme payant. Les salaires élevés sont évoqués sans chiffre. Les conseils sur l'embauche viennent de son expérience."
+ },
+ "WaQClgUYSXQ": {
+  "resume": "Visite guidée de l'application de bureau de Claude, pour suivre plusieurs sessions de travail à la fois.",
+  "points": [
+   [
+    1,
+    "Un environnement enregistré retient un dossier ou un serveur distant, pour y revenir en un clic."
+   ],
+   [
+    3,
+    "Classer les sessions par statut montre celles qui travaillent, celles qui attendent une réponse et celles qui ont fini."
+   ],
+   [
+    6,
+    "Archiver les sessions terminées, pour ne garder que le travail en cours."
+   ],
+   [
+    9,
+    "Une session peut en lancer d'autres, dans des dossiers ou sur des machines différentes, et suivre leur avancement."
+   ],
+   [
+    18,
+    "Depuis le téléphone, on peut lancer ou reprendre une session qui tourne sur l'ordinateur."
+   ],
+   [
+    19,
+    "Une discussion annexe permet de poser une question sans encombrer la conversation principale."
+   ]
+  ],
+  "attention": "L'interface change vite : les boutons ont pu bouger depuis. Lancer beaucoup de sessions en parallèle consomme vite le quota ; l'auteur profite d'une offre temporaire. Dans son essai, le tableau blanc ne marche que dans l'onglet Chat. Il renvoie vers sa formation."
+ },
+ "05Hmfa8WzX4": {
+  "resume": "L'IA donne vite une solution, parfois au mauvais problème. Une méthode pour chercher la cause avant d'agir.",
+  "points": [
+   [
+    1,
+    "Avant de résoudre un problème, se demander ce qu'il coûte vraiment si on le laisse."
+   ],
+   [
+    6,
+    "Multiplier sa fréquence par le temps perdu donne un ordre de grandeur simple."
+   ],
+   [
+    8,
+    "Les « 5 pourquoi », venus de Toyota : reposer la question jusqu'à la cause, au lieu de traiter le symptôme."
+   ],
+   [
+    10,
+    "Exemple : ses vidéos sortent en retard, non par manque d'outil, mais parce que personne ne prépare la miniature avant le tournage."
+   ],
+   [
+    14,
+    "Recruter obligeait à réfléchir au besoin. Avec l'IA, cette étape saute facilement."
+   ],
+   [
+    17,
+    "Quand on repousse une tâche utile, lister ses bénéfices aide à s'y mettre."
+   ]
+  ],
+  "attention": "Une vidéo de méthode, sans démonstration technique. Les « 99 % des gens » et les explications sur la dopamine ne s'appuient sur aucune source. Les 5 pourquoi ont une limite : ils mènent souvent à une seule cause, alors qu'un problème peut en avoir plusieurs."
+ },
+ "Lm_xElfIYE0": {
+  "resume": "La même application créée par Opus 5.5 avec quatre niveaux d'effort : plus l'effort monte, plus la finition et la facture augmentent.",
+  "points": [
+   [
+    0,
+    "Même cahier des charges pour tous, sans skill ni réglage, chaque essai étant isolé."
+   ],
+   [
+    3,
+    "Effort bas : 20 minutes, 5 dollars, et une application qui fonctionne."
+   ],
+   [
+    4,
+    "Effort moyen : 24 minutes et 7 dollars, pour un résultat très proche, voire un peu moins agréable."
+   ],
+   [
+    6,
+    "Effort élevé : 31 minutes et 8,79 dollars. Effort maximal : 83 minutes et 28 dollars."
+   ],
+   [
+    9,
+    "L'effort bas s'en tient à la demande ; l'effort élevé ajoute des détails, des animations et des finitions."
+   ],
+   [
+    14,
+    "Sa conclusion : effort bas ou moyen pour une tâche claire, élevé pour un travail créatif."
+   ]
+  ],
+  "attention": "Un seul essai par niveau, jugé à l'œil : l'écart entre bas et moyen peut venir du hasard. Le code, la sécurité et les tests ne sont pas comparés. Un bug difficile peut aussi justifier un effort élevé, même sans créativité. L'auteur propose son kit en fin de vidéo."
+ },
+ "xyPnDpf9EJA": {
+  "resume": "Code Mode laisse Claude Code écrire un petit programme qui enchaîne ses outils, au lieu de les appeler un par un.",
+  "points": [
+   [
+    2,
+    "D'habitude, chaque résultat d'outil entre dans la conversation, même quand une petite partie seulement est utile."
+   ],
+   [
+    3,
+    "Avec Code Mode, un programme JavaScript cherche, filtre et ne renvoie que le nécessaire."
+   ],
+   [
+    5,
+    "Son essai sur 120 tickets : environ 740 000 tokens sans Code Mode, 176 530 avec, pour la même réponse."
+   ],
+   [
+    7,
+    "Sur du vrai développement, le gain moyen baisse : 37 % avec Opus 5.5, 54 % avec Sonnet 5.5, et 9 % de tokens en plus avec Haiku."
+   ],
+   [
+    9,
+    "En mode auto, le contrôle de sécurité relit le programme avant son lancement, pas chaque action."
+   ],
+   [
+    10,
+    "Pour se décider, comparer deux sessions sur la même tâche : tokens, durée et qualité."
+   ]
+  ],
+  "attention": "Fonction expérimentale, désactivée par défaut : elle peut changer ou disparaître. Elle marche dans le terminal, pas dans l'application de bureau ni dans VS Code. Les 76 % viennent d'un seul essai, très favorable. Moins de tokens traités ne veut pas dire une facture réduite d'autant, à cause du cache."
+ },
+ "vlfCjWuv4es": {
+  "resume": "Une ingénieure de l'équipe Claude Code explique comment laisser l'agent travailler plus longtemps seul, sans perdre le contrôle.",
+  "points": [
+   [
+    3,
+    "Garder dans CLAUDE.md seulement ce que le code ne montre pas. Les « IMPORTANT ! » peuvent nuire aux modèles récents."
+   ],
+   [
+    6,
+    "Une erreur est irréversible ? L'interdire par une règle de refus, pas par une simple consigne."
+   ],
+   [
+    8,
+    "Un bac à sable limite ce qu'un script peut lire ou contacter, même quand la commande semble banale."
+   ],
+   [
+    11,
+    "Prévoir des contrôles qui répondent oui ou non : tests, compilation, capture d'écran."
+   ],
+   [
+    12,
+    "Un hook lance ces contrôles à coup sûr. Il doit finir avec le code 2 pour renvoyer Claude corriger."
+   ],
+   [
+    14,
+    "L'intégration continue vérifie chaque proposition ; la relecture humaine dépend du risque."
+   ]
+  ],
+  "attention": "Vidéo en anglais, par une salariée d'Anthropic qui présente son propre produit. Elle cite une étude (14 % des personnes repèrent une commande dangereuse, contre 89 % pour le mode auto) que nous n'avons pas retrouvée. Selon ces mêmes chiffres, une commande dangereuse sur dix passe encore."
+ },
+ "P3pVuuKT_fs": {
+  "resume": "Un agent de code, c'est un modèle, un logiciel qui le fait agir et vos consignes. Changer seulement de modèle ne suffit pas.",
+  "points": [
+   [
+    1,
+    "Le même modèle ne donne pas les mêmes résultats dans Cursor et dans Claude Code : le logiciel autour compte aussi."
+   ],
+   [
+    2,
+    "Le code existant sert d'exemple à l'agent. Une base qui utilise un outil abandonné le poussera à continuer avec."
+   ],
+   [
+    4,
+    "Pour choisir un modèle, regarder un classement indépendant, et comparer la réussite et le coût."
+   ],
+   [
+    6,
+    "Donner la même demande à plusieurs outils aide à se faire son propre avis."
+   ],
+   [
+    8,
+    "Des règles automatiques, comme celles d'un linter, améliorent le code produit, qui devient à son tour un meilleur exemple."
+   ],
+   [
+    10,
+    "Garder ces trois éléments séparés, pour pouvoir en changer un sans tout refaire."
+   ]
+  ],
+  "attention": "Une présentation d'idées, sans mesure. Les modèles et les prix cités datent de novembre 2026. L'image du « générateur de mots aléatoires » simplifie : un modèle choisit des mots probables selon le contexte, pas au hasard."
+ },
+ "ozG1Wk1MCuw": {
+  "resume": "Quatre agents toujours actifs comparés sur trois tâches : trier des mails, accéder à des serveurs et faire un achat.",
+  "points": [
+   [
+    0,
+    "Un agent persistant reste actif et peut travailler sans attendre une question, contrairement à un chatbot."
+   ],
+   [
+    3,
+    "Hermes est open source : on l'installe sur son propre serveur, avec le modèle de son choix."
+   ],
+   [
+    9,
+    "Mails : Dot, d'OpenAI, n'a pas fait d'erreur visible ; la version gratuite de Muse a mélangé des échanges."
+   ],
+   [
+    10,
+    "Serveurs : ne pas exposer SSH sur Internet, passer par un réseau privé comme Tailscale."
+   ],
+   [
+    13,
+    "Dans GrokBot, une autorisation donnée à un bot vaut pour tous les autres."
+   ],
+   [
+    21,
+    "Son choix : GrokBot au quotidien, et Hermes pour ce que les autres ne permettent pas."
+   ]
+  ],
+  "attention": "L'auteur confie sa carte bancaire à un agent : à ne pas imiter sans plafond ni validation. GrokBot a aussi envoyé des mails sans les montrer avant. La comparaison mêle offres gratuites et payantes, avec un seul essai par tâche. Vidéo sponsorisée par Hostinger, qui héberge Hermes."
+ },
+ "qp9A0-dgDCU": {
+  "resume": "Un administrateur système montre comment il fait travailler plusieurs agents en parallèle, chacun dans son environnement de test.",
+  "points": [
+   [
+    1,
+    "Tout tourne sur un serveur distant : l'ordinateur reste léger et le travail continue d'une machine à l'autre."
+   ],
+   [
+    3,
+    "Les worktrees de Git donnent à chaque agent son propre dossier de travail."
+   ],
+   [
+    5,
+    "K3s, un Kubernetes léger, crée un environnement par fonctionnalité, avec sa propre adresse."
+   ],
+   [
+    6,
+    "Un tunnel Cloudflare donne accès à ces environnements sans ouvrir de port, et seulement à certaines adresses mail."
+   ],
+   [
+    7,
+    "L'agent teste lui-même son travail, et chaque problème récurrent devient un skill."
+   ],
+   [
+    12,
+    "Pour lui, c'est la suite logique du DevOps : plus d'environnements, plus de CI/CD, plus d'automatisation."
+   ]
+  ],
+  "attention": "Contrairement à ce qui est dit, un worktree copie bien les fichiers du projet : seul l'historique Git est partagé. Prévoir la place, surtout avec les dépendances. Les tests vidéo et le suivi automatique des demandes de fusion sont encore des projets. Vidéo sponsorisée par JetBrains ; l'auteur vend une formation DevOps."
+ },
+ "cA1dE7f1ZWI": {
+  "resume": "Plutôt qu'un essaim d'agents, un modèle fort qui dirige, quelques exécutants et des consignes courtes.",
+  "points": [
+   [
+    0,
+    "Beaucoup d'agents coûtent cher et se comprennent mal entre eux."
+   ],
+   [
+    2,
+    "Le modèle le plus capable découpe le travail ; des modèles plus rapides et moins chers exécutent."
+   ],
+   [
+    4,
+    "Chaque exécutant reçoit un objectif, un format de réponse, des outils et des limites claires."
+   ],
+   [
+    5,
+    "Il travaille dans son propre contexte et ne renvoie qu'un résumé. Le suivi est gardé dans un fichier."
+   ],
+   [
+    7,
+    "Peu de skills, courts et spécialisés. Relire ceux des autres avant de les utiliser."
+   ],
+   [
+    12,
+    "À chaque nouveau modèle, relire ses skills, les tester et supprimer ceux qui ne servent plus."
+   ]
+  ],
+  "attention": "Le « 15 fois plus de tokens » d'Anthropic compare plusieurs agents à une simple discussion, pas à un agent seul. La même étude, de 2025, montrait un gain de 90 % sur des recherches larges : plusieurs agents restent utiles dans ce cas. Les modèles cités datent du 24 novembre 2026."
+ },
+ "Dwzxpu5Aiss": {
+  "resume": "Pourquoi l'auteur remplace les connecteurs MCP par des outils en ligne de commande, et ce que change Code Mode.",
+  "points": [
+   [
+    2,
+    "MCP est une prise commune : un même protocole relie les applications d'IA à des outils différents."
+   ],
+   [
+    4,
+    "Son défaut d'origine : la description de chaque outil occupe le contexte, même quand il ne sert pas."
+   ],
+   [
+    5,
+    "Autre coût : chaque étape repasse par le modèle, au lieu d'être enchaînée d'un coup."
+   ],
+   [
+    8,
+    "Un skill et un outil en ligne de commande ne chargent le mode d'emploi qu'en cas de besoin."
+   ],
+   [
+    10,
+    "Dans ses essais, Notion passe de 15 700 à 4 300 tokens, et Drive avec Gmail de 21 000 à 9 100."
+   ],
+   [
+    14,
+    "Son conseil : la ligne de commande quand elle existe, Code Mode quand il y a beaucoup d'appels."
+   ]
+  ],
+  "attention": "Le titre est trompeur : Anthropic n'abandonne pas MCP, et l'auteur admet à la fin qu'il peut rester utile. Le Code Mode de Cloudflare passe lui-même par un serveur MCP. Un outil en ligne de commande agit avec vos droits : limiter ceux du jeton utilisé. L'auteur renvoie vers sa formation."
+ },
+ "QUQRlvQtrYI": {
+  "resume": "Construire pas à pas, avec n8n, un agent qui relit chaque demande de fusion GitHub selon ses propres règles.",
+  "points": [
+   [
+    1,
+    "Un agent réunit un modèle, une mémoire et des outils. Une automatisation classique suit toujours le même chemin."
+   ],
+   [
+    9,
+    "Ne donner que la lecture de la page Notion utile, plutôt qu'un accès complet par MCP."
+   ],
+   [
+    12,
+    "Créer un jeton GitHub limité à un seul dépôt, avec une date d'expiration et les droits nécessaires."
+   ],
+   [
+    14,
+    "Filtrer les demandes : seulement celles qui sont ouvertes ou mises à jour, et pas les brouillons."
+   ],
+   [
+    23,
+    "Imposer un format de réponse structuré, pour transformer chaque remarque en commentaire GitHub."
+   ],
+   [
+    26,
+    "Un statut en échec signale les erreurs graves sur la demande de fusion."
+   ]
+  ],
+  "attention": "Ne pas régler la température avec Opus 5.5 : la documentation d'Anthropic indique une erreur. Le statut ne bloque la fusion que si la branche est protégée et ce contrôle obligatoire. n8n a un code public, mais une licence qui limite certains usages commerciaux. Le modèle se paie à part. Vidéo sponsorisée par Hostinger."
  }
 }
