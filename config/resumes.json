@@ -140,5 +140,189 @@
    ]
   ],
   "attention": "Les deux outils sont jeunes : l'auteur rencontre des erreurs pendant la démonstration. L'index reste sur la machine, mais les passages trouvés partent chez le fournisseur du modèle si l'on utilise Claude Code."
+ },
+ "MHR_i4doDMQ": {
+  "resume": "Un tour des fonctions de Claude Code, du premier lancement aux usages avancés, avec un fil rouge : garder un contexte court.",
+  "points": [
+   [
+    1,
+    "/init explore le projet et écrit un CLAUDE.md, relu au début de chaque session."
+   ],
+   [
+    4,
+    "Garder ce fichier court, et le faire renvoyer vers d'autres documents, lus seulement quand la tâche en a besoin."
+   ],
+   [
+    6,
+    "/context montre ce qui remplit la fenêtre ; /compact la résume ; /clear repart de zéro pour une nouvelle tâche."
+   ],
+   [
+    8,
+    "Sur un gros travail, le mode plan permet de relire et de valider la démarche avant toute modification."
+   ],
+   [
+    12,
+    "Des sous-agents traitent plusieurs parties en parallèle, chacun avec son propre contexte."
+   ],
+   [
+    17,
+    "/rewind revient à un message précédent, sans garder les échanges inutiles."
+   ],
+   [
+    21,
+    "Avec --worktree, chaque session travaille sur sa propre copie du projet, sans écraser les fichiers des autres."
+   ]
+  ],
+  "attention": "La vidéo date d'Opus 4.7. /loop expire aujourd'hui au bout de 30 jours, pas d'une journée, et /hooks sert à consulter les hooks : il n'active pas de notification à lui seul. Sauter toutes les autorisations est à réserver à une machine isolée. L'auteur vend ses services et renvoie vers sa communauté."
+ },
+ "Lb3jplNeiXo": {
+  "resume": "Sept conseils pour écrire des skills utiles : des modes d'emploi que l'IA n'ouvre que lorsque la tâche s'y prête.",
+  "points": [
+   [
+    1,
+    "Un skill est un dossier avec un fichier SKILL.md : une description, des instructions, parfois des documents et de petits programmes."
+   ],
+   [
+    3,
+    "Réussir d'abord la tâche avec l'IA, étape par étape, puis lui demander d'en faire un skill."
+   ],
+   [
+    6,
+    "La description décide de tout : c'est elle que l'IA lit pour savoir quand se servir du skill."
+   ],
+   [
+    8,
+    "Écrire des règles vérifiables (« 25 mots par diapositive » plutôt que « sois concis ») et dire pourquoi elles existent."
+   ],
+   [
+    9,
+    "Comparer le résultat avec et sans le skill : s'il n'apporte rien, l'alléger ou le supprimer."
+   ],
+   [
+    12,
+    "Lire un skill en entier avant de l'installer, programmes compris."
+   ]
+  ],
+  "attention": "L'étude citée à la fin existe : sur 31 132 skills analysés, 26,1 % avaient au moins une faille et 5,2 % des signes d'intention malveillante. En revanche, « 99 % d'amélioration » et « l'erreur n'arrivera plus jamais » sont des formules : un skill guide le modèle, il ne garantit rien."
+ },
+ "RPS5U6oa03o": {
+  "resume": "Avec les modèles récents, simplifier : moins de règles, moins de skills, et un agent capable de vérifier lui-même son travail.",
+  "points": [
+   [
+    1,
+    "Donner une tâche, ses limites et ce qui permet de dire qu'elle est finie, plutôt que de détailler chaque étape."
+   ],
+   [
+    4,
+    "Régler l'effort de réflexion avant de changer de modèle : Opus en effort bas peut valoir Sonnet en effort moyen."
+   ],
+   [
+    5,
+    "Donner un navigateur à l'agent pour qu'il teste et corrige son travail en boucle."
+   ],
+   [
+    7,
+    "Un CLAUDE.md trop long dégrade les réponses : viser moins de 100 lignes."
+   ],
+   [
+    11,
+    "Bloquer une action dangereuse par un hook, au lieu de l'interdire par une phrase : l'agent ne peut plus l'oublier."
+   ],
+   [
+    15,
+    "Préférer l'outil en ligne de commande d'un service, quand il existe, à un connecteur."
+   ]
+  ],
+  "attention": "Le mode plan existe toujours, et reste utile pour valider avant d'agir. « Mieux sans skill » est discutable : dans l'étude SkillsBench, des skills bien choisis font passer la réussite moyenne de 33,9 à 50,5 %. Connecter l'agent à ses comptes ou lui donner tous les droits demande une machine isolée. Vidéo sponsorisée par un vendeur de proxys, avec promotion d'une formation."
+ },
+ "o57vze1mzQE": {
+  "resume": "Ce qui remplit vraiment la mémoire de travail de Claude, et pourquoi les réponses des connecteurs pèsent plus que leur simple présence.",
+  "points": [
+   [
+    1,
+    "Avant le premier message, plus de la moitié de la fenêtre est déjà prise ou réservée dans son installation."
+   ],
+   [
+    3,
+    "Brancher un connecteur ne coûte presque rien : ses outils ne sont chargés qu'au moment de servir."
+   ],
+   [
+    4,
+    "Même recherche dans Notion : 3,6 fois plus de tokens avec le connecteur qu'avec l'outil en ligne de commande."
+   ],
+   [
+    8,
+    "Quand la fenêtre est pleine, la conversation est résumée. C'est normal, mais chaque résumé perd des détails."
+   ],
+   [
+    10,
+    "Un script qui enchaîne plusieurs actions ne renvoie que le résultat final, pas toutes les étapes."
+   ],
+   [
+    14,
+    "Une tâche par session, et un contexte qu'on nettoie de temps en temps."
+   ]
+  ],
+  "attention": "Les mesures viennent de deux essais sur son propre poste, avec une fenêtre de 200 000 tokens : elles donnent un ordre de grandeur. Un token n'est pas un mot entier, contrairement au raccourci de la vidéo. L'auteur renvoie plusieurs fois vers sa formation."
+ },
+ "YUPcbsMsA8A": {
+  "resume": "Cinq valeurs que l'IA ne remplace pas facilement, pour juger la solidité de son employeur et la sienne. Une réflexion, pas un tutoriel.",
+  "points": [
+   [
+    1,
+    "La confiance : plus il y a de contenus générés, plus une réputation construite dans la durée compte."
+   ],
+   [
+    7,
+    "Le contexte : les données et l'expérience accumulées, que le modèle seul n'a pas."
+   ],
+   [
+    9,
+    "La distribution : produire devient facile, être vu et écouté reste difficile."
+   ],
+   [
+    13,
+    "Le jugement : savoir quoi faire. Ses 100 « TODO » confiés à l'IA ont presque tous fini à la poubelle."
+   ],
+   [
+    17,
+    "La responsabilité : même si l'agent écrit le code, quelqu'un doit en répondre."
+   ],
+   [
+    19,
+    "Dire « j'aurais dû mieux demander » plutôt que « Claude s'est trompé »."
+   ]
+  ],
+  "attention": "C'est une opinion, inspirée d'un article de Nate B. Jones, sans étude à l'appui. L'auteur le dit lui-même : une seule de ces cinq valeurs, bien tenue, suffit. Il invite à rejoindre sa newsletter."
+ },
+ "GjS6_dKhETs": {
+  "resume": "Un seul agent polyvalent avec des skills, plutôt qu'un agent par métier. Démonstration avec des miniatures YouTube.",
+  "points": [
+   [
+    3,
+    "Créer un « spécialiste » par tâche complique tout : un agent unique peut charger la bonne compétence au bon moment."
+   ],
+   [
+    9,
+    "Faire d'abord le travail une fois dans la conversation, sans skill."
+   ],
+   [
+    12,
+    "Améliorer par petites demandes jusqu'au résultat voulu, puis seulement l'enregistrer comme skill."
+   ],
+   [
+    17,
+    "Un skill se crée pour tout l'ordinateur ou pour un seul dossier."
+   ],
+   [
+    19,
+    "AGENTS.md est lu à chaque demande ; un skill, seulement quand il sert."
+   ],
+   [
+    22,
+    "Le skill relancé sur une autre vidéo refait tout le travail en une demande."
+   ]
+  ],
+  "attention": "Le titre exagère : les sous-agents existent toujours et restent utiles pour travailler en parallèle ou garder un contexte propre. Un skill peut lancer des commandes, donc se méfier de ceux trouvés en ligne. La démonstration s'appuie sur les outils de l'auteur, qui vend une formation."
  }
 }
