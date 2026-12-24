@@ -82,6 +82,7 @@ Le code et les textes sont écrits avec l'aide de Claude Code. Le podcast utilis
 
 ## Sources et licences
 
+- Code : [licence MIT](LICENSE). Elle ne couvre ni les épisodes du podcast ni la voix (`episodes/`, `docs/podcast/`), dont tous les droits sont réservés, ni les éléments de tiers ci-dessous.
 - Classements : [Arena](https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset) et [Epoch AI](https://epoch.ai/benchmarks), sous licence [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr), sélectionnés et mis en forme.
 - Prix et caractéristiques : [models.dev](https://models.dev), sous licence MIT.
 - Icônes [Lucide](https://lucide.dev) (ISC), logos [Lobe Icons](https://github.com/lobehub/lobe-icons) (MIT), police [Schibsted Grotesk](https://github.com/schibsted/schibsted-grotesk) (OFL) : textes dans `assets/licences/`. Les logos restent des marques de leurs propriétaires.
