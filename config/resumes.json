@@ -684,5 +684,235 @@
    ]
   ],
   "attention": "Ne pas régler la température avec Opus 5.5 : la documentation d'Anthropic indique une erreur. Le statut ne bloque la fusion que si la branche est protégée et ce contrôle obligatoire. n8n a un code public, mais une licence qui limite certains usages commerciaux. Le modèle se paie à part. Vidéo sponsorisée par Hostinger."
+ },
+ "0xENZEwV4lM": {
+  "resume": "n8n, Make et Zapier suivent un chemin prévu d'avance ; Claude Code écrit un programme. Le bon choix dépend du besoin et de votre niveau.",
+  "points": [
+   [
+    1,
+    "Une automatisation classique fait toujours la même chose. Un agent peut donner un résultat différent à chaque fois."
+   ],
+   [
+    3,
+    "Claude Code semble facile au début, mais mettre son programme en service demande un vrai niveau technique."
+   ],
+   [
+    4,
+    "Pour une tâche répétée et importante, comme donner accès à un achat, il garde une automatisation classique."
+   ],
+   [
+    5,
+    "Une interface visuelle montre où ça bloque, même à quelqu'un qui ne code pas."
+   ],
+   [
+    8,
+    "Les coûts diffèrent : n8n et Make se paient surtout à l'usage ; avec Claude Code, on paie la création, puis l'hébergement."
+   ],
+   [
+    10,
+    "Claude Code devient intéressant pour une application sur mesure, si l'on sait la mettre en ligne et la surveiller."
+   ]
+  ],
+  "attention": "Un avis d'expérience, sans mesure. Les niveaux de difficulté de 1 à 6 sont ceux de l'auteur. n8n et Make n'écrivent pas un programme comme Claude Code : ils exécutent les étapes dessinées à l'écran. L'auteur vend des formations."
+ },
+ "XVIAwU60jus": {
+  "resume": "Trois façons d'utiliser Claude : discuter avec Chat, confier une tâche à Cowork, construire un outil avec Claude Code.",
+  "points": [
+   [
+    1,
+    "Chat sert à chercher, réfléchir et expliquer. Il peut aussi créer des visuels et utiliser des applications connectées."
+   ],
+   [
+    4,
+    "Cowork reçoit une tâche plutôt qu'une question : ranger un dossier, remplir un document, naviguer sur un site."
+   ],
+   [
+    5,
+    "Cowork n'accède qu'aux dossiers autorisés : mieux vaut en ouvrir le moins possible."
+   ],
+   [
+    8,
+    "Plus la conversation est longue, moins le modèle est efficace. Claude Code montre la place utilisée."
+   ],
+   [
+    11,
+    "Claude Code vise ceux qui créent des sites, des applications ou des scripts, avec plus de réglages."
+   ],
+   [
+    14,
+    "Le mode plan permet de relire ce que Claude Code va faire avant qu'il commence."
+   ]
+  ],
+  "attention": "Une partie a changé depuis juillet 2026 : Cowork travaille maintenant dans le cloud, et ses tâches programmées tournent ordinateur éteint, sauf si elles utilisent vos fichiers locaux. Chat et Cowork se rejoignent aussi dans une même interface. Le seuil de 40 % de contexte est donné sans source."
+ },
+ "_pW-kUBo7AU": {
+  "resume": "Un guide pas à pas pour créer un site et une application avec Claude Code, sans savoir programmer.",
+  "points": [
+   [
+    11,
+    "Créer un dossier par projet : Claude Code y range tous ses fichiers."
+   ],
+   [
+    23,
+    "Le site est envoyé sur GitHub, puis Vercel le met en ligne et le met à jour à chaque envoi."
+   ],
+   [
+    32,
+    "Pour un projet plus grand, commencer par le mode plan et demander à Claude de poser des questions."
+   ],
+   [
+    48,
+    "Un skill est une recette réutilisable, par exemple pour améliorer le design d'une page."
+   ],
+   [
+    52,
+    "Le fichier CLAUDE.md présente le projet à chaque nouvelle session. La commande /init en crée un."
+   ],
+   [
+    59,
+    "Pour débuter, choisir le mode qui demande une autorisation avant chaque action."
+   ],
+   [
+    60,
+    "Ne jamais envoyer sur GitHub le fichier .env, qui contient les clés d'accès."
+   ]
+  ],
+  "attention": "Anthropic dit utiliser les conversations des offres grand public pour l'entraînement seulement si on l'accepte, ou après un signalement de sécurité ; l'auteur affirme le contraire sans preuve. Une application créée ainsi reste à vérifier avant de recevoir de vrais utilisateurs. Modèles, limites et prix datent de juillet 2026. L'auteur renvoie vers ses skills et ses formations."
+ },
+ "Awu5RoPmy-0": {
+  "resume": "Comment OpenAI fait tenir ChatGPT avec une seule base PostgreSQL pour les écritures, en lui évitant tout travail inutile.",
+  "points": [
+   [
+    0,
+    "Ajouter des serveurs d'application est simple. Une base de données se partage beaucoup plus difficilement."
+   ],
+   [
+    3,
+    "Dans PostgreSQL, modifier une ligne en crée une copie : les écritures coûtent donc cher."
+   ],
+   [
+    4,
+    "Première solution : supprimer les écritures inutiles, les étaler et simplifier les requêtes."
+   ],
+   [
+    5,
+    "Des limites à chaque niveau et un cache empêchent un pic de tout bloquer."
+   ],
+   [
+    7,
+    "Une machine de secours prend le relais en cas de panne, et des copies répondent aux lectures."
+   ],
+   [
+    8,
+    "Un pooler partage les connexions entre les serveurs, pour soulager la base."
+   ],
+   [
+    9,
+    "Un changement de structure de plus de 5 secondes est refusé."
+   ]
+  ],
+  "attention": "Le titre simplifie : un seul serveur reçoit les écritures, mais près de 50 copies servent les lectures, et d'autres bases accueillent les nouveaux besoins. La réplication en cascade est présentée comme en place ; OpenAI dit y travailler encore avec Azure. L'auteur vend une formation DevOps."
+ },
+ "92QUC8OMVq0": {
+  "resume": "Spec Kit, de GitHub, fait écrire à l'IA un cahier des charges, un plan et des tâches avant de coder.",
+  "points": [
+   [
+    1,
+    "Les décisions sont gardées dans des fichiers : l'IA peut les relire au lieu de tout retenir."
+   ],
+   [
+    5,
+    "Le fichier « constitution » fixe les règles que tout le projet doit respecter."
+   ],
+   [
+    10,
+    "Étape specify : décrire ce que l'outil doit faire, sans parler de technique."
+   ],
+   [
+    14,
+    "Les points flous sont marqués « needs clarification » : les régler avant de continuer."
+   ],
+   [
+    17,
+    "Étape plan : choisir les techniques. Étape tasks : découper le travail en petites tâches."
+   ],
+   [
+    29,
+    "L'IA ajoute parfois une licence MIT sans demander : vérifier avant de publier."
+   ],
+   [
+    31,
+    "L'extension créée plante d'abord, puis fonctionne après une correction."
+   ]
+  ],
+  "attention": "La vidéo date de novembre 2025 et l'outil a changé : les commandes s'appellent maintenant /speckit-specify, /speckit-plan et /speckit-tasks, et /speckit-implement lance le code. Laisser l'IA régler seule les points flous va vite, mais elle décide à votre place. Sur un gros projet de plus de 100 tâches, l'auteur a été déçu."
+ },
+ "aGXXtky5yIU": {
+  "resume": "Les étapes d'une application RAG, qui cherche dans vos documents avant de répondre, montrées sur un outil de résumé.",
+  "points": [
+   [
+    12,
+    "LlamaIndex et LangChain sont deux outils connus pour construire ce type d'application, surtout en Python."
+   ],
+   [
+    18,
+    "Une base vectorielle cherche par le sens, et non par mot exact."
+   ],
+   [
+    19,
+    "Le document est découpé en morceaux. Leur taille change beaucoup la qualité des réponses."
+   ],
+   [
+    25,
+    "La base est réglée pour un modèle d'embedding précis : en changer oblige souvent à tout recalculer."
+   ],
+   [
+    30,
+    "L'application récupère les cinq morceaux les plus proches de la demande."
+   ],
+   [
+    37,
+    "Tester l'idée avec un modèle puissant, puis chercher moins cher."
+   ],
+   [
+    43,
+    "Suivre les demandes, les réponses et les erreurs avec un outil comme Langfuse."
+   ]
+  ],
+  "attention": "À ne pas confondre : le modèle d'embedding sert à retrouver les passages, un autre modèle écrit la réponse. Pour résumer un document entier, ne lire que cinq morceaux peut en oublier une partie. Vercel accepte aussi du code serveur, contrairement à ce qui est dit. Ne pas cloner la voix d'une personne sans son accord, même célèbre. Vidéo d'avril 2025 : modèles et prix ont changé."
+ },
+ "XPVY1yXwxwY": {
+  "resume": "Construire dans n8n un assistant relié à ses mails, son agenda et ses notes, à qui l'on parle par messagerie.",
+  "points": [
+   [
+    11,
+    "Une automatisation suit un chemin fixe. Un agent reçoit un objectif et choisit ses outils."
+   ],
+   [
+    19,
+    "Cinq éléments : un moyen de lui parler, un modèle, des outils, une mémoire et des consignes."
+   ],
+   [
+    21,
+    "Sans mémoire, l'agent oublie le message précédent."
+   ],
+   [
+    28,
+    "Avec trop d'outils, il se trompe : créer des sous-agents spécialisés, un pour l'agenda, un pour les mails."
+   ],
+   [
+    34,
+    "Un agent est moins prévisible qu'une automatisation, et chaque appel au modèle se paie."
+   ],
+   [
+    38,
+    "Donner des noms clairs aux outils et des consignes précises."
+   ],
+   [
+    40,
+    "Tester chaque étape avant de le mettre en service."
+   ]
+  ],
+  "attention": "L'agent accède à la banque et envoie des mails : commencer en lecture seule et garder une validation avant tout envoi. Lui dire de « ne pas halluciner » ne suffit pas. Vidéo de mars 2025 : d'autres outils proposent aussi des agents, et les offres de n8n ont changé. n8n a un code public, mais une licence qui limite certains usages commerciaux. Vidéo sponsorisée par Hostinger."
  }
 }
