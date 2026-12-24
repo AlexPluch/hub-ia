@@ -44,6 +44,7 @@ Il n'y a ni serveur, ni base de données, ni clé d'API. Les données sont des f
 | Écriture atomique | Un fichier est remplacé d'un bloc : jamais de JSON à moitié écrit. |
 | `--dry-run` sur les commandes qui écrivent | Voir le résultat avant de l'appliquer. |
 | Prix inconnu plutôt que deviné | Un nom de modèle ambigu reste sans prix. |
+| Graphiques en HTML et CSS, calculés à la génération | Pas de bibliothèque à charger, texte lisible sur téléphone, contenu présent sans JavaScript. |
 | CSP stricte, aucun appel à un tiers | Images, icônes et police sont servies par le site. Pas de cookie ni de mesure d'audience. |
 
 ## Intégration et déploiement continus

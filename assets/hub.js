@@ -23,6 +23,55 @@ document.querySelectorAll(".classement thead button").forEach((bouton) => {
   });
 });
 
+// Graphiques : une bulle décrit le point le plus proche du pointeur (24 px au plus).
+document.querySelectorAll(".plan").forEach((plan) => {
+  const points = [...plan.querySelectorAll("b")];
+  const bulle = document.createElement("div");
+  bulle.className = "bulle";
+  bulle.hidden = true;
+  plan.append(bulle);
+  let vise = null;
+  const viser = (point) => {
+    if (point === vise) return;
+    if (vise) vise.classList.remove("vise");
+    vise = point;
+    bulle.hidden = !point;
+    if (!point) return;
+    point.classList.add("vise");
+    const [nom, detail] = point.dataset.info.split("|");
+    const titre = document.createElement("strong");
+    titre.textContent = nom;
+    bulle.replaceChildren(titre, detail);
+    const x = point.offsetLeft, y = point.offsetTop;
+    bulle.style.left = `${Math.max(0, Math.min(x - bulle.offsetWidth / 2, plan.clientWidth - bulle.offsetWidth))}px`;
+    bulle.style.top = `${y > bulle.offsetHeight + 12 ? y - bulle.offsetHeight - 10 : y + 32}px`;
+  };
+  const chercher = (e) => {
+    let proche = null, ecart = 24;
+    points.forEach((p) => {
+      const r = p.getBoundingClientRect();
+      const d = Math.hypot(e.clientX - r.x - r.width / 2, e.clientY - r.y - r.height / 2);
+      if (d < ecart) { ecart = d; proche = p; }
+    });
+    viser(proche);
+  };
+  plan.addEventListener("pointermove", chercher);
+  plan.addEventListener("pointerdown", chercher);
+  plan.addEventListener("pointerleave", () => viser(null));
+});
+
+// Accueil : changer d'usage sans quitter la page.
+document.querySelectorAll(".sommaire a[data-vue]").forEach((lien) => {
+  lien.addEventListener("click", (e) => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    const section = lien.closest(".graphique");
+    section.querySelectorAll("a[data-vue]").forEach((a) => a.toggleAttribute("aria-current", a === lien));
+    lien.setAttribute("aria-current", "true");
+    section.querySelectorAll(".vue").forEach((v) => { v.hidden = v.dataset.vue !== lien.dataset.vue; });
+  });
+});
+
 const VISIBLES = 10;
 document.querySelectorAll(".classement").forEach((section) => {
   const bouton = section.querySelector(".plus");
@@ -57,6 +106,8 @@ if (filtreModeles) {
       section.classList.toggle("ouvert", actif || Boolean(bouton && bouton.dataset.clique));
       if (bouton) bouton.hidden = actif || Boolean(bouton.dataset.clique);
       section.hidden = trouves === 0;
+      const nuage = section.querySelector(".nuage");
+      if (nuage) nuage.hidden = actif; // le graphique ne suit pas la recherche : on montre les lignes trouvées
       total += trouves;
     });
     filtreModeles.querySelector("output").textContent = !actif ? ""

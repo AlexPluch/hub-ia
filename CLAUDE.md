@@ -19,7 +19,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `config/liens.json` : outils et liens validés par Alexandre. `config/resumes.json` : résumé de vidéo, points `[minute, texte]`, note « À savoir ». Jamais de transcription publiée.
 - `config/prononciation.json` : nom → écriture phonétique pour la voix. `donnees/tetes.json` : historique des premiers de classement.
 - `prive/` (hors Git) : `reglages.json` (playlist), `videos-a-classer.json` (nouveautés à valider), `videos-masquees.json` (exclues, avec la raison).
-- `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `podcast` (épisodes, flux RSS), `apercu` (serveur local), `site` (pages HTML), `stockage` (écriture atomique), `cli`.
+- `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `podcast` (épisodes, flux RSS), `apercu` (serveur local), `graphiques` (calculs des graphiques), `site` (pages HTML et graphiques), `stockage` (écriture atomique), `cli`.
 - `config/podcast.json` : adresse publique, titre et description du flux RSS. `episodes/` : épisodes validés, `AAAA-MM-JJ.json` et `.mp3`. Sans épisode, ni page Podcast ni flux.
 - `systemd/` : collecte quotidienne à 8 h 30, à activer par lien (`systemctl --user link`). Elle écrit seulement dans `donnees/` : ni commit, ni push, ni site.
 - `.github/workflows/site.yml` : tests, contrôle que `docs/` est à jour, puis mise en ligne après approbation. Lancer `make site` avant chaque commit. `captures/` : images du README.
@@ -32,6 +32,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - Nouveautés : titre et lien seulement, jamais le texte des éditeurs.
 - Images : domaine public seulement, déclarées dans `IMAGES` (`site.py`) avec crédit et page d'origine. Icône ou logo : symbole de `assets/icones.svg`.
 - Tout texte externe passe par `escape()`, tout lien par `lien()` (https obligatoire).
+- Graphiques : éléments HTML placés en %, sans bibliothèque. Toute valeur montrée au survol existe aussi en texte (liste ou tableau).
 - Vérifier une modification de page sur ordinateur et à 375 px de large, en clair et en sombre.
 
 ## Interdits

@@ -1,8 +1,9 @@
 """Génère le site statique (docs/) à partir des JSON de donnees/."""
+import re
 from datetime import date, timedelta
 from html import escape
 
-from . import podcast, stockage
+from . import graphiques, podcast, stockage
 
 LIGNES, VISIBLES, JOURS = 30, 10, 90
 MOIS = ("janvier février mars avril mai juin juillet août septembre octobre novembre décembre").split()
@@ -32,6 +33,11 @@ MARQUES = {
     "meta": "meta", "alibaba": "qwen", "qwen": "qwen", "z.ai": "zai", "zai": "zai", "xai": "xai", "minimax": "minimax",
     "moonshot": "moonshot", "xiaomi": "xiaomimimo", "deepseek": "deepseek", "cohere": "cohere", "ollama": "ollama",
     "comfyui": "comfyui", "n8n": "n8n"}
+# Colonnes du tableau « Qui est bon à quoi » : les marques présentes dans le plus de classements.
+MARQUES_COMPAREES = {"openai": "OpenAI", "anthropic": "Anthropic", "google": "Google", "meta": "Meta", "xai": "xAI",
+                     "qwen": "Alibaba", "moonshot": "Moonshot", "deepseek": "DeepSeek", "zai": "Z.ai", "mistral": "Mistral"}
+USAGES_ACCUEIL = ("conversation", "francais", "code-web", "agents", "exactitude")
+RECORDS = ("maths-avancees", "exactitude")
 IMAGES = {  # fichier : (largeur, hauteur, description, crédit, page d'origine)
     "neurone": (900, 1222, "Dessin à l'encre de deux neurones aux ramifications denses", "Santiago Ramón y Cajal, neurones de Purkinje",
                 "https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg"),
@@ -89,9 +95,14 @@ def icone(nom):
     return f'<svg class="ic" aria-hidden="true"><use href="icones.svg#{nom}"/></svg>'
 
 
-def logo(editeur):
+def marque(editeur):
     nom = (editeur or "").lower()
-    return next((icone("m-" + fichier) for cle, fichier in MARQUES.items() if cle in nom), "")
+    return next((fichier for cle, fichier in MARQUES.items() if cle in nom), None)
+
+
+def logo(editeur):
+    nom = marque(editeur)
+    return icone("m-" + nom) if nom else ""
 
 
 def image(nom, differee=True):
@@ -132,6 +143,123 @@ def moins_cher(classement, prix, parmi=10):
     candidats = [(prix[m["prix_cle"]]["prix_sortie"], m["rang"], m) for m in classement["modeles"][:parmi]
                  if tarif(prix.get(m["prix_cle"]))]
     return min(candidats, key=lambda c: c[:2])[2] if candidats else None
+
+
+def ecrire_score(classement, valeur):
+    if classement["source"] == "Epoch AI":
+        return f"{nombre(valeur, 1)}{FINE}%"
+    return nombre(valeur, 3 if classement["unite"] == "score IPS" else 0)
+
+
+# --- Graphiques --------------------------------------------------------------
+# Des éléments HTML placés en pourcentage : le texte garde sa taille sur téléphone, un SVG réduit deviendrait illisible.
+
+def plan(points, retenus, x, y, reperes_x, reperes_y, infos, titre, numeros=False, coin=""):
+    """Nuage de points. « retenus » : points mis en avant, reliés par une ligne en marches."""
+    choisis = {id(p) for p in retenus}
+    grille = "".join(f'<span class="gy" style="bottom:{y(v)}%"><i>{t}</i></span>' for v, t in reperes_y)
+    grille += "".join(f'<span class="gx" style="left:{x(v)}%"><i>{t}</i></span>' for v, t in reperes_x)
+    trace = graphiques.escalier([(x(p["x"]), y(p["y"])) for p in retenus])
+    ronds = "".join(
+        f'<b style="left:{x(p["x"])}%;bottom:{y(p["y"])}%" data-info="{escape(infos(p))}"></b>'
+        for p in points if id(p) not in choisis)
+    ronds += "".join(
+        f'<b class="cle" style="left:{x(p["x"])}%;bottom:{y(p["y"])}%" data-info="{escape(infos(p))}">'
+        f'{len(retenus) - i if numeros else ""}</b>' for i, p in enumerate(retenus))
+    return (f'<div class="plan{" numerote" if numeros else ""}" role="img" aria-label="{escape(titre)}">{grille}'
+            f'<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="{trace}"/></svg>'
+            f'{coin}{ronds}</div>')
+
+
+def nuage_prix(c, prix):
+    """Score et prix d'un classement, avec la liste des meilleurs choix. Vide si trop peu de prix connus."""
+    points = graphiques.points_prix(c, prix)
+    if len(points) < 8:
+        return ""
+    retenus = graphiques.frontiere(points)
+    xs, ys = [p["x"] for p in points], [p["y"] for p in points]
+    decimales = 1 if c["unite"] == "score IPS" else 0
+    unite = f"{FINE}%" if c["source"] == "Epoch AI" else ""
+    nom = lambda p: nom_affiche(p["modele"], prix)
+    dessin = plan(
+        points, retenus, graphiques.echelle(min(xs), max(xs), True), graphiques.echelle(min(ys), max(ys)),
+        [(v, f"{nombre(v, 1 if v < 1 else 0)}{FINE}$") for v in graphiques.GRADUATIONS_PRIX if min(xs) <= v <= max(xs)],
+        [(v, nombre(v, decimales) + unite) for v in graphiques.graduations(min(ys), max(ys))],
+        lambda p: f'{nom(p)}|{ecrire_score(c, p["y"])}, {montant(p["x"])}{FINE}$',
+        f"Score et prix de {len(points)} modèles. Les meilleurs choix à chaque prix sont dans la liste qui suit.",
+        numeros=True, coin='<span class="coin">↖ mieux et moins cher</span>')
+    choix = "".join(
+        f'<li><span>{logo(p["modele"].get("editeur"))}{escape(nom(p))}</span>'
+        f'<small>{montant(p["x"])}{FINE}$, score {ecrire_score(c, p["y"])}</small></li>' for p in reversed(retenus))
+    return (f'<div class="nuage"><figure>{dessin}<figcaption>Prix de sortie par million de tokens (échelle logarithmique) ; '
+            f'score vers le haut</figcaption></figure>'
+            f'<div><h3>Le meilleur à chaque prix</h3><ol class="choix">{choix}</ol></div></div>')
+
+
+def score_et_prix(classements, prix):
+    par_id = {c["id"]: c for c in classements}
+    vues = [(par_id[i], v) for i in USAGES_ACCUEIL if i in par_id and (v := nuage_prix(par_id[i], prix))]
+    if not vues:
+        return ""
+    # Sans JavaScript, ces liens mènent au même graphique dans les comparatifs.
+    menu = "".join(f'<a href="comparatifs.html#{c["id"]}" data-vue="{c["id"]}"{"" if i else " aria-current=true"}>'
+                   f'{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"].partition(" (")[0])}</a>'
+                   for i, (c, _) in enumerate(vues))
+    blocs = "".join(f'<div class="vue" data-vue="{c["id"]}"{" hidden" if i else ""}>{v}</div>' for i, (c, v) in enumerate(vues))
+    return f"""<section class="graphique"><h2>Payer plus cher, pour gagner combien ?</h2>
+<p>Chaque point est un modèle. Les numéros relient les meilleurs choix : aucun modèle moins cher ne fait mieux.</p>
+<nav class="sommaire" aria-label="Usage affiché">{menu}</nav>{blocs}
+<p class="legende">Deux scores proches peuvent être à égalité : voir la marge d'erreur dans les
+<a href="comparatifs.html">comparatifs</a>. Seuls les modèles au prix connu sont affichés.</p></section>"""
+
+
+def qui_est_bon(classements):
+    entetes = "".join(f'<th scope="col">{icone("m-" + m)}<span>{nom}</span></th>' for m, nom in MARQUES_COMPAREES.items())
+    lignes = []
+    for c in classements:
+        r = graphiques.rangs(c, marque)
+        cases = "".join(
+            f'<td class="r{1 if r[m] == 1 else 2 if r[m] <= 3 else 3 if r[m] <= 10 else 4 if r[m] <= 30 else 5}">{r[m]}</td>'
+            if m in r else '<td class="r5"><span class="absent">–</span></td>' for m in MARQUES_COMPAREES)
+        lignes.append(f'<tr><th scope="row"><a href="comparatifs.html#{c["id"]}">{icone(ICONES_USAGES.get(c["id"], "box"))}'
+                      f'{escape(c["titre"].partition(" (")[0])}</a></th>{cases}</tr>')
+    return f"""<section class="graphique"><h2>Qui est bon à quoi</h2>
+<p>Le rang du meilleur modèle de chaque éditeur. Plus la case est colorée, mieux il est classé.</p>
+<table class="rangs"><thead><tr><td></td>{entetes}</tr></thead><tbody>{"".join(lignes)}</tbody></table>
+<p class="legende"><span class="noms">De gauche à droite : {", ".join(MARQUES_COMPAREES.values())}. </span>Un tiret : aucun modèle dans les 100 premiers. Une ligne sans « 1 » : la première place revient à un éditeur absent du tableau.</p></section>"""
+
+
+def records(classements, prix):
+    blocs = []
+    for c in classements:
+        points = graphiques.points_dates(c) if c["id"] in RECORDS else []
+        if len(points) < 8:
+            continue
+        retenus = graphiques.frontiere(points)
+        xs = [p["x"] for p in points]
+        debut, fin = date.fromordinal(min(xs)), date.fromordinal(max(xs))
+        mois = [date(a, m, 1) for a in range(debut.year, fin.year + 1) for m in (1, 7) if debut <= date(a, m, 1) <= fin]
+        quand = lambda p: f"{MOIS[date.fromordinal(p['x']).month - 1]} {date.fromordinal(p['x']).year}"
+        # « o4-mini-2025-04-16 » → « o4-mini » : la date de sortie est déjà affichée à côté.
+        nom = lambda p: re.sub(r"[- ]\(?\d{4}-\d\d-\d\d\)?$", "", nom_affiche(p["modele"], prix))
+        premier, dernier = retenus[0], retenus[-1]
+        dessin = plan(
+            points, retenus, graphiques.echelle(min(xs), max(xs)), graphiques.echelle(0, 100),
+            [(d.toordinal(), f"{'janv.' if d.month == 1 else 'juil.'} {d.year}") for d in mois],
+            [(v, f"{v}{FINE}%") for v in (0, 25, 50, 75, 100)],
+            lambda p: f"{nom(p)}|{ecrire_score(c, p['y'])}, {quand(p)}",
+            f"Résultats selon la date de sortie des modèles. Le record passe de {ecrire_score(c, premier['y'])} à {ecrire_score(c, dernier['y'])}.")
+        liste = "".join(f"<li>{escape(nom(p))} <small>{ecrire_score(c, p['y'])}, {quand(p)}</small></li>" for p in reversed(retenus))
+        blocs.append(f"""<div><h3>{escape(c["titre"])}</h3>
+<p>De <strong>{ecrire_score(c, premier["y"])}</strong> ({escape(nom(premier))}, {quand(premier)})
+à <strong>{ecrire_score(c, dernier["y"])}</strong> ({escape(nom(dernier))}, {quand(dernier)}).</p>
+<figure>{dessin}</figure><details><summary>Voir les {len(retenus)} records</summary><ol class="choix simple">{liste}</ol></details></div>""")
+    if not blocs:
+        return ""
+    return f"""<section class="graphique"><h2>À quelle vitesse les modèles progressent</h2>
+<p>Chaque point est un modèle, placé à sa date de sortie. La ligne suit le meilleur résultat obtenu jusque-là.</p>
+<div class="colonnes">{"".join(blocs)}</div>
+<p class="legende">Source : {lien("https://epoch.ai/benchmarks", "Epoch AI")}. Seuls les 100 meilleurs résultats de chaque test sont pris en compte.</p></section>"""
 
 
 # --- Pages -------------------------------------------------------------------
@@ -227,6 +355,8 @@ def accueil(classements, prix, frise, etat, nb_videos, nb_liens):
 <a class="tuile vert rayons" href="bibliotheque.html"><h2>Bibliothèque</h2>
 <p>{nb_videos} vidéos et {nb_liens} liens choisis, classés par sujet.</p>{image("lecture", differee=False)}</a>
 </div>
+{score_et_prix(classements, prix)}
+{qui_est_bon(classements)}
 <h2 class="titre">En tête, usage par usage</h2>
 <table class="usages">
 <thead><tr><th scope="col">Usage</th><th scope="col">En tête</th><th scope="col">Le moins cher du top 10</th></tr></thead>
@@ -307,6 +437,7 @@ def tableau(c, prix):
 <p>{escape(c["note"])} <span class="source">{lien(c["lien"], c["source"])}, {
         "relevé" if c["source"] == "Arena" else "dernier modèle testé sorti le" if c["source"] == "Epoch AI" else ""} {
         "du " if c["source"] == "Arena" else ""}{date_fr(c["date"])}</span></p>
+{nuage_prix(c, prix)}
 <table><thead><tr><th scope="col" class="n" aria-sort="ascending">{tri("Rang")}</th><th scope="col">Modèle</th>
 <th scope="col" class="n">{tri(unite)}</th><th scope="col" class="trace">{"Marge d'erreur" if marge else "Position"} <small>{echelle}</small></th>
 <th scope="col" class="n">{tri("Prix")}</th><th scope="col" class="n ctx">{tri("Contexte")}</th></tr></thead>
@@ -328,7 +459,7 @@ trié sur la sortie. Un tiret signale une donnée inconnue. « Poids ouverts » 
 {"".join(tableau(c, prix) for c in classements)}"""
 
 
-def nouveautes(frise, prix, jusqua):
+def nouveautes(frise, prix, jusqua, classements=()):
     limite = (date.fromisoformat(jusqua[:10]) - timedelta(days=JOURS)).isoformat()
     recentes = [e for e in frise if e["date"] >= limite]
     mois, blocs = None, []
@@ -347,6 +478,7 @@ def nouveautes(frise, prix, jusqua):
         for t, l in libelles.items() if t in presents)
     editeurs = "".join(f"<option>{escape(x)}</option>" for x in sorted({e["editeur"] for e in recentes}, key=str.lower))
     return f"""{banniere("Nouveautés", f"Modèles, outils, prix et annonces des {JOURS} derniers jours.", "presse", "jaune")}
+{records(classements, prix)}
 <form class="filtres" id="filtre-frise" hidden>{cases}
 <label class="case"><input type="checkbox" name="mineure"> Versions mineures</label>
 <label>Éditeur <select name="editeur"><option value="">Tous</option>{editeurs}</select></label>
@@ -481,7 +613,7 @@ def construire(racine, brouillons=False):
                                  comparatifs(classements, prix), collecte, pages),
         "nouveautes.html": page("nouveautes.html", "Nouveautés de l'IA | Hub IA",
                                 "Les sorties de modèles et d'outils d'IA, filtrables par éditeur et par type.",
-                                nouveautes(frise, prix, collecte), collecte, pages),
+                                nouveautes(frise, prix, collecte, classements), collecte, pages),
         "bibliotheque.html": page("bibliotheque.html", "Bibliothèque | Hub IA",
                                   "Une sélection de vidéos et d'outils sur l'IA, classées par sujet et par fraîcheur.",
                                   bibliotheque(videos, rubriques, liens, resumes, collecte), collecte, pages),
