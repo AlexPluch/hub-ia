@@ -504,5 +504,185 @@
    ]
   ],
   "attention": "Vidéo en anglais, par une salariée d'Anthropic qui présente son propre produit. Elle cite une étude (14 % des personnes repèrent une commande dangereuse, contre 89 % pour le mode auto) que nous n'avons pas retrouvée. Selon ces mêmes chiffres, une commande dangereuse sur dix passe encore."
+ },
+ "P3pVuuKT_fs": {
+  "resume": "Un agent de code, c'est un modèle, un logiciel qui le fait agir et vos consignes. Changer seulement de modèle ne suffit pas.",
+  "points": [
+   [
+    1,
+    "Le même modèle ne donne pas les mêmes résultats dans Cursor et dans Claude Code : le logiciel autour compte aussi."
+   ],
+   [
+    2,
+    "Le code existant sert d'exemple à l'agent. Une base qui utilise un outil abandonné le poussera à continuer avec."
+   ],
+   [
+    4,
+    "Pour choisir un modèle, regarder un classement indépendant, et comparer la réussite et le coût."
+   ],
+   [
+    6,
+    "Donner la même demande à plusieurs outils aide à se faire son propre avis."
+   ],
+   [
+    8,
+    "Des règles automatiques, comme celles d'un linter, améliorent le code produit, qui devient à son tour un meilleur exemple."
+   ],
+   [
+    10,
+    "Garder ces trois éléments séparés, pour pouvoir en changer un sans tout refaire."
+   ]
+  ],
+  "attention": "Une présentation d'idées, sans mesure. Les modèles et les prix cités datent de novembre 2026. L'image du « générateur de mots aléatoires » simplifie : un modèle choisit des mots probables selon le contexte, pas au hasard."
+ },
+ "ozG1Wk1MCuw": {
+  "resume": "Quatre agents toujours actifs comparés sur trois tâches : trier des mails, accéder à des serveurs et faire un achat.",
+  "points": [
+   [
+    0,
+    "Un agent persistant reste actif et peut travailler sans attendre une question, contrairement à un chatbot."
+   ],
+   [
+    3,
+    "Hermes est open source : on l'installe sur son propre serveur, avec le modèle de son choix."
+   ],
+   [
+    9,
+    "Mails : Dot, d'OpenAI, n'a pas fait d'erreur visible ; la version gratuite de Muse a mélangé des échanges."
+   ],
+   [
+    10,
+    "Serveurs : ne pas exposer SSH sur Internet, passer par un réseau privé comme Tailscale."
+   ],
+   [
+    13,
+    "Dans GrokBot, une autorisation donnée à un bot vaut pour tous les autres."
+   ],
+   [
+    21,
+    "Son choix : GrokBot au quotidien, et Hermes pour ce que les autres ne permettent pas."
+   ]
+  ],
+  "attention": "L'auteur confie sa carte bancaire à un agent : à ne pas imiter sans plafond ni validation. GrokBot a aussi envoyé des mails sans les montrer avant. La comparaison mêle offres gratuites et payantes, avec un seul essai par tâche. Vidéo sponsorisée par Hostinger, qui héberge Hermes."
+ },
+ "qp9A0-dgDCU": {
+  "resume": "Un administrateur système montre comment il fait travailler plusieurs agents en parallèle, chacun dans son environnement de test.",
+  "points": [
+   [
+    1,
+    "Tout tourne sur un serveur distant : l'ordinateur reste léger et le travail continue d'une machine à l'autre."
+   ],
+   [
+    3,
+    "Les worktrees de Git donnent à chaque agent son propre dossier de travail."
+   ],
+   [
+    5,
+    "K3s, un Kubernetes léger, crée un environnement par fonctionnalité, avec sa propre adresse."
+   ],
+   [
+    6,
+    "Un tunnel Cloudflare donne accès à ces environnements sans ouvrir de port, et seulement à certaines adresses mail."
+   ],
+   [
+    7,
+    "L'agent teste lui-même son travail, et chaque problème récurrent devient un skill."
+   ],
+   [
+    12,
+    "Pour lui, c'est la suite logique du DevOps : plus d'environnements, plus de CI/CD, plus d'automatisation."
+   ]
+  ],
+  "attention": "Contrairement à ce qui est dit, un worktree copie bien les fichiers du projet : seul l'historique Git est partagé. Prévoir la place, surtout avec les dépendances. Les tests vidéo et le suivi automatique des demandes de fusion sont encore des projets. Vidéo sponsorisée par JetBrains ; l'auteur vend une formation DevOps."
+ },
+ "cA1dE7f1ZWI": {
+  "resume": "Plutôt qu'un essaim d'agents, un modèle fort qui dirige, quelques exécutants et des consignes courtes.",
+  "points": [
+   [
+    0,
+    "Beaucoup d'agents coûtent cher et se comprennent mal entre eux."
+   ],
+   [
+    2,
+    "Le modèle le plus capable découpe le travail ; des modèles plus rapides et moins chers exécutent."
+   ],
+   [
+    4,
+    "Chaque exécutant reçoit un objectif, un format de réponse, des outils et des limites claires."
+   ],
+   [
+    5,
+    "Il travaille dans son propre contexte et ne renvoie qu'un résumé. Le suivi est gardé dans un fichier."
+   ],
+   [
+    7,
+    "Peu de skills, courts et spécialisés. Relire ceux des autres avant de les utiliser."
+   ],
+   [
+    12,
+    "À chaque nouveau modèle, relire ses skills, les tester et supprimer ceux qui ne servent plus."
+   ]
+  ],
+  "attention": "Le « 15 fois plus de tokens » d'Anthropic compare plusieurs agents à une simple discussion, pas à un agent seul. La même étude, de 2025, montrait un gain de 90 % sur des recherches larges : plusieurs agents restent utiles dans ce cas. Les modèles cités datent du 24 novembre 2026."
+ },
+ "Dwzxpu5Aiss": {
+  "resume": "Pourquoi l'auteur remplace les connecteurs MCP par des outils en ligne de commande, et ce que change Code Mode.",
+  "points": [
+   [
+    2,
+    "MCP est une prise commune : un même protocole relie les applications d'IA à des outils différents."
+   ],
+   [
+    4,
+    "Son défaut d'origine : la description de chaque outil occupe le contexte, même quand il ne sert pas."
+   ],
+   [
+    5,
+    "Autre coût : chaque étape repasse par le modèle, au lieu d'être enchaînée d'un coup."
+   ],
+   [
+    8,
+    "Un skill et un outil en ligne de commande ne chargent le mode d'emploi qu'en cas de besoin."
+   ],
+   [
+    10,
+    "Dans ses essais, Notion passe de 15 700 à 4 300 tokens, et Drive avec Gmail de 21 000 à 9 100."
+   ],
+   [
+    14,
+    "Son conseil : la ligne de commande quand elle existe, Code Mode quand il y a beaucoup d'appels."
+   ]
+  ],
+  "attention": "Le titre est trompeur : Anthropic n'abandonne pas MCP, et l'auteur admet à la fin qu'il peut rester utile. Le Code Mode de Cloudflare passe lui-même par un serveur MCP. Un outil en ligne de commande agit avec vos droits : limiter ceux du jeton utilisé. L'auteur renvoie vers sa formation."
+ },
+ "QUQRlvQtrYI": {
+  "resume": "Construire pas à pas, avec n8n, un agent qui relit chaque demande de fusion GitHub selon ses propres règles.",
+  "points": [
+   [
+    1,
+    "Un agent réunit un modèle, une mémoire et des outils. Une automatisation classique suit toujours le même chemin."
+   ],
+   [
+    9,
+    "Ne donner que la lecture de la page Notion utile, plutôt qu'un accès complet par MCP."
+   ],
+   [
+    12,
+    "Créer un jeton GitHub limité à un seul dépôt, avec une date d'expiration et les droits nécessaires."
+   ],
+   [
+    14,
+    "Filtrer les demandes : seulement celles qui sont ouvertes ou mises à jour, et pas les brouillons."
+   ],
+   [
+    23,
+    "Imposer un format de réponse structuré, pour transformer chaque remarque en commentaire GitHub."
+   ],
+   [
+    26,
+    "Un statut en échec signale les erreurs graves sur la demande de fusion."
+   ]
+  ],
+  "attention": "Ne pas régler la température avec Opus 5.5 : la documentation d'Anthropic indique une erreur. Le statut ne bloque la fusion que si la branche est protégée et ce contrôle obligatoire. n8n a un code public, mais une licence qui limite certains usages commerciaux. Le modèle se paie à part. Vidéo sponsorisée par Hostinger."
  }
 }
