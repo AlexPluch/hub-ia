@@ -60,6 +60,39 @@ document.querySelectorAll(".plan").forEach((plan) => {
   plan.addEventListener("pointerleave", () => viser(null));
 });
 
+// Robots : les yeux suivent le pointeur, un clic les fait sauter. Rien ne bouge si le système demande moins d'animations.
+const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sauter = (robot) => {
+  if (!robot || calme) return;
+  robot.classList.remove("saute");
+  void robot.getBoundingClientRect(); // relance l'animation si elle était en cours
+  robot.classList.add("saute");
+};
+const robots = [...document.querySelectorAll(".robot")];
+robots.forEach((robot) => {
+  robot.addEventListener("click", () => sauter(robot));
+  robot.addEventListener("animationend", (e) => { if (e.animationName === "saute") robot.classList.remove("saute"); });
+});
+if (robots.length && !calme) {
+  let prevu = false;
+  addEventListener("pointermove", (e) => {
+    if (prevu) return;
+    prevu = true;
+    requestAnimationFrame(() => {
+      prevu = false;
+      const places = robots.map((r) => r.getBoundingClientRect()); // lire d'abord, écrire ensuite
+      robots.forEach((robot, i) => {
+        const p = places[i];
+        if (!p.width || p.bottom < 0 || p.top > innerHeight) return;
+        const x = e.clientX - p.x - p.width / 2, y = e.clientY - p.y - p.height * .33;
+        const angle = Math.atan2(y, x), force = Math.min(1, Math.hypot(x, y) / 260);
+        robot.style.setProperty("--dx", (34 * force * Math.cos(angle)).toFixed(1));
+        robot.style.setProperty("--dy", (26 * force * Math.sin(angle)).toFixed(1));
+      });
+    });
+  }, { passive: true });
+}
+
 // Accueil : changer d'usage sans quitter la page.
 document.querySelectorAll(".sommaire a[data-vue]").forEach((lien) => {
   lien.addEventListener("click", (e) => {
@@ -69,6 +102,7 @@ document.querySelectorAll(".sommaire a[data-vue]").forEach((lien) => {
     section.querySelectorAll("a[data-vue]").forEach((a) => a.toggleAttribute("aria-current", a === lien));
     lien.setAttribute("aria-current", "true");
     section.querySelectorAll(".vue").forEach((v) => { v.hidden = v.dataset.vue !== lien.dataset.vue; });
+    sauter(section.querySelector(".vue:not([hidden]) .m1 .robot"));
   });
 });
 

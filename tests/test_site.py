@@ -140,6 +140,22 @@ class Pages(unittest.TestCase):
             shutil.copy(f, self.racine / "episodes")
         self.assertIn("podcast.xml", site.construire(self.racine))
 
+    def test_podium(self):
+        accueil = site.construire(self.racine)["index.html"]
+        premier = accueil[accueil.index('<li class="m1">'):accueil.index("</li>", accueil.index('<li class="m1">'))]
+        self.assertIn("5\u00a0/\u00a020", premier)
+        self.assertIn("Prix par million de tokens, entrée / sortie", accueil)
+        self.assertNotIn("à égalité", premier)
+        self.assertLess(accueil.index('<li class="m2">'), accueil.index('<li class="m1">'))
+        self.assertIn("Prix non connu", accueil, "un prix inconnu est dit, jamais deviné")
+        self.assertNotIn('<li class="m3">', accueil, "deux modèles : pas de troisième marche")
+
+    def test_robots_decoratifs_et_sans_script_en_ligne(self):
+        for nom, html in site.construire(self.racine).items():
+            if nom.endswith(".html"):
+                self.assertEqual(html.count('class="robot"'), html.count('class="robot" viewBox="-170 -570 340 580" aria-hidden="true"'))
+                self.assertNotRegex(html, r"<script(?![^>]*src=)")
+
     def test_logo(self):
         self.assertIn("#m-google", site.logo("Google DeepMind"))
         self.assertEqual("", site.logo("Inconnu"))

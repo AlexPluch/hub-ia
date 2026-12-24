@@ -17,8 +17,13 @@ FINE = "\u202f"  # espace fine insécable
 CSP = ("default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; "
        "img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'")
 ICONE = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E"
-         "%3Crect width='16' height='16' rx='4' fill='%23ff7a52'/%3E%3Cpath d='M8 14V9M8 9 4 3M8 9l4-6M8 7V2' "
-         "stroke='%2317171c' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")
+         "%3Crect width='16' height='16' rx='4' fill='%23ff7a52'/%3E%3Crect x='2.5' y='4' width='11' height='8.5' rx='2.4' "
+         "fill='%2317171c'/%3E%3Crect x='5' y='6.4' width='1.7' height='3.6' rx='.85' fill='%23fff'/%3E"
+         "%3Crect x='9.3' y='6.4' width='1.7' height='3.6' rx='.85' fill='%23fff'/%3E%3C/svg%3E")
+# Une couleur par page : pleine en haut, par touches ensuite.
+COULEURS = {"index.html": "corail", "comparatifs.html": "lilas", "nouveautes.html": "jaune",
+            "bibliotheque.html": "vert", "podcast.html": "rose"}
+TEINTES = {"blanc": "#fff", "jaune": "#ffd45c", "vert": "#8fd9a8", "lilas": "#b3bcff", "rose": "#ff9ec4", "corail": "#ff7a52"}
 ICONES_USAGES = {
     "conversation": "message-circle", "francais": "languages", "redaction": "pen-line", "maths": "sigma",
     "code-web": "code", "agents": "bot", "vision": "scan-eye", "recherche": "globe", "image": "image",
@@ -39,14 +44,8 @@ MARQUES_COMPAREES = {"openai": "OpenAI", "anthropic": "Anthropic", "google": "Go
 USAGES_ACCUEIL = ("conversation", "francais", "code-web", "agents", "exactitude")
 RECORDS = ("maths-avancees", "exactitude")
 IMAGES = {  # fichier : (largeur, hauteur, description, crédit, page d'origine)
-    "neurone": (900, 1222, "Dessin à l'encre de deux neurones aux ramifications denses", "Santiago Ramón y Cajal, neurones de Purkinje",
-                "https://commons.wikimedia.org/wiki/File:PurkinjeCell.jpg"),
     "turc": (900, 911, "Gravure d'un automate joueur d'échecs, un homme caché dans son meuble", "Joseph Racknitz, le Turc mécanique, 1789",
              "https://commons.wikimedia.org/wiki/File:Racknitz_-_The_Turk_3.jpg"),
-    "machine": (700, 864, "Gravure des colonnes de roues chiffrées d'une machine à calculer", "La machine à différences de Babbage, 1853",
-                "https://commons.wikimedia.org/wiki/File:Difference_engine_plate_1853.jpg"),
-    "presse": (1000, 665, "Gravure d'une foule autour d'une grande presse à imprimer", "Harper's Weekly, 23 décembre 1876",
-               "https://commons.wikimedia.org/wiki/File:1876_printing_press_Harpers_Weekly_Dec23.png"),
     "lecture": (1000, 579, "Gravure d'une immense salle de lecture sous une coupole", "Salle de lecture du British Museum, 1859",
                 "https://commons.wikimedia.org/wiki/File:Reading-room_of_the_British_Museum_LCCN2007682650.jpg")}
 
@@ -111,9 +110,41 @@ def image(nom, differee=True):
             f'{" loading=lazy" if differee else ""}>')
 
 
-def banniere(titre, chapo, nom_image, couleur):
-    return (f'<div class="tuile banniere {couleur}"><div><h1>{titre}</h1><p class="chapo">{chapo}</p></div>'
-            f'{image(nom_image, differee=False)}</div>')
+def bande(couleur, contenu, classe="", attributs=""):
+    """Section pleine largeur. « plein » garde sa couleur même en thème sombre."""
+    return f'<section class="bande {couleur}{" " + classe if classe else ""}"{attributs}><div class="cadre">{contenu}</div></section>'
+
+
+COEUR = "M0 9C-3 4-10 1-10-4C-10-8-7-10-5-10C-2-10 0-8 0-6C0-8 2-10 5-10C7-10 10-8 10-4C10 1 3 4 0 9Z"
+ACCESSOIRES = {
+    "couronne": '<path class="or" d="M-80-462-92-548-44-506 0-560 44-506 92-548 80-462Z"/>',
+    "casque": '<path class="arc" d="M-138-350V-372A138 128 0 0 1 138-372V-350"/>'
+              '<rect class="or" x="-166" y="-396" width="46" height="104" rx="22"/><rect class="or" x="120" y="-396" width="46" height="104" rx="22"/>',
+    "livre": '<path class="or" d="M0-96C-30-122-84-124-124-112V-226C-84-238-30-236 0-210C30-236 84-238 124-226V-112C84-124 30-122 0-96ZM0-96V-210"/>',
+    "porte-voix": '<path class="or" d="M96-196 214-262V-104L96-160ZM96-196H62V-160H96Z"/>'}
+
+
+def robot(teinte="blanc", ventre="", accessoire=""):
+    """Robot dessiné, purement décoratif. « ventre » : logo d'éditeur ou chiffre. Les yeux suivent le pointeur (hub.js)."""
+    if ventre.isdigit():
+        dessin = f'<text x="0" y="-122" text-anchor="middle">{ventre}</text>'
+    elif ventre:
+        dessin = f'<svg x="-40" y="-190" width="80" height="80"><use href="icones.svg#m-{ventre}"/></svg>'
+    else:
+        dessin = f'<path transform="translate(0 -148) scale(3)" d="{COEUR}"/>'
+    antenne = "" if accessoire in ("couronne", "casque") else '<path class="n" d="M-5-492H5V-448H-5Z"/><circle class="n" cy="-502" r="20"/>'
+    return (f'<svg class="robot" viewBox="-170 -570 340 580" aria-hidden="true" style="--t:{TEINTES[teinte]}"><g class="corps">'
+            f'<path class="n" d="M-52-72H-22V6H-52ZM22-72H52V6H22Z"/><rect class="n bras g" x="-107" y="-215" width="30" height="128" rx="15"/>'
+            f'<rect class="n bras d" x="77" y="-215" width="30" height="128" rx="15"/><rect class="n" x="-84" y="-236" width="168" height="176" rx="36"/>'
+            f'<g class="t">{dessin}</g>{antenne}<rect class="n" x="-128" y="-452" width="256" height="206" rx="48"/>'
+            f'<g class="t yeux"><rect x="-61" y="-392" width="26" height="56" rx="13"/><rect x="35" y="-392" width="26" height="56" rx="13"/></g>'
+            f'<g class="t amour"><path transform="translate(-48 -364) scale(3)" d="{COEUR}"/><path transform="translate(48 -364) scale(3)" d="{COEUR}"/></g>'
+            f'<path class="bouche" d="M-30-296Q0-276 30-296"/>{ACCESSOIRES.get(accessoire, "")}</g></svg>')
+
+
+def banniere(titre, chapo, robots, couleur):
+    return (f'<div class="bande plein {couleur} banniere"><div class="cadre"><div><h1>{titre}</h1><p class="chapo">{chapo}</p></div>'
+            f'<div class="troupe">{robots}</div></div></div>')
 
 
 # --- Données dérivées --------------------------------------------------------
@@ -206,11 +237,11 @@ def score_et_prix(classements, prix):
                    f'{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"].partition(" (")[0])}</a>'
                    for i, (c, _) in enumerate(vues))
     blocs = "".join(f'<div class="vue" data-vue="{c["id"]}"{" hidden" if i else ""}>{v}</div>' for i, (c, v) in enumerate(vues))
-    return f"""<section class="graphique"><h2>Payer plus cher, pour gagner combien ?</h2>
+    return bande("corail", f"""<h2>Payer plus cher, pour gagner combien&nbsp;?</h2>
 <p>Chaque point est un modèle. Les numéros relient les meilleurs choix : aucun modèle moins cher ne fait mieux.</p>
 <nav class="sommaire" aria-label="Usage affiché">{menu}</nav>{blocs}
 <p class="legende">Deux scores proches peuvent être à égalité : voir la marge d'erreur dans les
-<a href="comparatifs.html">comparatifs</a>. Seuls les modèles au prix connu sont affichés.</p></section>"""
+<a href="comparatifs.html">comparatifs</a>. Seuls les modèles au prix connu sont affichés.</p>""", "graphique")
 
 
 def qui_est_bon(classements):
@@ -223,10 +254,10 @@ def qui_est_bon(classements):
             if m in r else '<td class="r5"><span class="absent">–</span></td>' for m in MARQUES_COMPAREES)
         lignes.append(f'<tr><th scope="row"><a href="comparatifs.html#{c["id"]}">{icone(ICONES_USAGES.get(c["id"], "box"))}'
                       f'{escape(c["titre"].partition(" (")[0])}</a></th>{cases}</tr>')
-    return f"""<section class="graphique"><h2>Qui est bon à quoi</h2>
+    return bande("corail", f"""<h2>Qui est bon à quoi</h2>
 <p>Le rang du meilleur modèle de chaque éditeur. Plus la case est colorée, mieux il est classé.</p>
 <table class="rangs"><thead><tr><td></td>{entetes}</tr></thead><tbody>{"".join(lignes)}</tbody></table>
-<p class="legende"><span class="noms">De gauche à droite : {", ".join(MARQUES_COMPAREES.values())}. </span>Un tiret : aucun modèle dans les 100 premiers. Une ligne sans « 1 » : la première place revient à un éditeur absent du tableau.</p></section>"""
+<p class="legende"><span class="noms">De gauche à droite : {", ".join(MARQUES_COMPAREES.values())}. </span>Un tiret : aucun modèle dans les 100 premiers. Une ligne sans « 1 » : la première place revient à un éditeur absent du tableau.</p>""", "graphique")
 
 
 def records(classements, prix):
@@ -256,10 +287,10 @@ def records(classements, prix):
 <figure>{dessin}</figure><details><summary>Voir les {len(retenus)} records</summary><ol class="choix simple">{liste}</ol></details></div>""")
     if not blocs:
         return ""
-    return f"""<section class="graphique"><h2>À quelle vitesse les modèles progressent</h2>
+    return bande("jaune", f"""<h2>À quelle vitesse les modèles progressent</h2>
 <p>Chaque point est un modèle, placé à sa date de sortie. La ligne suit le meilleur résultat obtenu jusque-là.</p>
 <div class="colonnes">{"".join(blocs)}</div>
-<p class="legende">Source : {lien("https://epoch.ai/benchmarks", "Epoch AI")}. Seuls les 100 meilleurs résultats de chaque test sont pris en compte.</p></section>"""
+<p class="legende">Source : {lien("https://epoch.ai/benchmarks", "Epoch AI")}. Seuls les 100 meilleurs résultats de chaque test sont pris en compte.</p>""", "graphique")
 
 
 # --- Pages -------------------------------------------------------------------
@@ -285,14 +316,14 @@ def page(fichier, titre, description, corps, collecte, pages=PAGES):
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<header class="tete"><div class="cadre">
+<header class="tete plein {COULEURS[fichier]}"><div class="cadre">
 <a class="marque" href="index.html">Hub IA</a>
 <nav aria-label="Pages">{menu}</nav>
 </div></header>
-<main id="contenu" class="cadre">
+<main id="contenu">
 {corps}
 </main>
-<footer class="cadre">
+<footer><div class="cadre">
 <p>Données collectées le {date_fr(collecte)}, sélectionnées et mises en forme pour ce site. Classements :
 {lien("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset", "Arena")} et
 {lien("https://epoch.ai/benchmarks", "Epoch AI")}, sous licence
@@ -303,34 +334,48 @@ def page(fichier, titre, description, corps, collecte, pages=PAGES):
 <p>Icônes {lien("https://lucide.dev", "Lucide")} (ISC), logos {lien("https://github.com/lobehub/lobe-icons", "Lobe Icons")} (MIT),
 police {lien("https://github.com/schibsted/schibsted-grotesk", "Schibsted Grotesk")} (OFL). Les logos sont des marques
 de leurs propriétaires ; ce site n'est lié à aucun d'eux.</p></details>
-</footer>
+</div></footer>
 </body>
 </html>
 """
 
 
-def accueil(classements, prix, frise, etat, nb_videos, nb_liens):
-    lignes = []
-    for c in classements:
-        premier, egaux, eco = c["modeles"][0], ex_aequo(c), moins_cher(c, prix)
-        if egaux:
-            suite = f"<small>à égalité avec {escape(nom_affiche(egaux[0], prix))}"
-            suite += f" et {len(egaux) - 1} autre{'s' if len(egaux) > 2 else ''}</small>" if len(egaux) > 1 else "</small>"
-        else:
-            suite = ""
-        if eco:
-            choix = f'{escape(nom_affiche(eco, prix))} <small>{eco["rang"]}<sup>e</sup>, {tarif(prix[eco["prix_cle"]])}</small>'
-            if eco is premier:
-                choix = f'Le premier <small>{tarif(prix[eco["prix_cle"]])}</small>'
-        else:
-            choix = '<span class="absent">prix non connus</span>'
-        lignes.append(
-            f'<tr><th scope="row"><a href="comparatifs.html#{c["id"]}">{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"].partition(" (")[0])}</a></th>'
-            f'<td data-nom="En tête">{logo(premier.get("editeur"))}<strong>{escape(nom_affiche(premier, prix))}</strong> {suite}</td>'
-            f'<td data-nom="Le moins cher du top 10">{choix}</td></tr>')
+def podium(c, prix):
+    egaux = {id(m) for m in ex_aequo(c) or []}
+    marches = []
+    for i in (1, 0, 2):  # l'ordre d'un vrai podium : deuxième, premier, troisième
+        if i >= len(c["modeles"]):
+            continue
+        m = c["modeles"][i]
+        cout = tarif(prix.get(m["prix_cle"]))
+        egal = '<span class="etiquette">à égalité</span>' if id(m) in egaux else ""
+        marches.append(
+            f'<li class="m{i + 1}">{robot(("blanc", "jaune", "rose")[i], marque(m.get("editeur")) or "", "" if i else "couronne")}'
+            f'<div class="marche"><span class="place">{m["rang"]}</span><strong>{escape(nom_affiche(m, prix))}</strong>'
+            f'<span>{cout or "Prix non connu"}</span>{egal}</div></li>')
+    eco = moins_cher(c, prix)
+    conseil = (f'<p><strong>Le moins cher du top 10 :</strong> {escape(nom_affiche(eco, prix))}, {tarif(prix[eco["prix_cle"]])}.</p>'
+               if eco and eco is not c["modeles"][0] else "")
+    return (f'<ol class="podium">{"".join(marches)}</ol><div class="pied-podium">{conseil}<p>Prix par million de tokens, entrée / sortie.</p>'
+            f'<p><a href="comparatifs.html#{c["id"]}">Voir le classement complet</a>. Source : {lien(c["lien"], c["source"])}, {date_fr(c["date"])}.</p></div>')
 
-    sorties = [e for e in frise if e["type"] == "modèle" and not e["mineure"]][:8]
-    modeles = "".join(entree(e, prix) for e in sorties)
+
+def podiums(classements, prix):
+    menu = "".join(f'<a href="comparatifs.html#{c["id"]}" data-vue="{c["id"]}"{"" if i else " aria-current=true"}>'
+                   f'{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"].partition(" (")[0])}</a>'
+                   for i, c in enumerate(classements))
+    vues = "".join(f'<div class="vue" data-vue="{c["id"]}"{" hidden" if i else ""}>{podium(c, prix)}</div>'
+                   for i, c in enumerate(classements))
+    return bande("corail", f'''<h2>Le podium pour…</h2><nav class="sommaire" aria-label="Usage du podium">{menu}</nav>{vues}''',
+                 "graphique scene", ' id="podium"')
+
+
+def accueil(classements, prix, frise, etat, nb_videos, nb_liens, episode=None):
+    sorties = []
+    for e in [e for e in frise if e["type"] == "modèle" and not e["mineure"]][:7]:
+        cout = tarif(prix.get(e.get("modele")))
+        sorties.append(f'<li><strong>{escape(e["titre"])}</strong><span>{logo(e["editeur"])}{escape(e["editeur"])}, '
+                       f'{date_fr(e["date"], annee=False)}{f"<br>{cout}" if cout else ""}</span></li>')
     outils, vus = [], set()
     for e in frise:
         produit = e["titre"].split(" ")[0] if e["type"] == "outil" else None
@@ -340,38 +385,24 @@ def accueil(classements, prix, frise, etat, nb_videos, nb_liens):
     pannes = [nom for nom, s in etat.items() if s["erreur"]]
     alerte = (f'<p class="alerte"><strong>Données incomplètes.</strong> Sources en échec à la dernière collecte : '
               f'{escape(", ".join(pannes))}. Leurs dernières données connues sont affichées.</p>') if pannes else ""
-    recent = ""
-    if sorties:
-        e = sorties[0]
-        m = prix.get(e.get("modele"))
-        recent = f"""<a class="tuile jaune recent" href="nouveautes.html"><h2>Vient de sortir</h2>
-<p class="nom">{logo(e["editeur"])}{escape(e["titre"])}</p>
-<p>{escape(e["editeur"])}, {date_fr(e["date"], annee=False)}{f"<br>{tarif(m)} par million de tokens" if tarif(m) else ""}</p></a>"""
-    return f"""{alerte}<div class="mosaique">
-<div class="tuile corail heros"><div><h1>Quel modèle d'IA pour quel usage</h1>
-<p class="chapo">Les meilleurs modèles du moment, usage par usage, et ce qui vient de sortir.</p>
-<p><a class="bouton" href="comparatifs.html">Voir les classements</a></p></div>{image("neurone", differee=False)}</div>
-{recent}
-<a class="tuile vert rayons" href="bibliotheque.html"><h2>Bibliothèque</h2>
-<p>{nb_videos} vidéos et {nb_liens} liens choisis, classés par sujet.</p>{image("lecture", differee=False)}</a>
-</div>
+    foule = "".join(robot(t, m) for t, m in (("blanc", "openai"), ("jaune", "anthropic"), ("vert", "google"), ("lilas", "mistral"),
+                                              ("rose", "meta"), ("blanc", "deepseek"), ("jaune", "xai")))
+    ecoute = (f'''<a class="porte rose" href="podcast.html"><h2>À écouter</h2><p>{escape(episode["titre"])}. {duree(episode["secondes"])}.</p>
+<div class="troupe">{robot("jaune", "", "casque")}</div></a>''' if episode else "")
+    return f"""<div class="bande plein corail heros"><div class="cadre">{alerte}<div><h1>Quelle IA pour quoi faire&nbsp;?</h1>
+<p class="chapo">Les meilleurs modèles du moment, usage par usage. <a href="#podium">Voir le podium</a></p></div>
+<div class="foule">{foule}</div></div></div>
+{podiums(classements, prix)}
 {score_et_prix(classements, prix)}
+{bande("nuit", f'<h2>Ils viennent d’arriver</h2><ol class="arrivees">{"".join(sorties)}</ol><p class="legende">Prix par million de tokens, entrée / sortie.</p><p><a class="bouton" href="nouveautes.html">Toutes les nouveautés</a></p>')}
 {qui_est_bon(classements)}
-<h2 class="titre">En tête, usage par usage</h2>
-<table class="usages">
-<thead><tr><th scope="col">Usage</th><th scope="col">En tête</th><th scope="col">Le moins cher du top 10</th></tr></thead>
-<tbody>{"".join(lignes)}</tbody></table>
-<p class="legende">« À égalité » : les marges d'erreur se recouvrent, l'ordre entre ces modèles n'est donc pas certain.
-Prix en dollars par million de tokens, en entrée / en sortie.</p>
-<div class="colonnes">
-<section><h2>Derniers modèles</h2><ol class="frise">{modeles}</ol>
-<p><a href="nouveautes.html">Toutes les nouveautés</a></p></section>
-<section><h2>Dernières versions des outils</h2><ol class="frise">{"".join(outils)}</ol></section>
-</div>
-<section class="tuile lilas recit"><div><h2>Un bon score peut cacher quelque chose</h2>
+<div class="portes"><a class="porte vert" href="bibliotheque.html"><h2>À regarder</h2>
+<p>{nb_videos} vidéos et {nb_liens} liens choisis, classés par sujet.</p>{image("lecture")}</a>{ecoute}</div>
+{bande("corail", f'<div class="cote"><h2>Côté outils</h2><ol class="frise">{"".join(outils)}</ol></div>')}
+{bande("corail", f'''<div class="recit"><div><h2>Un bon score peut cacher quelque chose</h2>
 <p>À partir de 1770, le Turc mécanique a battu ses adversaires aux échecs. Un joueur était caché dans le meuble.</p>
 <p>Les classements ont aussi leurs angles morts. Avant de choisir, regarder la marge d'erreur, la date du relevé et le prix,
-puis essayer le modèle sur son propre travail.</p></div>{image("turc")}</section>"""
+puis essayer le modèle sur son propre travail.</p></div>{image("turc")}</div>''')}"""
 
 
 def entree(e, prix):
@@ -432,8 +463,7 @@ def tableau(c, prix):
     reste = len(modeles) - VISIBLES
     bouton = f'<button type="button" class="plus" hidden>Afficher {reste} modèles de plus</button>' if reste > 0 else ""
     tri = lambda t: f'<button type="button">{t}</button>'
-    return f"""<section class="classement" id="{c["id"]}">
-<h2>{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"])}</h2>
+    return bande("lilas", f"""<h2>{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"])}</h2>
 <p>{escape(c["note"])} <span class="source">{lien(c["lien"], c["source"])}, {
         "relevé" if c["source"] == "Arena" else "dernier modèle testé sorti le" if c["source"] == "Epoch AI" else ""} {
         "du " if c["source"] == "Arena" else ""}{date_fr(c["date"])}</span></p>
@@ -441,35 +471,34 @@ def tableau(c, prix):
 <table><thead><tr><th scope="col" class="n" aria-sort="ascending">{tri("Rang")}</th><th scope="col">Modèle</th>
 <th scope="col" class="n">{tri(unite)}</th><th scope="col" class="trace">{"Marge d'erreur" if marge else "Position"} <small>{echelle}</small></th>
 <th scope="col" class="n">{tri("Prix")}</th><th scope="col" class="n ctx">{tri("Contexte")}</th></tr></thead>
-<tbody>{"".join(lignes)}</tbody></table>{bouton}
-</section>"""
+<tbody>{"".join(lignes)}</tbody></table>{bouton}""", "classement", f' id="{c["id"]}"')
 
 
 def comparatifs(classements, prix):
     menu = "".join(f'<a href="#{c["id"]}">{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"].partition(" (")[0])}</a>' for c in classements)
-    return f"""{banniere("Comparatifs", "Un classement par usage, jamais de note globale : ces tests ne mesurent pas la même chose.", "machine", "lilas")}
-<nav class="sommaire" aria-label="Classements">{menu}</nav>
+    return f"""{banniere("Comparatifs", "Un classement par usage, jamais de note globale : ces tests ne mesurent pas la même chose.",
+                       robot("jaune", "2") + robot("blanc", "1", "couronne") + robot("rose", "3"), "lilas")}
+<div class="bande plein lilas reglages"><div class="cadre"><nav class="sommaire" aria-label="Classements">{menu}</nav>
 <form class="filtres" id="filtre-modeles" hidden>
 <label>Chercher un modèle <input type="search" name="nom" autocomplete="off"></label>
 <label class="case"><input type="checkbox" name="ouvert"> Poids ouverts seulement</label>
 <output></output></form>
 <p class="legende">Les {LIGNES} premiers de chaque classement. Prix en dollars par million de tokens, en entrée / en sortie,
 trié sur la sortie. Un tiret signale une donnée inconnue. « Poids ouverts » : le modèle peut être téléchargé.
-« À égalité » : sa marge d'erreur recouvre celle du premier.</p>
+« À égalité » : sa marge d'erreur recouvre celle du premier.</p></div></div>
 {"".join(tableau(c, prix) for c in classements)}"""
 
 
 def nouveautes(frise, prix, jusqua, classements=()):
     limite = (date.fromisoformat(jusqua[:10]) - timedelta(days=JOURS)).isoformat()
     recentes = [e for e in frise if e["date"] >= limite]
-    mois, blocs = None, []
+    par_mois = {}
     for e in recentes:
-        if e["date"][:7] != mois:
-            mois = e["date"][:7]
-            blocs.append(f'{"</ol></section>" if blocs else ""}<section class="mois"><h2>'
-                         f'{MOIS[int(mois[5:]) - 1].capitalize()} {mois[:4]}</h2><ol class="frise">')
-        blocs.append(entree(e, prix))
-    blocs.append("</ol></section>" if blocs else "<p>Aucune nouveauté.</p>")
+        par_mois.setdefault(e["date"][:7], []).append(entree(e, prix))
+    blocs = [bande("jaune", f'<div class="cote"><h2>{MOIS[int(m[5:]) - 1].capitalize()} {m[:4]}</h2>'
+                   f'<ol class="frise">{"".join(entrees)}</ol></div>', "mois") for m, entrees in par_mois.items()]
+    if not blocs:
+        blocs = [bande("jaune", "<p>Aucune nouveauté.</p>")]
     libelles = {"modèle": "Modèles", "outil": "Outils", "prix": "Prix", "retrait": "Retraits", "annonce": "Annonces"}
     presents = {e["type"] for e in recentes}
     cases = "".join(
@@ -477,12 +506,12 @@ def nouveautes(frise, prix, jusqua, classements=()):
         f'{l} ({sum(e["type"] == t for e in recentes)})</label>'
         for t, l in libelles.items() if t in presents)
     editeurs = "".join(f"<option>{escape(x)}</option>" for x in sorted({e["editeur"] for e in recentes}, key=str.lower))
-    return f"""{banniere("Nouveautés", f"Modèles, outils, prix et annonces des {JOURS} derniers jours.", "presse", "jaune")}
+    return f"""{banniere("Nouveautés", f"Modèles, outils, prix et annonces des {JOURS} derniers jours.", robot("blanc", "", "porte-voix"), "jaune")}
 {records(classements, prix)}
-<form class="filtres" id="filtre-frise" hidden>{cases}
+<div class="bande jaune reglages"><div class="cadre"><form class="filtres" id="filtre-frise" hidden>{cases}
 <label class="case"><input type="checkbox" name="mineure"> Versions mineures</label>
 <label>Éditeur <select name="editeur"><option value="">Tous</option>{editeurs}</select></label>
-<output></output></form>
+<output></output></form></div></div>
 {"".join(blocs)}"""
 
 
@@ -535,18 +564,20 @@ def bibliotheque(videos, config, liens, resumes, jour):
         fiches = favoris + fiches
         if fiches:
             options.append(f'<option value="{r["id"]}">{escape(r["titre"])} ({len(fiches)})</option>')
-            blocs.append(f'<section class="rubrique" id="{r["id"]}"><h2>{icone(ICONES_RUBRIQUES.get(r["id"], "library"))}{escape(r["titre"])}</h2>'
-                         f'<ol class="frise longue">{"".join(fiches)}</ol></section>')
+            blocs.append(bande(
+                "vert",
+                f'<div class="cote"><h2>{icone(ICONES_RUBRIQUES.get(r["id"], "library"))}{escape(r["titre"])}</h2>'
+                f'<ol class="frise longue">{"".join(fiches)}</ol></div>', "rubrique", f' id="{r["id"]}"'))
     cases = "".join(f'<label class="case"><input type="checkbox" name="statut" value="{s}"'
                     f'{"" if s == "dépassé" else " checked"}> {NOMS_STATUTS.get(s, s.capitalize())} ({n})</label>'
                     for s, n in comptes.items() if n)
-    return f"""{banniere("Bibliothèque", "Les vidéos, outils et liens que j'ai gardés sur l'IA, classés par sujet.", "lecture", "vert")}
-<form class="filtres" id="filtre-biblio" hidden>
+    return f"""{banniere("Bibliothèque", "Les vidéos, outils et liens que j'ai gardés sur l'IA, classés par sujet.", robot("blanc", "", "livre"), "vert")}
+<div class="bande plein vert reglages"><div class="cadre"><form class="filtres" id="filtre-biblio" hidden>
 <label>Chercher <input type="search" name="nom" autocomplete="off"></label>
 <label>Sujet <select name="rubrique"><option value="">Tous</option>{"".join(options)}</select></label>
 {cases}<output></output></form>
 <p class="legende">« À revérifier » : vidéo de plus de {FRAICHEUR_DEFAUT} jours sur un outil, ou de plus d'un an sur un sujet de fond.
-Son contenu a pu changer depuis.</p>
+Son contenu a pu changer depuis.</p></div></div>
 {"".join(blocs)}"""
 
 
@@ -569,12 +600,12 @@ def page_podcast(episodes):
 <details><summary>Lire le texte complet</summary>{texte}</details>
 <h3>Sources</h3><ul class="sources">{sources}</ul>
 </article>""")
-    return f"""{banniere("Podcast", "L'actualité de l'IA en quelques minutes, chaque semaine.", "turc", "corail")}
-<div class="podcast"><div>{"".join(blocs)}</div>
+    return f"""{banniere("Podcast", "L'actualité de l'IA en quelques minutes, chaque semaine.", robot("blanc", "", "casque"), "rose")}
+{bande("rose", f'''<div class="podcast"><div>{"".join(blocs)}</div>
 <aside><h2>{icone("podcast")}S'abonner</h2>
 <p>Copier l'adresse du <a href="podcast.xml">flux RSS</a> dans une application de podcast : les nouveaux épisodes y arrivent tout seuls.</p>
 <h2>{icone("audio-lines")}Une voix de synthèse</h2>
-<p>Cette voix est clonée à partir de la mienne, sur mon ordinateur. Le texte est préparé avec une IA, puis je le relis.</p></aside></div>"""
+<p>Cette voix est clonée à partir de la mienne, sur mon ordinateur. Le texte est préparé avec une IA, puis je le relis.</p></aside></div>''')}"""
 
 
 # --- Génération --------------------------------------------------------------
@@ -607,7 +638,8 @@ def construire(racine, brouillons=False):
     return {
         "index.html": page("index.html", "Hub IA : quel modèle pour quel usage",
                            "Les meilleurs modèles d'IA par usage, leurs prix et les dernières sorties.",
-                           accueil(classements, prix, frise, etat, sum(not v["retrait"] for v in videos), len(liens)), collecte, pages),
+                           accueil(classements, prix, frise, etat, sum(not v["retrait"] for v in videos), len(liens),
+                                   episodes[0] if episodes else None), collecte, pages),
         "comparatifs.html": page("comparatifs.html", "Comparatifs des modèles | Hub IA",
                                  "Classements des modèles d'IA par usage, avec score, marge d'erreur, prix et contexte.",
                                  comparatifs(classements, prix), collecte, pages),

@@ -4,11 +4,11 @@ Quel modèle d'IA pour quel usage, à quel prix, et qu'est-ce qui vient de sorti
 
 **Site : https://alexpluch.github.io/hub-ia/**
 
-![Page d'accueil : le meilleur modèle par usage et la dernière sortie](captures/accueil.webp)
+![Page d'accueil : « Quelle IA pour quoi faire ? » et sept robots aux logos des éditeurs](captures/accueil.webp)
 
 | Podcast | Comparatifs, en sombre |
 |---|---|
-| ![Page Podcast avec lecteur et sources](captures/podcast.webp) | ![Classement avec marges d'erreur et prix](captures/comparatifs-sombre.webp) |
+| ![Page Podcast avec un robot au casque](captures/podcast.webp) | ![Classement avec marges d'erreur et prix](captures/comparatifs-sombre.webp) |
 
 ## Architecture
 
