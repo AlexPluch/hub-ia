@@ -1,0 +1,54 @@
+{
+ "date": "2026-12-23",
+ "titre": "Deux nouveaux Claude, Mistral en poids ouverts et des assistants qui voient",
+ "resume": "Claude Opus 5.6 et Sonnet 5.6, les modèles Mistral 5 à télécharger, les assistants vocaux qui voient, et les premiers des classements.",
+ "paragraphes": [
+  "Bonjour, c'est Alexandre. Bienvenue dans le premier épisode de Hub IA, l'actualité de l'intelligence artificielle en quelques minutes.",
+  "Un mot avant de commencer. La voix que vous entendez est une voix de synthèse, clonée à partir de la mienne. Le texte est préparé avec une IA, puis je le relis.",
+  "Au programme cette semaine : deux nouveaux modèles chez Anthropic, de nouveaux modèles Mistral à télécharger, et des assistants vocaux qui regardent à travers la caméra.",
+  "On commence par Anthropic. Le 21 décembre, l'entreprise a sorti Claude Opus 5.6 et Claude Sonnet 5.6. Opus vise les longues tâches de code et de travail de bureau. Sonnet vise les tâches bien délimitées.",
+  "Les prix ne bougent pas par rapport aux versions 5.5. Sonnet coûte 2 dollars par million de tokens en entrée, et 10 dollars en sortie. Opus coûte le double.",
+  "Sonnet 5.6 arrive déjà quatrième du classement des agents sur Arena. Opus 5.6 n'y figure pas encore. Il est en revanche deuxième pour l'exactitude des faits, chez Epoch AI.",
+  "Attention si vous utilisez ces modèles dans vos programmes. Anthropic prévient qu'un code écrit pour la version 5.5 peut casser. Lisez le guide de migration avant de changer de version.",
+  "Passons à Mistral. Le 17 décembre, l'entreprise française a présenté Mistral 5 Nano et Mistral 5 Flash, développés avec NVIDIA. Ce sont encore des versions d'essai.",
+  "Leur intérêt : les poids sont ouverts. On peut donc télécharger ces modèles et les installer sur ses propres serveurs. La licence est gratuite, sauf pour les grandes entreprises et les hébergeurs.",
+  "Ne pensez pas les lancer sur un ordinateur portable. Même le plus petit, Nano, demande une carte graphique de centre de données.",
+  "Par l'API, Flash coûte 60 centimes de dollar par million de tokens en sortie. C'est environ dix-sept fois moins que Sonnet. Mais il est aussi bien plus loin dans les classements : trentième pour les agents.",
+  "Troisième sujet : la voix. Le 18 décembre, OpenAI a lancé GPT Live 1.2. Ce modèle écoute, parle et regarde en même temps. Vous filmez un meuble à monter, et il vous guide étape par étape.",
+  "La vidéo en direct est réservée aux abonnés, dans l'application mobile. Google avait présenté un modèle comparable deux jours plus tôt, Gemini Live Duplex. Il est surtout conçu pour l'anglais.",
+  "Google a aussi sorti Gemini Helium, le 18 décembre. Il coûte 1 dollar 50 en entrée et 7 dollars 50 en sortie. Il entre à la dixième place en code, en conversation et pour les agents.",
+  "Pour finir, qui est en tête cette semaine ? En code, GPT 6.3 Astra a une nette avance. Pour les agents, c'est Claude Fable 5.2. Pour les réponses en français, Gemini 4 Argon est premier, mais à égalité avec plusieurs autres.",
+  "Si vous ne deviez retenir qu'une chose : le premier du classement n'est pas toujours le bon choix. Regardez le prix, et essayez sur votre propre travail.",
+  "Les sources et les classements complets sont sur le site. Merci de votre écoute, et à la semaine prochaine."
+ ],
+ "sources": [
+  {
+   "titre": "Notes de version de Claude",
+   "url": "https://platform.claude.com/docs/en/release-notes/overview"
+  },
+  {
+   "titre": "Mistral 5",
+   "url": "https://mistral.ai/news/mistral-5/"
+  },
+  {
+   "titre": "GPT Live 1.2, par OpenAI",
+   "url": "https://openai.com/index/introducing-gpt-live-1-2"
+  },
+  {
+   "titre": "Gemini Live Duplex, par Google DeepMind",
+   "url": "https://deepmind.google/blog/introducing-gemini-live-duplex-1-and-gemini-live-1/"
+  },
+  {
+   "titre": "Classements Arena",
+   "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+  },
+  {
+   "titre": "Classements Epoch AI",
+   "url": "https://epoch.ai/benchmarks"
+  },
+  {
+   "titre": "Prix, par models.dev",
+   "url": "https://models.dev"
+  }
+ ]
+}

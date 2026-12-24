@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Hub IA</title>
+<link>https://alexpluch.github.io/hub-ia/podcast.html</link>
+<atom:link href="https://alexpluch.github.io/hub-ia/podcast.xml" rel="self" type="application/rss+xml"/>
+<language>fr</language>
+<description>L&#x27;actualité de l&#x27;intelligence artificielle en quelques minutes : les sorties de la semaine, les prix et les classements. Voix de synthèse.</description>
+<itunes:author>Alexandre</itunes:author>
+<itunes:explicit>false</itunes:explicit>
+<itunes:category text="Technology"/>
+<item>
+<title>Deux nouveaux Claude, Mistral en poids ouverts et des assistants qui voient</title>
+<description>Claude Opus 5.6 et Sonnet 5.6, les modèles Mistral 5 à télécharger, les assistants vocaux qui voient, et les premiers des classements.</description>
+<link>https://alexpluch.github.io/hub-ia/podcast.html#e-2026-12-23</link>
+<guid isPermaLink="false">hub-ia-2026-12-23</guid>
+<pubDate>Wed, 23 Dec 2026 06:00:00 +0000</pubDate>
+<enclosure url="https://alexpluch.github.io/hub-ia/podcast/2026-12-23.mp3" length="1983597" type="audio/mpeg"/>
+<itunes:duration>247</itunes:duration>
+</item>
+</channel>
+</rss>
