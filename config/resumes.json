@@ -324,5 +324,185 @@
    ]
   ],
   "attention": "Le titre exagère : les sous-agents existent toujours et restent utiles pour travailler en parallèle ou garder un contexte propre. Un skill peut lancer des commandes, donc se méfier de ceux trouvés en ligne. La démonstration s'appuie sur les outils de l'auteur, qui vend une formation."
+ },
+ "8c8Rrhd2oxo": {
+  "resume": "Un parcours pour devenir ingénieur IA sans diplôme d'informatique : quoi apprendre, quoi construire, comment se faire connaître.",
+  "points": [
+   [
+    0,
+    "L'ingénieur IA construit des applications avec des modèles existants ; l'ingénieur en machine learning entraîne les siens."
+   ],
+   [
+    2,
+    "D'abord Python, avec les bases du métier : Git, tests, ligne de commande. Les maths demandent surtout de l'intuition."
+   ],
+   [
+    5,
+    "Le cœur du métier : choisir un modèle, gérer le contexte, chercher dans des documents (RAG) et mesurer la qualité des réponses."
+   ],
+   [
+    7,
+    "Docker, CI/CD, journaux et surveillance font passer d'une démo à un service utilisable."
+   ],
+   [
+    10,
+    "Commencer par un petit projet personnel, codé en grande partie à la main, puis l'améliorer jusqu'à la mise en production."
+   ],
+   [
+    13,
+    "Résoudre ensuite le problème de quelqu'un d'autre : association, petite entreprise, projet open source."
+   ]
+  ],
+  "attention": "Vidéo en anglais, sponsorisée par Supabase ; l'autrice présente aussi son programme payant. Les salaires élevés sont évoqués sans chiffre. Les conseils sur l'embauche viennent de son expérience."
+ },
+ "WaQClgUYSXQ": {
+  "resume": "Visite guidée de l'application de bureau de Claude, pour suivre plusieurs sessions de travail à la fois.",
+  "points": [
+   [
+    1,
+    "Un environnement enregistré retient un dossier ou un serveur distant, pour y revenir en un clic."
+   ],
+   [
+    3,
+    "Classer les sessions par statut montre celles qui travaillent, celles qui attendent une réponse et celles qui ont fini."
+   ],
+   [
+    6,
+    "Archiver les sessions terminées, pour ne garder que le travail en cours."
+   ],
+   [
+    9,
+    "Une session peut en lancer d'autres, dans des dossiers ou sur des machines différentes, et suivre leur avancement."
+   ],
+   [
+    18,
+    "Depuis le téléphone, on peut lancer ou reprendre une session qui tourne sur l'ordinateur."
+   ],
+   [
+    19,
+    "Une discussion annexe permet de poser une question sans encombrer la conversation principale."
+   ]
+  ],
+  "attention": "L'interface change vite : les boutons ont pu bouger depuis. Lancer beaucoup de sessions en parallèle consomme vite le quota ; l'auteur profite d'une offre temporaire. Dans son essai, le tableau blanc ne marche que dans l'onglet Chat. Il renvoie vers sa formation."
+ },
+ "05Hmfa8WzX4": {
+  "resume": "L'IA donne vite une solution, parfois au mauvais problème. Une méthode pour chercher la cause avant d'agir.",
+  "points": [
+   [
+    1,
+    "Avant de résoudre un problème, se demander ce qu'il coûte vraiment si on le laisse."
+   ],
+   [
+    6,
+    "Multiplier sa fréquence par le temps perdu donne un ordre de grandeur simple."
+   ],
+   [
+    8,
+    "Les « 5 pourquoi », venus de Toyota : reposer la question jusqu'à la cause, au lieu de traiter le symptôme."
+   ],
+   [
+    10,
+    "Exemple : ses vidéos sortent en retard, non par manque d'outil, mais parce que personne ne prépare la miniature avant le tournage."
+   ],
+   [
+    14,
+    "Recruter obligeait à réfléchir au besoin. Avec l'IA, cette étape saute facilement."
+   ],
+   [
+    17,
+    "Quand on repousse une tâche utile, lister ses bénéfices aide à s'y mettre."
+   ]
+  ],
+  "attention": "Une vidéo de méthode, sans démonstration technique. Les « 99 % des gens » et les explications sur la dopamine ne s'appuient sur aucune source. Les 5 pourquoi ont une limite : ils mènent souvent à une seule cause, alors qu'un problème peut en avoir plusieurs."
+ },
+ "Lm_xElfIYE0": {
+  "resume": "La même application créée par Opus 5.5 avec quatre niveaux d'effort : plus l'effort monte, plus la finition et la facture augmentent.",
+  "points": [
+   [
+    0,
+    "Même cahier des charges pour tous, sans skill ni réglage, chaque essai étant isolé."
+   ],
+   [
+    3,
+    "Effort bas : 20 minutes, 5 dollars, et une application qui fonctionne."
+   ],
+   [
+    4,
+    "Effort moyen : 24 minutes et 7 dollars, pour un résultat très proche, voire un peu moins agréable."
+   ],
+   [
+    6,
+    "Effort élevé : 31 minutes et 8,79 dollars. Effort maximal : 83 minutes et 28 dollars."
+   ],
+   [
+    9,
+    "L'effort bas s'en tient à la demande ; l'effort élevé ajoute des détails, des animations et des finitions."
+   ],
+   [
+    14,
+    "Sa conclusion : effort bas ou moyen pour une tâche claire, élevé pour un travail créatif."
+   ]
+  ],
+  "attention": "Un seul essai par niveau, jugé à l'œil : l'écart entre bas et moyen peut venir du hasard. Le code, la sécurité et les tests ne sont pas comparés. Un bug difficile peut aussi justifier un effort élevé, même sans créativité. L'auteur propose son kit en fin de vidéo."
+ },
+ "xyPnDpf9EJA": {
+  "resume": "Code Mode laisse Claude Code écrire un petit programme qui enchaîne ses outils, au lieu de les appeler un par un.",
+  "points": [
+   [
+    2,
+    "D'habitude, chaque résultat d'outil entre dans la conversation, même quand une petite partie seulement est utile."
+   ],
+   [
+    3,
+    "Avec Code Mode, un programme JavaScript cherche, filtre et ne renvoie que le nécessaire."
+   ],
+   [
+    5,
+    "Son essai sur 120 tickets : environ 740 000 tokens sans Code Mode, 176 530 avec, pour la même réponse."
+   ],
+   [
+    7,
+    "Sur du vrai développement, le gain moyen baisse : 37 % avec Opus 5.5, 54 % avec Sonnet 5.5, et 9 % de tokens en plus avec Haiku."
+   ],
+   [
+    9,
+    "En mode auto, le contrôle de sécurité relit le programme avant son lancement, pas chaque action."
+   ],
+   [
+    10,
+    "Pour se décider, comparer deux sessions sur la même tâche : tokens, durée et qualité."
+   ]
+  ],
+  "attention": "Fonction expérimentale, désactivée par défaut : elle peut changer ou disparaître. Elle marche dans le terminal, pas dans l'application de bureau ni dans VS Code. Les 76 % viennent d'un seul essai, très favorable. Moins de tokens traités ne veut pas dire une facture réduite d'autant, à cause du cache."
+ },
+ "vlfCjWuv4es": {
+  "resume": "Une ingénieure de l'équipe Claude Code explique comment laisser l'agent travailler plus longtemps seul, sans perdre le contrôle.",
+  "points": [
+   [
+    3,
+    "Garder dans CLAUDE.md seulement ce que le code ne montre pas. Les « IMPORTANT ! » peuvent nuire aux modèles récents."
+   ],
+   [
+    6,
+    "Une erreur est irréversible ? L'interdire par une règle de refus, pas par une simple consigne."
+   ],
+   [
+    8,
+    "Un bac à sable limite ce qu'un script peut lire ou contacter, même quand la commande semble banale."
+   ],
+   [
+    11,
+    "Prévoir des contrôles qui répondent oui ou non : tests, compilation, capture d'écran."
+   ],
+   [
+    12,
+    "Un hook lance ces contrôles à coup sûr. Il doit finir avec le code 2 pour renvoyer Claude corriger."
+   ],
+   [
+    14,
+    "L'intégration continue vérifie chaque proposition ; la relecture humaine dépend du risque."
+   ]
+  ],
+  "attention": "Vidéo en anglais, par une salariée d'Anthropic qui présente son propre produit. Elle cite une étude (14 % des personnes repèrent une commande dangereuse, contre 89 % pour le mode auto) que nous n'avons pas retrouvée. Selon ces mêmes chiffres, une commande dangereuse sur dix passe encore."
  }
 }
