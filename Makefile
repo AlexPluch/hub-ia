@@ -1,4 +1,4 @@
-.PHONY: test simuler collecter videos site apercu faits
+.PHONY: test simuler collecter videos site apercu brouillon faits
 export PYTHONPATH := src
 
 test:        ## Tests hors ligne
@@ -20,4 +20,8 @@ faits:       ## Podcast : faits des 7 derniers jours
 	python3 -m hub_ia faits
 
 apercu:      ## Site en local : http://127.0.0.1:8770/
-	python3 -m http.server 8770 --bind 127.0.0.1 --directory docs
+	python3 -m hub_ia apercu
+
+brouillon:   ## Aperçu privé, podcast non validé compris : http://127.0.0.1:8771/
+	python3 -m hub_ia site --brouillons
+	python3 -m hub_ia apercu --brouillons

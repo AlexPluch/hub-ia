@@ -1,6 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {"name": "hub-ia", "runtimeExecutable": "make", "runtimeArgs": ["apercu"], "port": 8770}
+    {"name": "hub-ia", "runtimeExecutable": "make", "runtimeArgs": ["apercu"], "port": 8770},
+    {"name": "hub-ia-brouillon", "runtimeExecutable": "make", "runtimeArgs": ["brouillon"], "port": 8771}
   ]
 }

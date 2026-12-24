@@ -2,18 +2,19 @@
 from datetime import date, timedelta
 from html import escape
 
-from . import stockage
+from . import podcast, stockage
 
 LIGNES, VISIBLES, JOURS = 30, 10, 90
 MOIS = ("janvier février mars avril mai juin juillet août septembre octobre novembre décembre").split()
 PAGES = [("index.html", "Accueil"), ("comparatifs.html", "Comparatifs"), ("nouveautes.html", "Nouveautés"),
          ("bibliotheque.html", "Bibliothèque")]
+PAGE_PODCAST = ("podcast.html", "Podcast")  # au menu dès qu'il y a un épisode
 # Au-delà, une vidéo est « à revérifier ». Les outils changent vite, les fondamentaux non.
 FRAICHEUR = {"fondamentaux": 365, "societe": 365}
 FRAICHEUR_DEFAUT = 90
 FINE = "\u202f"  # espace fine insécable
 CSP = ("default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; font-src 'self'; "
-       "img-src 'self' data:; base-uri 'none'; form-action 'none'")
+       "img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'")
 ICONE = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E"
          "%3Crect width='16' height='16' rx='4' fill='%23ff7a52'/%3E%3Cpath d='M8 14V9M8 9 4 3M8 9l4-6M8 7V2' "
          "stroke='%2317171c' stroke-width='1.6' stroke-linecap='round' fill='none'/%3E%3C/svg%3E")
@@ -135,9 +136,11 @@ def moins_cher(classement, prix, parmi=10):
 
 # --- Pages -------------------------------------------------------------------
 
-def page(fichier, titre, description, corps, collecte):
+def page(fichier, titre, description, corps, collecte, pages=PAGES):
     menu = "".join(
-        f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{t}</a>' for f, t in PAGES)
+        f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{t}</a>' for f, t in pages)
+    flux = ('<link rel="alternate" type="application/rss+xml" title="Podcast Hub IA" href="podcast.xml">\n'
+            if PAGE_PODCAST in pages else "")
     credits = "".join(f"<li>{lien(url, credit)}</li>" for _, _, _, credit, url in IMAGES.values())
     return f"""<!doctype html>
 <html lang="fr">
@@ -150,7 +153,7 @@ def page(fichier, titre, description, corps, collecte):
 <link rel="icon" href="{ICONE}">
 <link rel="preload" href="polices/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
-<script src="hub.js" defer></script>
+{flux}<script src="hub.js" defer></script>
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
@@ -415,9 +418,37 @@ Son contenu a pu changer depuis.</p>
 {"".join(blocs)}"""
 
 
+def duree(secondes):
+    return f"{secondes // 60}{FINE}min{FINE}{secondes % 60:02}"
+
+
+def page_podcast(episodes):
+    blocs = []
+    for i, e in enumerate(episodes):
+        son = f'podcast/{e["date"]}.mp3'
+        texte = "".join(f"<p>{escape(p)}</p>" for p in e["paragraphes"])
+        sources = "".join(f"<li>{lien(s['url'], s['titre'])}</li>" for s in e["sources"])
+        blocs.append(f"""<article class="episode" id="e-{e["date"]}">
+<p class="source"><time datetime="{e["date"]}">{date_fr(e["date"])}</time>, {duree(e["secondes"])}</p>
+<h2>{escape(e["titre"])}</h2>
+<p>{escape(e["resume"])}</p>
+<audio controls preload="{"none" if i else "metadata"}" src="{son}" aria-label="Épisode du {date_fr(e["date"])}"></audio>
+<p><a href="{son}" download>Télécharger le MP3</a> <small>{nombre(e["taille"] / 1e6, 1)}{FINE}Mo</small></p>
+<details><summary>Lire le texte complet</summary>{texte}</details>
+<h3>Sources</h3><ul class="sources">{sources}</ul>
+</article>""")
+    return f"""{banniere("Podcast", "L'actualité de l'IA en quelques minutes, chaque semaine.", "turc", "corail")}
+<div class="podcast"><div>{"".join(blocs)}</div>
+<aside><h2>{icone("podcast")}S'abonner</h2>
+<p>Copier l'adresse du <a href="podcast.xml">flux RSS</a> dans une application de podcast : les nouveaux épisodes y arrivent tout seuls.</p>
+<h2>{icone("audio-lines")}Une voix de synthèse</h2>
+<p>Cette voix est clonée à partir de la mienne, sur mon ordinateur. Le texte est préparé avec une IA, puis je le relis.</p></aside></div>"""
+
+
 # --- Génération --------------------------------------------------------------
 
-def construire(racine):
+def construire(racine, brouillons=False):
+    """Pages et fichiers du site. Les épisodes non validés (prive/podcast) n'entrent que dans un aperçu privé."""
     donnees = racine / "donnees"
     config = stockage.lire(racine / "config/sources.json", {})
     notes = {x["id"]: x["note"] for x in config["arena"] + config["epoch"]}
@@ -432,31 +463,41 @@ def construire(racine):
     if not (classements and prix and frise):
         raise SystemExit("Données absentes : lancer d'abord « make collecter ».")
     collecte = max(s["dernier_succes"] for s in etat.values() if s["dernier_succes"])
+    dossiers = [racine / "episodes"] + ([racine / "prive/podcast"] if brouillons else [])
+    episodes = podcast.lire_episodes(*dossiers)
+    pages = PAGES + [PAGE_PODCAST] if episodes else PAGES
+    supplement = {
+        "podcast.html": page("podcast.html", "Podcast | Hub IA", "L'actualité de l'IA en quelques minutes, chaque semaine.",
+                             page_podcast(episodes), collecte, pages),
+        "podcast.xml": podcast.flux_rss(episodes, stockage.lire(racine / "config/podcast.json", None)),
+        **{f"podcast/{e['date']}.mp3": e["son"].read_bytes() for e in episodes},
+    } if episodes else {}
     return {
         "index.html": page("index.html", "Hub IA : quel modèle pour quel usage",
                            "Les meilleurs modèles d'IA par usage, leurs prix et les dernières sorties.",
-                           accueil(classements, prix, frise, etat, sum(not v["retrait"] for v in videos), len(liens)), collecte),
+                           accueil(classements, prix, frise, etat, sum(not v["retrait"] for v in videos), len(liens)), collecte, pages),
         "comparatifs.html": page("comparatifs.html", "Comparatifs des modèles | Hub IA",
                                  "Classements des modèles d'IA par usage, avec score, marge d'erreur, prix et contexte.",
-                                 comparatifs(classements, prix), collecte),
+                                 comparatifs(classements, prix), collecte, pages),
         "nouveautes.html": page("nouveautes.html", "Nouveautés de l'IA | Hub IA",
                                 "Les sorties de modèles et d'outils d'IA, filtrables par éditeur et par type.",
-                                nouveautes(frise, prix, collecte), collecte),
+                                nouveautes(frise, prix, collecte), collecte, pages),
         "bibliotheque.html": page("bibliotheque.html", "Bibliothèque | Hub IA",
                                   "Une sélection de vidéos et d'outils sur l'IA, classées par sujet et par fraîcheur.",
-                                  bibliotheque(videos, rubriques, liens, resumes, collecte), collecte),
+                                  bibliotheque(videos, rubriques, liens, resumes, collecte), collecte, pages),
         "style.css": (racine / "assets/style.css").read_text(encoding="utf-8"),
         "hub.js": (racine / "assets/hub.js").read_text(encoding="utf-8"),
         "icones.svg": (racine / "assets/icones.svg").read_text(encoding="utf-8"),
         **{f"{dossier}/{f.name}": f.read_bytes()
            for dossier in ("images", "polices", "licences") for f in sorted((racine / "assets" / dossier).iterdir())},
+        **supplement,
         ".nojekyll": "",
     }
 
 
-def generer(racine, simulation, afficher=print):
-    sortie = racine / "docs"
-    for nom, contenu in construire(racine).items():
+def generer(racine, simulation, afficher=print, brouillons=False):
+    sortie = racine / ("prive/apercu" if brouillons else "docs")
+    for nom, contenu in construire(racine, brouillons).items():
         chemin = sortie / nom
         contenu = contenu if isinstance(contenu, bytes) else contenu.encode("utf-8")
         inchange = chemin.exists() and chemin.read_bytes() == contenu

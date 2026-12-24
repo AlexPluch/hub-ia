@@ -70,6 +70,7 @@ a.tuile:hover h2 { text-decoration-color: currentColor; }
 .banniere { display: grid; grid-template-columns: 1fr 1fr; align-items: end; min-height: 300px; margin-bottom: 32px; }
 .banniere > div { position: relative; z-index: 1; padding: 12px; }
 .banniere img { position: absolute; right: 0; top: 0; width: 50%; height: 100%; object-fit: cover; object-position: 50% 35%; }
+.banniere.corail img { object-position: 50% 0; }
 .recit { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: center; margin-top: 64px; padding: 0 0 0 40px; }
 .recit > div { padding-block: 36px; }
 .recit h2 { font-size: clamp(28px, 4vw, 44px); line-height: 1.04; letter-spacing: -.03em; margin-bottom: 18px; text-wrap: balance; }
@@ -154,12 +155,25 @@ th button:hover { color: var(--texte); text-decoration: underline; }
 .plus:hover { background: var(--voile); }
 .js .classement:not(.ouvert) .suite { display: none; }
 
+.podcast { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 64px; margin-top: 48px; }
+.episode + .episode { margin-top: 56px; padding-top: 48px; border-top: 1px solid var(--trait); }
+.episode > p { max-width: 65ch; margin: 0 0 12px; }
+.episode h2 { font-size: clamp(27px, 3.4vw, 40px); line-height: 1.08; letter-spacing: -.03em; text-wrap: balance; }
+.episode h3 { margin: 24px 0 6px; font-size: 17px; }
+.episode audio { display: block; width: 100%; margin: 20px 0 12px; }
+.episode details p { max-width: 65ch; margin: 12px 0; font-size: 17px; }
+.sources { margin: 0; padding-left: 20px; } .sources li { padding: 2px 0; }
+.podcast aside h2 { display: flex; align-items: center; font-size: 19px; }
+.podcast aside p { margin: 0 0 28px; }
+
 @media (max-width: 720px) {
   .cadre { padding-inline: 16px; }
   .tete .cadre { padding-block: 10px; }
   .tete nav { gap: 0; margin-inline: -4px; }
   .tete nav a { padding: 8px 8px; font-size: 13.5px; letter-spacing: -.02em; }
+  .tete nav a[href="index.html"]:nth-last-child(5) { display: none; } /* cinq pages : « Hub IA » ramène déjà à l'accueil */
   .mois h2, .rubrique h2, .classement h2 { font-size: 25px; }
+  .podcast { grid-template-columns: minmax(0, 1fr); gap: 40px; margin-top: 32px; }
   #filtre-modeles input[type=search] { margin-left: 0; }
   .mosaique { grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .tuile { padding: 22px; }

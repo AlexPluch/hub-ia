@@ -118,6 +118,28 @@ class Pages(unittest.TestCase):
             self.assertIn(f"images/{nom}.webp", pages)
         self.assertEqual(3, sum(nom.startswith("licences/") for nom in pages))
 
+    def test_podcast_non_valide_reste_prive(self):
+        prive = self.racine / "prive/podcast"
+        prive.mkdir(parents=True)
+        (prive / "2026-12-23.json").write_text(json.dumps(
+            {"date": "2026-12-23", "titre": PIEGE, "resume": PIEGE, "paragraphes": [PIEGE],
+             "sources": [{"titre": PIEGE, "url": "https://a.test"}]}))
+        (prive / "2026-12-23.mp3").write_bytes(b"son")
+        public = site.construire(self.racine)
+        self.assertFalse([n for n in public if "podcast" in n])
+        self.assertNotIn("podcast", public["index.html"])
+        apercu = site.construire(self.racine, brouillons=True)
+        self.assertEqual(apercu["podcast/2026-12-23.mp3"], b"son")
+        self.assertIn('href="podcast.html"', apercu["index.html"])
+        for nom in ("podcast.html", "podcast.xml"):
+            self.assertNotIn(PIEGE, apercu[nom])
+        site.generer(self.racine, False, lambda _: None, brouillons=True)
+        self.assertFalse((self.racine / "docs").exists())
+        (self.racine / "episodes").mkdir()
+        for f in prive.iterdir():
+            shutil.copy(f, self.racine / "episodes")
+        self.assertIn("podcast.xml", site.construire(self.racine))
+
     def test_logo(self):
         self.assertIn("#m-google", site.logo("Google DeepMind"))
         self.assertEqual("", site.logo("Inconnu"))

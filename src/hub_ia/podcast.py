@@ -1,11 +1,14 @@
 """Podcast : faits de la semaine à raconter, et texte préparé pour la voix. Aucun modèle n'est appelé ici."""
 import json
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta, timezone
+from email.utils import format_datetime
+from html import escape
 
 from . import stockage
 
 DUREE = 7  # jours
+DEBIT = 64_000  # bits par seconde : débit constant des MP3 produits par essai-clonage-voix
 
 
 def tetes(classements):
@@ -71,3 +74,49 @@ def preparer_voix(racine, source, sortie, simulation, afficher=print):
         stockage.ecrire(sortie, {"date": episode["date"], "paragraphes": paragraphes})
         afficher(f"Écrit : {sortie}")
     return 0
+
+
+def lire_episodes(*dossiers):
+    """Épisodes complets (texte et MP3), du plus récent au plus ancien. Un texte sans son est ignoré."""
+    episodes = {}
+    for dossier in dossiers:
+        for texte in dossier.glob("????-??-??.json"):
+            son = texte.with_suffix(".mp3")
+            if son.exists() and texte.stem not in episodes:
+                taille = son.stat().st_size
+                episodes[texte.stem] = {**stockage.lire(texte, None), "son": son, "taille": taille,
+                                        "secondes": taille * 8 // DEBIT}
+    return [episodes[jour] for jour in sorted(episodes, reverse=True)]
+
+
+def flux_rss(episodes, config):
+    """Flux lu par les applications de podcast : elles exigent des adresses complètes."""
+    base = config["adresse"]
+    elements = []
+    for e in episodes:
+        son = f"{base}podcast/{e['date']}.mp3"
+        publie = datetime.combine(date.fromisoformat(e["date"]), time(6), timezone.utc)
+        elements.append(f"""<item>
+<title>{escape(e["titre"])}</title>
+<description>{escape(e["resume"])}</description>
+<link>{escape(base)}podcast.html#e-{e["date"]}</link>
+<guid isPermaLink="false">hub-ia-{e["date"]}</guid>
+<pubDate>{format_datetime(publie)}</pubDate>
+<enclosure url="{escape(son)}" length="{e["taille"]}" type="audio/mpeg"/>
+<itunes:duration>{e["secondes"]}</itunes:duration>
+</item>
+""")
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{escape(config["titre"])}</title>
+<link>{escape(base)}podcast.html</link>
+<atom:link href="{escape(base)}podcast.xml" rel="self" type="application/rss+xml"/>
+<language>fr</language>
+<description>{escape(config["description"])}</description>
+<itunes:author>{escape(config["auteur"])}</itunes:author>
+<itunes:explicit>false</itunes:explicit>
+<itunes:category text="Technology"/>
+{"".join(elements)}</channel>
+</rss>
+"""

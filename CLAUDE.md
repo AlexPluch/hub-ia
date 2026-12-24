@@ -9,6 +9,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `make videos` : importe la playlist YouTube avec `yt-dlp`, en lecture seule (`python3 -m hub_ia videos --dry-run` pour simuler).
 - `make site` : génère `docs/` à partir de `donnees/` et `assets/` (`python3 -m hub_ia site --dry-run` pour simuler).
 - `make faits` : podcast, faits des 7 derniers jours. `python3 -m hub_ia voix <episode.json> <sortie.json>` prépare le texte pour la voix (`--dry-run` pour simuler).
+- `make brouillon` : aperçu privé avec les épisodes de podcast non validés, dans `prive/apercu/`, sur http://127.0.0.1:8771/.
 - `make apercu` : site en local sur http://127.0.0.1:8770/.
 
 ## Structure
@@ -18,7 +19,8 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `config/liens.json` : outils et liens validés par Alexandre. `config/resumes.json` : résumé de vidéo, points `[minute, texte]`, note « À savoir ». Jamais de transcription publiée.
 - `config/prononciation.json` : nom → écriture phonétique pour la voix. `donnees/tetes.json` : historique des premiers de classement.
 - `prive/` (hors Git) : `reglages.json` (playlist), `videos-a-classer.json` (nouveautés à valider), `videos-masquees.json` (exclues, avec la raison).
-- `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `site` (pages HTML), `stockage` (écriture atomique), `cli`.
+- `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `podcast` (épisodes, flux RSS), `apercu` (serveur local), `site` (pages HTML), `stockage` (écriture atomique), `cli`.
+- `config/podcast.json` : adresse publique, titre et description du flux RSS. `episodes/` : épisodes validés, `AAAA-MM-JJ.json` et `.mp3`. Sans épisode, ni page Podcast ni flux.
 - `donnees/` et `docs/` : générés, à ne pas modifier à la main. Styles, script, icônes, images, police et licences : `assets/`.
 
 ## Règles
@@ -31,6 +33,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - Vérifier une modification de page sur ordinateur et à 375 px de large, en clair et en sombre.
 
 ## Interdits
+- Ne jamais copier un épisode de `prive/podcast/` vers `episodes/` sans accord d'Alexandre : c'est sa voix, et tout ce qui est dans `episodes/` part dans Git.
 - Pas de collecte depuis OpenRouter (conditions d'utilisation) ni de publication des données d'Artificial Analysis (offre gratuite : usage interne).
 - Fichiers `*_external.csv` d'Epoch AI : vérifier la licence d'origine avant usage.
 - Rien de privé ni de Digitiz hors de `prive/`. Ne jamais pousser ni publier sans accord.

@@ -1,10 +1,10 @@
-"""Commandes : python3 -m hub_ia collecter|videos|site|faits|voix [--dry-run]"""
+"""Commandes : python3 -m hub_ia collecter|videos|site|apercu|faits|voix [--dry-run]"""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import classements, nouveautes, podcast, prix, site, stockage, videos
+from . import apercu, classements, nouveautes, podcast, prix, site, stockage, videos
 from .noms import index_prix, rapprocher
 from .reseau import telecharger as telecharger_reseau
 
@@ -99,8 +99,12 @@ def main(arguments=None):
     c.add_argument("--dry-run", action="store_true", help="affiche le résultat sans rien écrire")
     s = commandes.add_parser("site", help="génère les pages dans docs/ à partir de donnees/")
     s.add_argument("--dry-run", action="store_true", help="liste les pages modifiées sans rien écrire")
+    s.add_argument("--brouillons", action="store_true",
+                   help="aperçu privé dans prive/apercu/, avec les épisodes de podcast non validés")
     v = commandes.add_parser("videos", help="importe la playlist YouTube, en lecture seule")
     v.add_argument("--dry-run", action="store_true", help="compte les vidéos sans rien écrire")
+    a = commandes.add_parser("apercu", help="sert le site en local, sur cette machine seulement")
+    a.add_argument("--brouillons", action="store_true", help="sert l'aperçu privé (port 8771)")
     commandes.add_parser("faits", help="podcast : affiche les faits des 7 derniers jours")
     x = commandes.add_parser("voix", help="podcast : prépare le texte d'un épisode pour la synthèse vocale")
     x.add_argument("episode", type=Path)
@@ -109,10 +113,13 @@ def main(arguments=None):
     options = analyseur.parse_args(arguments)
     if options.commande == "faits":
         return podcast.afficher_faits(RACINE, datetime.now(timezone.utc).date().isoformat())
+    if options.commande == "apercu":
+        dossier, port = ("prive/apercu", 8771) if options.brouillons else ("docs", 8770)
+        return apercu.servir(RACINE / dossier, port)
     if options.commande == "voix":
         return podcast.preparer_voix(RACINE, options.episode, options.sortie, options.dry_run)
     if options.commande == "site":
-        return site.generer(RACINE, options.dry_run)
+        return site.generer(RACINE, options.dry_run, brouillons=options.brouillons)
     if options.commande == "videos":
         return videos.importer(RACINE, options.dry_run, datetime.now(timezone.utc).date().isoformat())
     return collecter(RACINE, options.dry_run)
