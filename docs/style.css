@@ -111,6 +111,7 @@ h3 { margin: 0 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -.02em;
 .troupe { display: flex; justify-content: center; align-items: flex-end; margin-bottom: -6%; }
 .troupe .robot { flex: 0 1 400px; min-width: 0; }
 .troupe .robot:nth-child(1):not(:only-child), .troupe .robot:nth-child(3) { flex-shrink: 1.12; }
+.banniere.jaune .troupe { padding-right: 14%; } /* le porte-voix dépasse du dessin, à droite */
 .reglages > .cadre { padding-block: 0 48px; }
 .graphique + .reglages > .cadre { padding-block: 40px; }
 
