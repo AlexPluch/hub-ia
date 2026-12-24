@@ -1,62 +1,62 @@
 {
  "arena": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "epoch": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "models.dev": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "notes-anthropic": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:OpenAI": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:Google": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:Google DeepMind": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:Mistral AI": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:Hugging Face": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:Claude Code": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:Codex": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:Gemini CLI": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:Ollama": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:n8n": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  },
  "flux:ComfyUI": {
-  "dernier_succes": "2026-12-24T08:22:58+00:00",
+  "dernier_succes": "2026-12-24T17:26:59+00:00",
   "erreur": null
  }
 }
