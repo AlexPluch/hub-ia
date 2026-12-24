@@ -17,5 +17,24 @@
    "maths-avancees": "claude-fable-5-2",
    "exactitude": "claude-fable-5-2"
   }
+ },
+ {
+  "date": "2026-12-24",
+  "tetes": {
+   "conversation": "GPT-6.3 Astra (Max)",
+   "francais": "Gemini 4 Argon (High)",
+   "redaction": "Gemini 4 Carbon (High)",
+   "maths": "GPT-6.3 Astra (Max)",
+   "code-web": "GPT-6.3 Astra (Max)",
+   "agents": "Claude Fable 5.2 (Max)",
+   "vision": "GPT-6.3 Astra (Max)",
+   "recherche": "Amazon-Web-Search-Agent",
+   "image": "GPT-Image-2.5 Sunburst",
+   "retouche": "GPT-Image-2.5 Sunburst",
+   "video": "Muse Video 2",
+   "raisonnement-scientifique": "gpt-6.2-astra",
+   "maths-avancees": "claude-fable-5-2",
+   "exactitude": "claude-fable-5-2"
+  }
  }
 ]
