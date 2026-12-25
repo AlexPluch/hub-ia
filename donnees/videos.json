@@ -1,5 +1,45 @@
 [
  {
+  "ajout": "2026-12-25",
+  "date": "2026-12-10",
+  "minutes": 23,
+  "id": "Fpq88lrTy30",
+  "titre": "J'ai créé une équipe d'agents IA avec un seul prompt (Harness Maxxing)",
+  "chaine": "FEU",
+  "retrait": null,
+  "titre_origine": "J'ai créé une équipe d'agents IA avec un seul prompt (Harness Maxxing)"
+ },
+ {
+  "ajout": "2026-12-25",
+  "date": "2026-12-10",
+  "minutes": 9,
+  "id": "6IIgltS-Za8",
+  "titre": "DeepSeek Harness : une alternative open source à Claude Code",
+  "chaine": "Enzo Gaillard",
+  "retrait": null,
+  "titre_origine": "DeepSeek Harness : une alternative open source à Claude Code"
+ },
+ {
+  "ajout": "2026-12-25",
+  "date": "2026-12-10",
+  "minutes": 13,
+  "id": "0niAU07t8cc",
+  "titre": "Anthropic Just Released A New Way Of Using Claude Code",
+  "chaine": "AI LABS",
+  "retrait": null,
+  "titre_origine": "Anthropic Just Released A New Way Of Using Claude Code"
+ },
+ {
+  "ajout": "2026-12-25",
+  "date": "2026-12-08",
+  "minutes": 14,
+  "id": "7fdkUbVvwmU",
+  "titre": "Si vous utilisez l’IA, regardez cette vidéo",
+  "chaine": "Shubham SHARMA",
+  "retrait": null,
+  "titre_origine": "Si vous utilisez l’IA, regardez cette vidéo"
+ },
+ {
   "ajout": "2026-12-23",
   "date": "2026-12-01",
   "minutes": 12,
@@ -36,7 +76,7 @@
   "id": "NPOVfzHMvDo",
   "titre": "Culture IA : IA, l'heure de passer à la caisse ?, par Anthony Morel",
   "chaine": "BFM Business",
-  "retrait": null
+  "retrait": "2026-12-25"
  },
  {
   "ajout": "2026-12-23",
@@ -45,7 +85,7 @@
   "id": "fRzWY60BA18",
   "titre": "Arrête de gaspiller tes tokens Claude Code avec ce MOD.",
   "chaine": "Lou IA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Arrête de gaspiller tes tokens Claude Code avec ce MOD."
  },
  {
@@ -65,7 +105,7 @@
   "id": "VqLIvDeHmUI",
   "titre": "IA : un effondrement des emplois par le haut, comme on n'en a jamais connu ! | Axelle Arquié",
   "chaine": "Penser c'est chouette Extraits",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "IA : un effondrement des emplois par le haut, comme on n'en a jamais connu ! | Axelle Arquié"
  },
  {
@@ -85,7 +125,7 @@
   "id": "ytFrpPc-Kes",
   "titre": "L’open source vient de changer de camp (actu IA)",
   "chaine": "Eliott Meunier",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "L’open source vient de changer de camp (actu IA)"
  },
  {
@@ -95,7 +135,7 @@
   "id": "sV3_CFFNdeo",
   "titre": "Claude ou ChatGPT ? Comment choisir quand tout change.",
   "chaine": "Shubham SHARMA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude ou ChatGPT ? Comment choisir quand tout change."
  },
  {
@@ -115,7 +155,7 @@
   "id": "oaKyaiNEgaM",
   "titre": "Claude + Obsidian : Le Tuto COMPLET pour créer votre Second Cerveau",
   "chaine": "Ludo Salenne",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude + Obsidian : Le Tuto COMPLET pour créer votre Second Cerveau"
  },
  {
@@ -125,7 +165,7 @@
   "id": "Y5dwZW0Y8Bo",
   "titre": "Pourquoi presque personne n'exploite Claude (29 cas réels)",
   "chaine": "Melvynx",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Pourquoi presque personne n'exploite Claude (29 cas réels)"
  },
  {
@@ -135,7 +175,7 @@
   "id": "HWo98HXznwg",
   "titre": "Comment faire ces Shorts Animés Viraux avec Claude (Tutoriel Complet)",
   "chaine": "Maxence Tison",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Comment faire ces Shorts Animés Viraux avec Claude (Tutoriel Complet)"
  },
  {
@@ -175,7 +215,7 @@
   "id": "KOQH3wg9a6A",
   "titre": "Je n'avais jamais utilisé les IA comme ça...",
   "chaine": "Benjamin Code Plus",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Je n'avais jamais utilisé les IA comme ça..."
  },
  {
@@ -185,7 +225,7 @@
   "id": "Dwzxpu5Aiss",
   "titre": "Anthropic tue sa propre création : les MCPS",
   "chaine": "Melvynx",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Anthropic tue sa propre création : les MCPS"
  },
  {
@@ -205,7 +245,7 @@
   "id": "ftexqszrMRY",
   "titre": "Je n'ai plus de plan B à cause de l'IA.",
   "chaine": "Benjamin Code",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Je n'ai plus de plan B à cause de l'IA."
  },
  {
@@ -225,7 +265,7 @@
   "id": "8a9X7NgYfX8",
   "titre": "10 façons INCROYABLES d’utiliser Claude en 2027",
   "chaine": "Loris Gautier",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "10 façons INCROYABLES d’utiliser Claude en 2027"
  },
  {
@@ -235,7 +275,7 @@
   "id": "28UBO7ED82g",
   "titre": "Les développeurs sont-ils condamnés par l'IA ?",
   "chaine": "khgcode",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Les développeurs sont-ils condamnés par l'IA ?"
  },
  {
@@ -255,7 +295,7 @@
   "id": "tt7-1egqjvY",
   "titre": "T'es pas encore en retard : Comment créer ton premier agent IA (guide complet)",
   "chaine": "Cassandre | IA & SaaS",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "T'es pas encore en retard : Comment créer ton premier agent IA (guide complet)"
  },
  {
@@ -275,7 +315,7 @@
   "id": "OMfU5iq8Eik",
   "titre": "Anthropic Just Dropped 7 MASSIVE Claude Features (Master them in 15 mins)",
   "chaine": "Jay E | RoboNuggets",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Anthropic Just Dropped 7 MASSIVE Claude Features (Master them in 15 mins)"
  },
  {
@@ -305,7 +345,7 @@
   "id": "IWdaxlQLgZQ",
   "titre": "Replit Desktop | Agent gets its own desk",
   "chaine": "Replit",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Replit Desktop | Agent gets its own desk"
  },
  {
@@ -315,7 +355,7 @@
   "id": "tl-5GiZFEnM",
   "titre": "Apprendre 97% de CLAUDE en 27 minutes (Guide Débutant ULTIME)",
   "chaine": "Melvynx",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Apprendre 97% de CLAUDE en 27 minutes (Guide Débutant ULTIME)"
  },
  {
@@ -325,7 +365,7 @@
   "id": "rds4aXwfonA",
   "titre": "J'ai remplacé OpenClaw et Hermes Agent par mon propre outil (Harness Maxxing)",
   "chaine": "FEU",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai remplacé OpenClaw et Hermes Agent par mon propre outil (Harness Maxxing)"
  },
  {
@@ -335,7 +375,7 @@
   "id": "b7nMAsQjKtI",
   "titre": "Donne-moi 11 minutes et je te rends incroyablement doué avec Claude.",
   "chaine": "Lou IA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Donne-moi 11 minutes et je te rends incroyablement doué avec Claude."
  },
  {
@@ -355,7 +395,7 @@
   "id": "xpAgI3kGG2I",
   "titre": "Les nouveaux DASHBOARDS de Claude sont incroyables (Maîtrisez-les en 10 minutes)",
   "chaine": "Colin Blain",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Les nouveaux DASHBOARDS de Claude sont incroyables (Maîtrisez-les en 10 minutes)"
  },
  {
@@ -365,7 +405,7 @@
   "id": "Vw-xcHaCmpw",
   "titre": "GPT-6.2 Astra : est-ce la fin de Claude ?",
   "chaine": "Melvynx",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "GPT-6.2 Astra : est-ce la fin de Claude ?"
  },
  {
@@ -375,7 +415,7 @@
   "id": "IQ4l8CJO3SA",
   "titre": "L'IA va détruire les réseaux sociaux | Éric Larchevêque",
   "chaine": "Éric Larchevêque",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "L'IA va détruire les réseaux sociaux | Éric Larchevêque"
  },
  {
@@ -385,7 +425,7 @@
   "id": "Hu5_Z6yEhKE",
   "titre": "n8n explose la concurrence avec son agent (actu IA)",
   "chaine": "Eliott Meunier",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "n8n explose la concurrence avec son agent (actu IA)"
  },
  {
@@ -395,7 +435,7 @@
   "id": "fbcknydBvL4",
   "titre": "Claude Code + VPS : pourquoi personne ne m’a montré ça avant ?",
   "chaine": "Pentiminax",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Code + VPS : pourquoi personne ne m’a montré ça avant ?"
  },
  {
@@ -405,7 +445,7 @@
   "id": "e8DY-AM2odY",
   "titre": "Les meilleurs agents IA sont... GRATUITS (et OpenSource)",
   "chaine": "Romain Maxxing",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Les meilleurs agents IA sont... GRATUITS (et OpenSource)"
  },
  {
@@ -415,7 +455,7 @@
   "id": "Ontb1dT6AsY",
   "titre": "Les modèles sans censure existent déjà : DeepSeek V4.1 en démo",
   "chaine": "Melvynx",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Les modèles sans censure existent déjà : DeepSeek V4.1 en démo"
  },
  {
@@ -425,7 +465,7 @@
   "id": "JoeN2eVh0zA",
   "titre": "Someone basically open-sourced Granola (1.9k stars)",
   "chaine": "Indie Hacker News",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Someone basically open-sourced Granola (1.9k stars)"
  },
  {
@@ -435,7 +475,7 @@
   "id": "54sYqKRApRQ",
   "titre": "Hermès est foutu ? Il a créé Timon, l’OS open source de vos agents IA | Bistro Tech #11",
   "chaine": "Ô Bistro Tech",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Hermès est foutu ? Il a créé Timon, l’OS open source de vos agents IA | Bistro Tech #11"
  },
  {
@@ -445,7 +485,7 @@
   "id": "P1ciDsrNWYY",
   "titre": "J’ai visité une usine d’IA en Chine 🇨🇳",
   "chaine": "Eliott Meunier",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J’ai visité une usine d’IA en Chine 🇨🇳"
  },
  {
@@ -455,7 +495,7 @@
   "id": "kkxoawVegE4",
   "titre": "CRÉER TES PROPRES LOGICIELS (c'est plus simple que ce que tu penses)",
   "chaine": "Melvynx",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "CRÉER TES PROPRES LOGICIELS (c'est plus simple que ce que tu penses)"
  },
  {
@@ -465,7 +505,7 @@
   "id": "vpo9FzNHRag",
   "titre": "Claude Fable 5.2 plante ? Les 5 correctifs à installer maintenant !",
   "chaine": "Parlons IA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Fable 5.2 plante ? Les 5 correctifs à installer maintenant !"
  },
  {
@@ -475,7 +515,7 @@
   "id": "Uz3Sjjkl_D0",
   "titre": "Pourquoi j'ai résilié Claude pour cette IA",
   "chaine": "Romain Lanéry +",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Pourquoi j'ai résilié Claude pour cette IA"
  },
  {
@@ -485,7 +525,7 @@
   "id": "jGmLcJkfIxA",
   "titre": "Claude Duet : mon avis honnête après l'avoir testé pour de vrai",
   "chaine": "Melvynx",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Duet : mon avis honnête après l'avoir testé pour de vrai"
  },
  {
@@ -505,7 +545,7 @@
   "id": "nZeBUFTQRNk",
   "titre": "Claude vient de sortir 3 outils qui changent TOUT au boulot",
   "chaine": "IA Technologie",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude vient de sortir 3 outils qui changent TOUT au boulot"
  },
  {
@@ -545,7 +585,7 @@
   "id": "DG8wUtLntDs",
   "titre": "Claude : Créer ta première équipe d'Agents IA en 30 min ! (sans coder)",
   "chaine": "Elliott Pierret",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude : Créer ta première équipe d'Agents IA en 30 min ! (sans coder)"
  },
  {
@@ -555,7 +595,7 @@
   "id": "tqH2QWKfV7c",
   "titre": "J'ai créé un site web avec la skill de Nate Herk - c'est bluffant",
   "chaine": "ThomRichard",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai créé un site web avec la skill de Nate Herk - c'est bluffant"
  },
  {
@@ -565,7 +605,7 @@
   "id": "TySSyP5xjeg",
   "titre": "Yann LeCun vient de marquer un point contre les LLM (actu IA)",
   "chaine": "Eliott Meunier",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Yann LeCun vient de marquer un point contre les LLM (actu IA)"
  },
  {
@@ -585,7 +625,7 @@
   "id": "wv9llP3BnTw",
   "titre": "CLAUDE 2.0 est INCROYABLE (je t'explique tout)",
   "chaine": "Henri · ExplorIA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "CLAUDE 2.0 est INCROYABLE (je t'explique tout)"
  },
  {
@@ -595,7 +635,7 @@
   "id": "t-1czemPYm0",
   "titre": "I Turned Every Claude Code Habit Into A Command",
   "chaine": "AI Dive",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "I Turned Every Claude Code Habit Into A Command"
  },
  {
@@ -605,7 +645,7 @@
   "id": "YewAJPawE7I",
   "titre": "Introducing Claude Whiteboards, Sheets, and Data",
   "chaine": "Claude",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Introducing Claude Whiteboards, Sheets, and Data"
  },
  {
@@ -615,7 +655,7 @@
   "id": "Gy1jSeSzAhk",
   "titre": "Your apps have moved into Claude",
   "chaine": "Claude",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Your apps have moved into Claude"
  },
  {
@@ -645,7 +685,7 @@
   "id": "vdYynH177h0",
   "titre": "Claude Fable 5.2 designs a working voice-assistant hub",
   "chaine": "Claude",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Fable 5.2 designs a working voice-assistant hub"
  },
  {
@@ -655,7 +695,7 @@
   "id": "n_gRGlxzAZY",
   "titre": "La seule formation montage vidéo IA dont tu as besoin (21 min)",
   "chaine": "Melvynx",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "La seule formation montage vidéo IA dont tu as besoin (21 min)"
  },
  {
@@ -665,7 +705,7 @@
   "id": "fiNscdtNBD4",
   "titre": "Claude Code + YouTube : J’ai créé l’équipe de contenu IA ULTIME (prompts gratuits)",
   "chaine": "Tony Rougé",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Code + YouTube : J’ai créé l’équipe de contenu IA ULTIME (prompts gratuits)"
  },
  {
@@ -675,7 +715,7 @@
   "id": "_IomsIb7sQY",
   "titre": "\"L'IA A VOLÉ NOTRE METIER\" La chute BRUTALE de CANVA",
   "chaine": "Entrepreneur Mindset",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "\"L'IA A VOLÉ NOTRE METIER\" La chute BRUTALE de CANVA"
  },
  {
@@ -685,7 +725,7 @@
   "id": "1unli3VQJGk",
   "titre": "Cette fonction CLAUDE CODE va changer ta façon de bosser (mais personne n'en parle)",
   "chaine": "Romain Hélias",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Cette fonction CLAUDE CODE va changer ta façon de bosser (mais personne n'en parle)"
  },
  {
@@ -695,7 +735,7 @@
   "id": "RWdkxjyMV6k",
   "titre": "Comment on a battu des Boites IA 100x plus grosses que nous",
   "chaine": "Jonas Roman | IA en Prod",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Comment on a battu des Boites IA 100x plus grosses que nous"
  },
  {
@@ -705,7 +745,7 @@
   "id": "MfUjveHz2Tk",
   "titre": "J'ai testé l'outil IA viral qui peut tout cloner (c'est effrayant)",
   "chaine": "Aywen",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai testé l'outil IA viral qui peut tout cloner (c'est effrayant)"
  },
  {
@@ -715,7 +755,7 @@
   "id": "SNYu3nqrQuk",
   "titre": "La puissance de Claude Code avec un VPS (c'est dingue)",
   "chaine": "Romain Maxxing",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "La puissance de Claude Code avec un VPS (c'est dingue)"
  },
  {
@@ -735,7 +775,7 @@
   "id": "L4E-sriFCl0",
   "titre": "L'iceberg de l'IA : 6 niveaux, et la plupart s'arrêtent à la surface",
   "chaine": "Melvynx",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "L'iceberg de l'IA : 6 niveaux, et la plupart s'arrêtent à la surface"
  },
  {
@@ -745,7 +785,7 @@
   "id": "GQXSehUXIYU",
   "titre": "Hermes Agent 0.23 : Cette mise à jour change TOUT ! 🚀",
   "chaine": "Pentiminax",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Hermes Agent 0.23 : Cette mise à jour change TOUT ! 🚀"
  },
  {
@@ -755,7 +795,7 @@
   "id": "43j5AlprK9I",
   "titre": "Le top 1 % n’utilise pas l’IA comme toi (voici la méthode)",
   "chaine": "Tony Lotis",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Le top 1 % n’utilise pas l’IA comme toi (voici la méthode)"
  },
  {
@@ -775,7 +815,7 @@
   "id": "hheu30ccxVk",
   "titre": "Claude Code a changé ! Toutes les nouveautés d'Octobre 2026",
   "chaine": "Pentiminax",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Code a changé ! Toutes les nouveautés d'Octobre 2026"
  },
  {
@@ -815,7 +855,7 @@
   "id": "kJA3fQnntpY",
   "titre": "Collaborate on artifacts in Claude",
   "chaine": "Claude",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Collaborate on artifacts in Claude"
  },
  {
@@ -825,7 +865,7 @@
   "id": "bynF960lOaY",
   "titre": "Les agents DeepSeek n'ont plus besoin d'humain (actu IA)",
   "chaine": "Eliott Meunier",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Les agents DeepSeek n'ont plus besoin d'humain (actu IA)"
  },
  {
@@ -835,7 +875,7 @@
   "id": "86gdNOeMAfw",
   "titre": "Cette fonctionnalité change Claude Code à jamais",
   "chaine": "Colin Blain",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Cette fonctionnalité change Claude Code à jamais"
  },
  {
@@ -855,7 +895,7 @@
   "id": "zsrj6qpfKbc",
   "titre": "OpenClaw et Hermes Agent ont un sérieux concurrent (et c'est gratuit)",
   "chaine": "Romain Maxxing",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "OpenClaw et Hermes Agent ont un sérieux concurrent (et c'est gratuit)"
  },
  {
@@ -865,7 +905,7 @@
   "id": "NCxD-qsQcN0",
   "titre": "Design hardware with Astra",
   "chaine": "OpenAI",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Design hardware with Astra"
  },
  {
@@ -875,7 +915,7 @@
   "id": "88CdmIs1Vxg",
   "titre": "Anthropic vient de sortir Claude 2.0 (Maîtrise-le en 14 minutes)",
   "chaine": "Julien Massey",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Anthropic vient de sortir Claude 2.0 (Maîtrise-le en 14 minutes)"
  },
  {
@@ -905,7 +945,7 @@
   "id": "JgWrV55wFjU",
   "titre": "Claude 2.0 : Tout comprendre sur le nouveau Claude IA",
   "chaine": "Ludo Salenne",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude 2.0 : Tout comprendre sur le nouveau Claude IA"
  },
  {
@@ -925,7 +965,7 @@
   "id": "yFYr507rkZ4",
   "titre": "Claude 2.0 est fou (je t'explique les nouveautés)",
   "chaine": "Colin Blain",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude 2.0 est fou (je t'explique les nouveautés)"
  },
  {
@@ -945,7 +985,7 @@
   "id": "F8jidmEkIeM",
   "titre": "Claude Code: Build Your First AI Agent in 20 Minutes (100% No Coding)",
   "chaine": "Grace Leung",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Code: Build Your First AI Agent in 20 Minutes (100% No Coding)"
  },
  {
@@ -955,7 +995,7 @@
   "id": "3lWl-IUDY1Y",
   "titre": "Claude 2.0 est dingue ! (toutes les nouveautés expliquées)",
   "chaine": "Tony Lotis",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude 2.0 est dingue ! (toutes les nouveautés expliquées)"
  },
  {
@@ -965,7 +1005,7 @@
   "id": "SkpwzfR4A1E",
   "titre": "Claude's new mobile app updates are here",
   "chaine": "Claude",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude's new mobile app updates are here"
  },
  {
@@ -975,7 +1015,7 @@
   "id": "LrTom-2zsR4",
   "titre": "Ce skill Claude Code met FIN à tes abonnements (payé à l'appel)",
   "chaine": "Melvynx",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Ce skill Claude Code met FIN à tes abonnements (payé à l'appel)"
  },
  {
@@ -985,7 +1025,7 @@
   "id": "vcphkoQa_Tg",
   "titre": "Ce que j’apprendrais à la place du Prompt Engineering en 2027.",
   "chaine": "Simon De Lima",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Ce que j’apprendrais à la place du Prompt Engineering en 2027."
  },
  {
@@ -995,7 +1035,7 @@
   "id": "nqFhLLELd4o",
   "titre": "DeepSeek choque encore toute l'industrie de l'IA (actu IA)",
   "chaine": "Eliott Meunier",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "DeepSeek choque encore toute l'industrie de l'IA (actu IA)"
  },
  {
@@ -1005,7 +1045,7 @@
   "id": "l6TGwOj-TZw",
   "titre": "Apprendre à coder en 2026 : ça vaut encore le coup ? (l'IA à tout changé...)",
   "chaine": "Développeur Libre",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Apprendre à coder en 2026 : ça vaut encore le coup ? (l'IA à tout changé...)"
  },
  {
@@ -1045,7 +1085,7 @@
   "id": "t35emqoCROo",
   "titre": "Mythomètre : \"Anthropic fait perdre de l'argent à tout le monde, c'est beaucoup trop cher\"",
   "chaine": "BFM Business",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Mythomètre : \"Anthropic fait perdre de l'argent à tout le monde, c'est beaucoup trop cher\""
  },
  {
@@ -1055,7 +1095,7 @@
   "id": "NERX01dOiEY",
   "titre": "What is WebMCP?",
   "chaine": "Chrome for Developers",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "What is WebMCP?"
  },
  {
@@ -1065,7 +1105,7 @@
   "id": "QLUsxSp3960",
   "titre": "Arrêtez de télécharger des applis : créez les vôtres avec Google !",
   "chaine": "Mychromebook",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Arrêtez de télécharger des applis : créez les vôtres avec Google !"
  },
  {
@@ -1075,7 +1115,7 @@
   "id": "WlqokukfLrU",
   "titre": "Obsidian, Claude et Jev : 5 usages pour votre second cerveau",
   "chaine": "Impaaact",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Obsidian, Claude et Jev : 5 usages pour votre second cerveau"
  },
  {
@@ -1085,7 +1125,7 @@
   "id": "NGKzAt7D6Og",
   "titre": "Voici ce que j'apprendrais à la place de n8n en 2027",
   "chaine": "Naier Saidane",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Voici ce que j'apprendrais à la place de n8n en 2027"
  },
  {
@@ -1095,7 +1135,7 @@
   "id": "v_Zo-OIXeo0",
   "titre": "Comprendre l'IA comme le top 1% (ça va trop vite)",
   "chaine": "theyo",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Comprendre l'IA comme le top 1% (ça va trop vite)"
  },
  {
@@ -1105,7 +1145,7 @@
   "id": "8wE0-8bvFAs",
   "titre": "Chambre de \"torture\" pour intelligence artificielle : quand l'homme s'égare • FRANCE 24",
   "chaine": "FRANCE 24",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Chambre de \"torture\" pour intelligence artificielle : quand l'homme s'égare • FRANCE 24"
  },
  {
@@ -1115,7 +1155,7 @@
   "id": "8svKhsL3Sbs",
   "titre": "Comment avoir Claude Max gratuitement pendant 1 an (pour ta startup)",
   "chaine": "Parfait Toke",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Comment avoir Claude Max gratuitement pendant 1 an (pour ta startup)"
  },
  {
@@ -1125,7 +1165,7 @@
   "id": "NvX5jrfZtVc",
   "titre": "J’ai testé l’outil IA viral qui permet de COPIER n’importe quelle app",
   "chaine": "Shubham SHARMA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J’ai testé l’outil IA viral qui permet de COPIER n’importe quelle app"
  },
  {
@@ -1135,7 +1175,7 @@
   "id": "Fb-68zqcSVs",
   "titre": "Introducing Claude Duet",
   "chaine": "Claude",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Introducing Claude Duet"
  },
  {
@@ -1145,7 +1185,7 @@
   "id": "7j1am3c75Y0",
   "titre": "Anthropic vient d’annoncer la FIN du salariat.",
   "chaine": "Simon De Lima",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Anthropic vient d’annoncer la FIN du salariat."
  },
  {
@@ -1155,7 +1195,7 @@
   "id": "6bc_DvykcX0",
   "titre": "Grok IA est INDISPENSABLE : voici pourquoi",
   "chaine": "Alexis FH",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Grok IA est INDISPENSABLE : voici pourquoi"
  },
  {
@@ -1185,7 +1225,7 @@
   "id": "D8nDVOMund4",
   "titre": "[TUTO] Le skill ultime pour le montage vidéo IA (copie n’importe quel style de montage avec Claude)",
   "chaine": "Lou IA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "[TUTO] Le skill ultime pour le montage vidéo IA (copie n’importe quel style de montage avec Claude)"
  },
  {
@@ -1195,7 +1235,7 @@
   "id": "7tS6TixLpS4",
   "titre": "11 repos GitHub indispensables à brancher sur Claude Code",
   "chaine": "Baptiste Simard - IA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "11 repos GitHub indispensables à brancher sur Claude Code"
  },
  {
@@ -1215,7 +1255,7 @@
   "id": "Con5uoN49Ys",
   "titre": "Des IA bientôt capables de « s'autoreproduire » dans des objets connectés? | Zone Info",
   "chaine": "Radio-Canada Info",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Des IA bientôt capables de « s'autoreproduire » dans des objets connectés? | Zone Info"
  },
  {
@@ -1235,7 +1275,7 @@
   "id": "1Dlh_Mqze1s",
   "titre": "Claude Code vient de lancer les mods : voici mes 5 indispensables",
   "chaine": "Tony Lotis",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Code vient de lancer les mods : voici mes 5 indispensables"
  },
  {
@@ -1245,7 +1285,7 @@
   "id": "ME5YVnjj0-I",
   "titre": "Avec l'IA, \"les métiers vont profondément changer\" affirme le directeur général de Mistral AI",
   "chaine": "France Inter",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Avec l'IA, \"les métiers vont profondément changer\" affirme le directeur général de Mistral AI"
  },
  {
@@ -1255,7 +1295,7 @@
   "id": "rUSBiq_33Vk",
   "titre": "Claude Mods rend Claude Code surpuissant",
   "chaine": "Erwan | IA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Mods rend Claude Code surpuissant"
  },
  {
@@ -1265,7 +1305,7 @@
   "id": "9RfMCr5ih8I",
   "titre": "Claude Code Mieux que 99 % des Gens en 1 Vidéo , Obsidian, le Prompt, VPS 24/7, Las Vegas",
   "chaine": "Malik Bench",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Code Mieux que 99 % des Gens en 1 Vidéo , Obsidian, le Prompt, VPS 24/7, Las Vegas"
  },
  {
@@ -1275,7 +1315,7 @@
   "id": "sXHeHexu3rk",
   "titre": "Un Mac Mini peut-il VRAIMENT remplacer un abonnement IA à 200 $ ?",
   "chaine": "Nerdy Kings",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Un Mac Mini peut-il VRAIMENT remplacer un abonnement IA à 200 $ ?"
  },
  {
@@ -1295,7 +1335,7 @@
   "id": "kYNwdRnb4ks",
   "titre": "18 minutes pour Apprendre ce que j'ai Appris en 1000 Heures sur Claude",
   "chaine": "Yomi Denzel",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "18 minutes pour Apprendre ce que j'ai Appris en 1000 Heures sur Claude"
  },
  {
@@ -1315,7 +1355,7 @@
   "id": "11bzQAy8FRo",
   "titre": "J'ai pris deux mois pour vous apprendre à construire ses projets avec l'IA.",
   "chaine": "Benjamin Code",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai pris deux mois pour vous apprendre à construire ses projets avec l'IA."
  },
  {
@@ -1325,7 +1365,7 @@
   "id": "xqSaZr9deeQ",
   "titre": "J’ai visité les bureaux de LegalPlace (l’IA a tout changé)",
   "chaine": "Développeur Libre",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J’ai visité les bureaux de LegalPlace (l’IA a tout changé)"
  },
  {
@@ -1355,7 +1395,7 @@
   "id": "G6buUdRc-n8",
   "titre": "NotebookLM + Gemini : j’ai changé ma façon d’utiliser l’IA",
   "chaine": "Gaëlle Helsmoortel",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "NotebookLM + Gemini : j’ai changé ma façon d’utiliser l’IA"
  },
  {
@@ -1365,7 +1405,7 @@
   "id": "gdA8EARUgU8",
   "titre": "Claude Fable 5 : Voici mon équipe d’employés IA",
   "chaine": "Zeyneb Madi | Ingénieure IA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Fable 5 : Voici mon équipe d’employés IA"
  },
  {
@@ -1375,7 +1415,7 @@
   "id": "gruIspXshNg",
   "titre": "REX - Evolution des métiers et IA",
   "chaine": "xavki",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "REX - Evolution des métiers et IA"
  },
  {
@@ -1385,7 +1425,7 @@
   "id": "12j_9VhrYWg",
   "titre": "J’ai codé un réseau social avec l’IA (elle a fini par craquer)",
   "chaine": "Développeur Libre",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J’ai codé un réseau social avec l’IA (elle a fini par craquer)"
  },
  {
@@ -1395,7 +1435,7 @@
   "id": "xKqcOlymD_c",
   "titre": "J'ai demandé à CLAUDE de créer ma diète de combattant… et voici le résultat",
   "chaine": "Tom Duquesnoy",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai demandé à CLAUDE de créer ma diète de combattant… et voici le résultat"
  },
  {
@@ -1405,7 +1445,7 @@
   "id": "pk-_1sanvCw",
   "titre": "J'ai créé mes propres applis avec Claude (et vous pouvez aussi)",
   "chaine": "Ludovic Nédélec",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai créé mes propres applis avec Claude (et vous pouvez aussi)"
  },
  {
@@ -1425,7 +1465,7 @@
   "id": "a7WtmEx15Yk",
   "titre": "6 Skills pour Créer une VRAIE App avec Claude Code",
   "chaine": "Naier Saidane",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "6 Skills pour Créer une VRAIE App avec Claude Code"
  },
  {
@@ -1435,7 +1475,7 @@
   "id": "XVIAwU60jus",
   "titre": "Claude Code vs Cowork vs Claude tout court — Lequel pour quoi ?",
   "chaine": "Shubham SHARMA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Code vs Cowork vs Claude tout court — Lequel pour quoi ?"
  },
  {
@@ -1455,7 +1495,7 @@
   "id": "FwnIB-RbC-E",
   "titre": "Comment j'ai automatisé ma vie avec un AIOS",
   "chaine": "ThomRichard",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Comment j'ai automatisé ma vie avec un AIOS"
  },
  {
@@ -1465,7 +1505,7 @@
   "id": "T-chqLy9krI",
   "titre": "T'es pas (Encore) en Retard : Maîtrise Claude comme un Pro en 11 Minutes",
   "chaine": "Yomi Denzel",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "T'es pas (Encore) en Retard : Maîtrise Claude comme un Pro en 11 Minutes"
  },
  {
@@ -1479,13 +1519,23 @@
   "titre_origine": "L'IA nous rend-elle bêtes ? | Les idées larges | ARTE"
  },
  {
+  "ajout": "2026-12-25",
+  "date": "2026-06-28",
+  "minutes": 28,
+  "id": "4PLbGLQZuTE",
+  "titre": "MasterClass du créateur de Claude Code : Boris Cherny",
+  "chaine": "Xavier Koma",
+  "retrait": null,
+  "titre_origine": "MasterClass du créateur de Claude Code : Boris Cherny"
+ },
+ {
   "ajout": "2026-12-23",
   "date": "2026-06-07",
   "minutes": 32,
   "id": "MHR_i4doDMQ",
   "titre": "29 ASTUCES pour passer PRO avec Claude Code !",
   "chaine": "Thomas Berton",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "29 ASTUCES pour passer PRO avec Claude Code !"
  },
  {
@@ -1495,7 +1545,7 @@
   "id": "iKH_NG7mXvs",
   "titre": "Comment se créer un second cerveau avec Obsidian et l’IA",
   "chaine": "Yann Le Nen",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Comment se créer un second cerveau avec Obsidian et l’IA"
  },
  {
@@ -1505,7 +1555,7 @@
   "id": "1eOQtGqgeyU",
   "titre": "Comment J’apprendrais l’IA en 2026 (si je devais recommencer)",
   "chaine": "Yassine Sdiri",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Comment J’apprendrais l’IA en 2026 (si je devais recommencer)"
  },
  {
@@ -1515,7 +1565,7 @@
   "id": "YztQVAOODmE",
   "titre": "Ma journée de dev en télétravail (Claude AI + scripts d'automatisation)",
   "chaine": "Besma",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Ma journée de dev en télétravail (Claude AI + scripts d'automatisation)"
  },
  {
@@ -1525,7 +1575,7 @@
   "id": "9ySW-tzoDpU",
   "titre": "Réponses IA : comment passer de ça... à ÇA !",
   "chaine": "Ludo Salenne",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Réponses IA : comment passer de ça... à ÇA !"
  },
  {
@@ -1545,7 +1595,7 @@
   "id": "i7ByNE7jho4",
   "titre": "Comment j'ai créé mon agent IA en 1h (sans coder)",
   "chaine": "Antoine BM",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Comment j'ai créé mon agent IA en 1h (sans coder)"
  },
  {
@@ -1555,7 +1605,7 @@
   "id": "k7VXypkvMjE",
   "titre": "What is MCP? Connect Claude to Recall for Free (Step-by-Step)",
   "chaine": "Recall",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "What is MCP? Connect Claude to Recall for Free (Step-by-Step)"
  },
  {
@@ -1565,7 +1615,7 @@
   "id": "1FD3fThB0JE",
   "titre": "Claude Code GRATUIT avec Ollama + GLM 🔥 Tuto Local",
   "chaine": "Korben",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Claude Code GRATUIT avec Ollama + GLM 🔥 Tuto Local"
  },
  {
@@ -1585,7 +1635,7 @@
   "id": "kMdJrR3Ku5I",
   "titre": "Gemma 4 + Ollama = Claude Code local 🎯(GRATUIT)",
   "chaine": "iAlan",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Gemma 4 + Ollama = Claude Code local 🎯(GRATUIT)"
  },
  {
@@ -1595,7 +1645,7 @@
   "id": "fp9h9gMDwM0",
   "titre": "« Vibe coding » : quand l’IA transforme n’importe qui en développeur",
   "chaine": "Radio-Canada Info",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "« Vibe coding » : quand l’IA transforme n’importe qui en développeur"
  },
  {
@@ -1605,7 +1655,7 @@
   "id": "pUIxQ9wj2eA",
   "titre": "Obsidian rend Claude Code Inarrêtable !",
   "chaine": "François | L'Atelier de L'Automatisation",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Obsidian rend Claude Code Inarrêtable !"
  },
  {
@@ -1615,7 +1665,7 @@
   "id": "iygwnIllavw",
   "titre": "CLAUDE CODE + cette TECHNIQUE = Un site à 9 700€ en 10 MIN !",
   "chaine": "Thomas Berton",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "CLAUDE CODE + cette TECHNIQUE = Un site à 9 700€ en 10 MIN !"
  },
  {
@@ -1625,7 +1675,7 @@
   "id": "-50BGEYgMr4",
   "titre": "Tout Comprendre sur Claude IA en 22 Minutes",
   "chaine": "Yassine Sdiri",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Tout Comprendre sur Claude IA en 22 Minutes"
  },
  {
@@ -1635,7 +1685,7 @@
   "id": "3I9WngFSiY0",
   "titre": "CLAUDE CODE: Everything you need to know in 17 min (for beginners)",
   "chaine": "Henri · ExplorIA",
-  "retrait": null
+  "retrait": "2026-12-25"
  },
  {
   "ajout": "2026-12-23",
@@ -1644,7 +1694,7 @@
   "id": "Jc3tQT3dtWM",
   "titre": "J'ai passé 1 an à suivre des cursus IA, voici mes 7 effets wow de l'IA",
   "chaine": "Julien Lucas",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai passé 1 an à suivre des cursus IA, voici mes 7 effets wow de l'IA"
  },
  {
@@ -1654,7 +1704,7 @@
   "id": "A7otAgygAXk",
   "titre": "Productivité x10 : le vrai secret de Cowork Claude Opus 4.6 dans windows",
   "chaine": "🛠️Parlons IA  & ChatGPT 🤖",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Productivité x10 : le vrai secret de Cowork Claude Opus 4.6 dans windows"
  },
  {
@@ -1664,7 +1714,7 @@
   "id": "ozvcxonZybE",
   "titre": "ChatGPT gratuit & local dans votre navigateur ! 🔒",
   "chaine": "Korben",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "ChatGPT gratuit & local dans votre navigateur ! 🔒"
  },
  {
@@ -1674,7 +1724,7 @@
   "id": "BVZ9RW2OK9o",
   "titre": "Comment CRÉER un SaaS en 20 minutes avec l’IA (UI + backend + paiements)",
   "chaine": "Développeur Libre",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Comment CRÉER un SaaS en 20 minutes avec l’IA (UI + backend + paiements)"
  },
  {
@@ -1684,7 +1734,7 @@
   "id": "oHQkpV2Sgnk",
   "titre": "Formation Claude Code #1 : Les Fondamentaux (Gratuit)",
   "chaine": "Ben BK",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Formation Claude Code #1 : Les Fondamentaux (Gratuit)"
  },
  {
@@ -1694,7 +1744,7 @@
   "id": "AuBSgF-f5Vs",
   "titre": "Culture IA : \"Nos jobs auront-ils encore du sens dans 6 mois ? Tout le monde a un avis différent !\"",
   "chaine": "BFM Business",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Culture IA : \"Nos jobs auront-ils encore du sens dans 6 mois ? Tout le monde a un avis différent !\""
  },
  {
@@ -1704,7 +1754,7 @@
   "id": "N0gTIxg9l2A",
   "titre": "J'ai résilié tous mes outils IA (j'ai fabriqué le mien)",
   "chaine": "Ludo Salenne",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai résilié tous mes outils IA (j'ai fabriqué le mien)"
  },
  {
@@ -1714,7 +1764,7 @@
   "id": "Fq-VdiBhBbM",
   "titre": "J’ai CODÉ une APP iOS avec l’IA (et Bright Data) 👨‍💻",
   "chaine": "Développeur Libre",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J’ai CODÉ une APP iOS avec l’IA (et Bright Data) 👨‍💻"
  },
  {
@@ -1724,7 +1774,7 @@
   "id": "r_2JhNy2aIQ",
   "titre": "Les 5 compétences CLÉS pour EXPLOITER l’IA en 2026 (sans se faire remplacer)",
   "chaine": "Louis Graffeuil",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Les 5 compétences CLÉS pour EXPLOITER l’IA en 2026 (sans se faire remplacer)"
  },
  {
@@ -1744,7 +1794,7 @@
   "id": "AO5Su8XtgNE",
   "titre": "J'ai codé un saas IA ambitieux - c'était chaud de maîtriser les modèles d'images",
   "chaine": "Julien Lucas",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai codé un saas IA ambitieux - c'était chaud de maîtriser les modèles d'images"
  },
  {
@@ -1754,7 +1804,7 @@
   "id": "9QWb5h-VaRA",
   "titre": "Développer une App avec Claude Code en 30 minutes.",
   "chaine": "Benjamin Code",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Développer une App avec Claude Code en 30 minutes."
  },
  {
@@ -1774,7 +1824,7 @@
   "id": "kROt6UmcP70",
   "titre": "J’ai codé une app iOS en 7 jours seulement (avec l’IA) - Mes 5 conseils",
   "chaine": "Développeur Libre",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J’ai codé une app iOS en 7 jours seulement (avec l’IA) - Mes 5 conseils"
  },
  {
@@ -1794,7 +1844,7 @@
   "id": "Qc1bkaeJkeI",
   "titre": "Développeur IA, le métier qui cannibalise les développeurs classiques",
   "chaine": "Julien Lucas",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Développeur IA, le métier qui cannibalise les développeurs classiques"
  },
  {
@@ -1804,7 +1854,7 @@
   "id": "el-HsOMpNH8",
   "titre": "Cet Agent IA Automatise ta Veille en Continu (N8N)",
   "chaine": "FEU",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Cet Agent IA Automatise ta Veille en Continu (N8N)"
  },
  {
@@ -1814,7 +1864,7 @@
   "id": "ny0isO_bbqU",
   "titre": "Les 5 compétences IA les plus demandées sur le marché actuellement",
   "chaine": "Julien Lucas",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Les 5 compétences IA les plus demandées sur le marché actuellement"
  },
  {
@@ -1824,7 +1874,7 @@
   "id": "2MR40SSY2Io",
   "titre": "L’histoire de l'ascension de Cursor - leurs leçons de business, growth hacking et d'IA",
   "chaine": "Julien Lucas",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "L’histoire de l'ascension de Cursor - leurs leçons de business, growth hacking et d'IA"
  },
  {
@@ -1834,7 +1884,7 @@
   "id": "im3ZCy3vbb8",
   "titre": "Le problème de ChatGPT dont personne ne parle",
   "chaine": "Emilio Business",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Le problème de ChatGPT dont personne ne parle"
  },
  {
@@ -1854,7 +1904,7 @@
   "id": "XvM20KSFYo0",
   "titre": "L’IA va bouleverser votre vie. Voici comment. L'opinion du CEO de Mistral AI, Arthur Mensch.",
   "chaine": "HugoDécrypte - Grands formats",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "L’IA va bouleverser votre vie. Voici comment. L'opinion du CEO de Mistral AI, Arthur Mensch."
  },
  {
@@ -1884,7 +1934,7 @@
   "id": "aQdsOUc4eYs",
   "titre": "Construire des agents IA sur Mistral est vraiment SIMPLE et RAPIDE",
   "chaine": "DevArt",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "Construire des agents IA sur Mistral est vraiment SIMPLE et RAPIDE"
  },
  {
@@ -1894,7 +1944,7 @@
   "id": "ftZ-dVNKNeg",
   "titre": "J'ai créé mon armée d'Agents IA, et ça change tout",
   "chaine": "theyo",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai créé mon armée d'Agents IA, et ça change tout"
  },
  {
@@ -1904,7 +1954,7 @@
   "id": "5paw1DhtReM",
   "titre": "J'ai laissé une IA négocier avec des inconnus sur Leboncoin",
   "chaine": "Shubham SHARMA",
-  "retrait": null,
+  "retrait": "2026-12-25",
   "titre_origine": "J'ai laissé une IA négocier avec des inconnus sur Leboncoin"
  }
 ]
