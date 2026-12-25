@@ -159,18 +159,24 @@ if (filtreFrise) {
   const appliquer = () => {
     const types = new Set([...filtreFrise.querySelectorAll("[name=type]:checked")].map((c) => c.value));
     const editeur = filtreFrise.editeur.value;
+    const nombres = {};
     let total = 0;
     document.querySelectorAll(".mois").forEach((mois) => {
       let trouves = 0;
       mois.querySelectorAll("li").forEach((li) => {
-        const garde = types.has(li.dataset.type)
-          && (filtreFrise.mineure.checked || !("mineure" in li.dataset))
+        const possible = (filtreFrise.mineure.checked || !("mineure" in li.dataset))
           && (!editeur || li.dataset.editeur === editeur);
+        const garde = possible && types.has(li.dataset.type);
+        nombres[li.dataset.type] = (nombres[li.dataset.type] || 0) + possible;
         li.hidden = !garde;
         trouves += garde;
       });
       mois.hidden = trouves === 0;
       total += trouves;
+    });
+    // Le nombre d'un filtre = ce que sa case ajoute à la liste, avec les autres réglages choisis.
+    filtreFrise.querySelectorAll("[name=type]").forEach((c) => {
+      c.parentElement.querySelector(".nombre").textContent = nombres[c.value] || 0;
     });
     filtreFrise.querySelector("output").textContent = total ? `${total} affichées` : "Rien avec ces filtres.";
   };

@@ -503,7 +503,7 @@ def nouveautes(frise, prix, jusqua, classements=()):
     presents = {e["type"] for e in recentes}
     cases = "".join(
         f'<label class="case"><input type="checkbox" name="type" value="{t}"{"" if t == "annonce" else " checked"}> '
-        f'{l} ({sum(e["type"] == t for e in recentes)})</label>'
+        f'<span>{l} (<span class="nombre">{sum(e["type"] == t and not e["mineure"] for e in recentes)}</span>)</span></label>'
         for t, l in libelles.items() if t in presents)
     editeurs = "".join(f"<option>{escape(x)}</option>" for x in sorted({e["editeur"] for e in recentes}, key=str.lower))
     return f"""{banniere("Nouveautés", f"Modèles, outils, prix et annonces des {JOURS} derniers jours.", robot("blanc", "", "porte-voix"), "jaune")}

@@ -169,6 +169,13 @@ class Pages(unittest.TestCase):
         self.assertLessEqual({x["rubrique"] for x in lire("liens.json")}, rubriques)
         self.assertLessEqual(set(resumes), set(config["videos"]))
 
+    def test_compteurs_sans_versions_mineures(self):
+        """Le nombre annoncé à côté d'un filtre est celui des lignes affichées au chargement."""
+        base = {"date": "2026-12-20", "type": "outil", "editeur": "E", "lien": "https://x.test"}
+        frise = [{**base, "id": "a", "titre": "O 1.0.0", "mineure": False},
+                 {**base, "id": "b", "titre": "O 1.1.0-rc1", "mineure": True}]
+        self.assertIn('Outils (<span class="nombre">1</span>)', site.nouveautes(frise, [], "2026-12-23"))
+
     def test_nouveautes_anciennes_masquees(self):
         self.assertNotIn("trop ancien", site.construire(self.racine)["nouveautes.html"])
 
