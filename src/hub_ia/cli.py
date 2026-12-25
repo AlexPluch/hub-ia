@@ -38,10 +38,15 @@ def collecter(racine, simulation, telecharger=telecharger_reseau, maintenant=Non
     with ThreadPoolExecutor(8) as groupe:
         futurs = {nom: groupe.submit(tache) for nom, tache in taches.items()}
     volumes = {"models.dev": len(anciens_prix)}
+    # Un classement retiré exprès de la configuration n'est pas un classement disparu.
+    suivis = {nom: [anciens_classements[x["id"]] for x in config[nom] if x["id"] in anciens_classements]
+              for nom in ("arena", "epoch")}
     for nom, futur in futurs.items():
         try:
             resultat = futur.result()
             stockage.verifier_volume(nom, volumes.get(nom, 0), len(resultat))
+            if nom in suivis:
+                stockage.verifier_classements(suivis[nom], resultat)
             resultats[nom] = resultat
             etat[nom] = {"dernier_succes": maintenant.isoformat(timespec="seconds"), "erreur": None}
         except Exception as erreur:  # noqa: BLE001 - toute panne de source est signalée, pas fatale

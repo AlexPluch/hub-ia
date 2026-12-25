@@ -4,6 +4,7 @@ import io
 import json
 import shutil
 import tempfile
+import threading
 import unittest
 import zipfile
 from datetime import datetime, timezone
@@ -148,6 +149,50 @@ class Frise(unittest.TestCase):
             stockage.verifier_volume("x", 100, 10)
 
 
+class Controles(unittest.TestCase):
+    def setUp(self):
+        self.avant = [self.classement("a", "2026-12-20", 100), self.classement("b", "2026-12-20", 100)]
+
+    def classement(self, identifiant, date, lignes, source="Arena"):
+        return {"id": identifiant, "date": date, "source": source, "modeles": [{}] * lignes}
+
+    def refuse(self, apres, motif, avant=None):
+        with self.assertRaisesRegex(ValueError, motif):
+            stockage.verifier_classements(avant or self.avant, apres)
+
+    def test_collecte_normale_acceptee(self):
+        stockage.verifier_classements(self.avant, [self.classement("a", "2026-12-20", 60),
+                                                   self.classement("b", "2026-12-24", 100),
+                                                   self.classement("nouveau", "2026-12-24", 5)])
+        stockage.verifier_classements([], self.avant)
+
+    def test_classement_disparu_refuse(self):
+        self.refuse([self.classement("a", "2026-12-24", 100)], "b : classement disparu")
+
+    def test_classement_vide_de_moitie_refuse(self):
+        self.refuse([self.classement("a", "2026-12-24", 49), self.avant[1]], "a : 49 éléments au lieu de 100")
+
+    def test_classement_plus_ancien_refuse(self):
+        self.refuse([self.classement("a", "2026-12-19", 100), self.avant[1]], "a : daté du 2026-12-19")
+
+    def test_date_epoch_non_controlee(self):
+        """Sa date est celle du dernier modèle testé : le retrait d'un modèle peut la faire reculer."""
+        avant = [self.classement("e", "2026-12-20", 100, "Epoch AI")]
+        stockage.verifier_classements(avant, [self.classement("e", "2026-12-01", 99, "Epoch AI")])
+
+    def test_arena_en_panne_n_insiste_pas(self):
+        appels, ensemble = [], threading.Barrier(4)
+
+        def panne(url):
+            appels.append(url)
+            ensemble.wait(5)
+            raise reseau.ErreurReseau("panne simulée")
+        usages = [{"id": str(i), "config": "text", "categorie": "x"} for i in range(11)]
+        with self.assertRaisesRegex(reseau.ErreurReseau, "panne simulée"):
+            classements.collecter_arena(usages, panne)
+        self.assertEqual(len(appels), 4, "seules les demandes déjà parties vont au bout")
+
+
 class ChaineComplete(unittest.TestCase):
     def setUp(self):
         self.racine = Path(tempfile.mkdtemp())
@@ -195,6 +240,19 @@ class ChaineComplete(unittest.TestCase):
         etat = self.lire("etat.json")["arena"]
         self.assertIsNotNone(etat["dernier_succes"])
         self.assertIn("panne", etat["erreur"])
+
+    def test_source_suspecte_refusee_sans_bloquer_les_autres(self):
+        self.lancer()
+        classes = self.lire("classements.json")
+        for c in classes:
+            if c["source"] == "Arena":
+                c["date"] = "2026-12-22"  # la source simulée est datée du 20 : elle semble reculer
+        stockage.ecrire(self.racine / "donnees/classements.json", classes)
+        self.assertEqual(self.lancer(), 1)
+        self.assertEqual(classes, self.lire("classements.json"))
+        etat = self.lire("etat.json")
+        self.assertIn("daté du 2026-12-20", etat["arena"]["erreur"])
+        self.assertIsNone(etat["epoch"]["erreur"])
 
 
 if __name__ == "__main__":

@@ -2,6 +2,7 @@
 import csv
 import io
 import json
+import threading
 import urllib.parse
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
@@ -69,13 +70,21 @@ def lire_epoch(archive, test):
 
 
 def collecter_arena(usages, telecharger):
+    panne = threading.Event()  # après un échec définitif, inutile de faire attendre les classements suivants
+
     def un(usage):
+        if panne.is_set():
+            raise ValueError("Arena : abandon après l'échec d'un autre classement")
         parametres = urllib.parse.urlencode({
             "dataset": "lmarena-ai/leaderboard-dataset", "config": usage["config"],
             "split": "latest", "where": f"\"category\"='{usage['categorie']}'",
             "orderby": '"rank"', "length": LIGNES,
         })
-        return lire_arena(telecharger(f"{ARENA}?{parametres}"), usage)
+        try:
+            return lire_arena(telecharger(f"{ARENA}?{parametres}"), usage)
+        except Exception:
+            panne.set()
+            raise
     with ThreadPoolExecutor(4) as groupe:
         return list(groupe.map(un, usages))
 
