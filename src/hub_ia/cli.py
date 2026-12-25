@@ -1,10 +1,10 @@
-"""Commandes : python3 -m hub_ia collecter|videos|site|apercu|faits|voix [--dry-run]"""
+"""Commandes : python3 -m hub_ia collecter|videos|site|apercu|faits|voix|a-approuver [--dry-run]"""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import apercu, classements, nouveautes, podcast, prix, site, stockage, videos
+from . import apercu, classements, nouveautes, podcast, prix, publication, site, stockage, videos
 from .noms import index_prix, rapprocher
 from .reseau import telecharger as telecharger_reseau
 
@@ -117,7 +117,12 @@ def main(arguments=None):
     x.add_argument("episode", type=Path)
     x.add_argument("sortie", type=Path)
     x.add_argument("--dry-run", action="store_true", help="affiche le texte sans rien écrire")
+    p = commandes.add_parser("a-approuver", help="liste ce qui a changé, hors données, depuis une version publiée")
+    p.add_argument("reference", help="commit de la version en ligne")
     options = analyseur.parse_args(arguments)
+    if options.commande == "a-approuver":
+        print(*publication.a_approuver(publication.changements(RACINE, options.reference)), sep="\n", end="")
+        return 0
     if options.commande == "faits":
         return podcast.afficher_faits(RACINE, datetime.now(timezone.utc).date().isoformat())
     if options.commande == "apercu":

@@ -31,27 +31,32 @@ jobs:
           make site
           git add --intent-to-add docs
           git diff --exit-code --stat -- docs
-      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
-        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-        with:
-          path: docs
 
-  publication:
-    name: Mise en ligne
+  approbation:
+    name: Accord d'Alexandre
     needs: controle
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 5
+    # Cet environnement attend une approbation manuelle (réglage du dépôt : Settings, Environments).
+    environment: approbation
+    # Une seule demande à la fois : un nouvel envoi remplace celle qui attendait, car il la contient.
+    concurrency:
+      group: approbation
+      cancel-in-progress: true
+    steps:
+      - run: echo "Approuvé."
+
+  publication:
+    name: Publication
+    needs: approbation
     permissions:
+      contents: read
       pages: write
       id-token: write
-    # Cet environnement attend une approbation manuelle (réglage du dépôt : Settings, Environments).
-    environment:
-      name: github-pages
-      url: ${{ steps.deploiement.outputs.page_url }}
     concurrency:
       group: pages
       cancel-in-progress: false
-    steps:
-      - id: deploiement
-        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+    uses: ./.github/workflows/publier.yml
+    with:
+      reference: ${{ github.sha }}

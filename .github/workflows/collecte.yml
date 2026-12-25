@@ -1,14 +1,24 @@
 name: Collecte
 
-# Essai : lancée à la main, en simulation. N'écrit rien, n'enregistre rien, ne publie rien.
+# Classements, prix et nouveautés : publiés sans approbation, si rien d'autre n'a changé depuis la version en ligne.
 on:
   workflow_dispatch:
+    inputs:
+      simulation:
+        description: Simulation (n'écrit rien, ne publie rien)
+        type: boolean
+        default: true
 
 permissions: {}
 
+concurrency:
+  group: collecte
+  cancel-in-progress: false
+
 jobs:
-  essai:
+  simulation:
     name: Collecte en simulation
+    if: inputs.simulation
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -21,8 +31,108 @@ jobs:
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-      - name: Les sources répondent-elles depuis GitHub ?
-        run: make simuler
+      - run: make simuler
       - name: Rien n'a été écrit
         if: always()
         run: git diff --exit-code --stat
+
+  collecte:
+    name: Collecte et enregistrement
+    if: ${{ !inputs.simulation && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # le commit des données
+      deployments: read # la version en ligne
+    outputs:
+      commit: ${{ steps.commit.outputs.commit }}
+      publier: ${{ steps.regle.outputs.publier }}
+      sources: ${{ steps.collecte.outcome }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      # Une source en échec garde ses anciennes données : on continue, et la tâche « Sources » donne l'alerte à la fin.
+      - id: collecte
+        name: Collecte
+        continue-on-error: true
+        run: make collecter
+      - name: Pages et tests
+        run: |
+          make site
+          make test
+      - id: commit
+        name: Commit des données
+        run: |
+          git add donnees/classements.json donnees/prix.json donnees/nouveautes.json donnees/etat.json donnees/tetes.json docs
+          if ! git diff --exit-code --stat; then
+            echo "::error::La collecte a modifié un fichier inattendu."
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "Rien de nouveau."
+          else
+            git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit --quiet -m "data: collecte du $(TZ=Europe/Paris date +%F)"
+          fi
+          echo "commit=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - id: regle
+        name: Peut-on publier sans approbation ?
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PYTHONPATH: src
+        run: |
+          en_ligne=""
+          deploiements=$(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=github-pages&per_page=30" --jq '.[] | "\(.id) \(.sha)"')
+          while read -r id sha; do
+            reussi=$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq 'any(.[]; .state == "success")')
+            if [ "$reussi" = true ]; then en_ligne=$sha; break; fi
+          done <<< "$deploiements"
+          if [ -z "$en_ligne" ]; then
+            echo "::error::Version en ligne introuvable : rien n'est publié."
+            exit 1
+          fi
+          reste=$(python3 -m hub_ia a-approuver "$en_ligne")
+          if [ -z "$reste" ]; then
+            echo "publier=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "publier=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Données enregistrées mais pas publiées : d'autres changements attendent une approbation."
+            echo "$reste"
+          fi
+      - name: Envoi du commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git push origin HEAD:main
+
+  publication:
+    name: Publication
+    needs: collecte
+    if: needs.collecte.outputs.publier == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    uses: ./.github/workflows/publier.yml
+    with:
+      reference: ${{ needs.collecte.outputs.commit }}
+
+  sources:
+    name: Sources
+    needs: [collecte, publication]
+    if: ${{ !cancelled() && needs.collecte.outputs.sources == 'failure' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - run: |
+          echo "::error::Au moins une source a échoué, ses anciennes données sont gardées. Détail : étape « Collecte »."
+          exit 1

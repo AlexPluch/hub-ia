@@ -52,7 +52,10 @@ Il n'y a ni serveur, ni base de données, ni clé d'API. Les données sont des f
 Le workflow [`site.yml`](.github/workflows/site.yml) s'exécute à chaque push :
 
 1. **Contrôle :** tests hors ligne, puis régénération du site. Le job échoue si `docs/` ne correspond pas aux données et au code.
-2. **Mise en ligne :** elle attend une approbation manuelle, puis publie exactement les fichiers contrôlés.
+2. **Accord :** la publication attend une approbation manuelle. Un nouvel envoi remplace la demande en attente.
+3. **Mise en ligne :** [`publier.yml`](.github/workflows/publier.yml) refait les pages avec les données les plus récentes, les contrôle, puis les publie. Il refuse si autre chose que les données a changé depuis l'accord.
+
+Le workflow [`collecte.yml`](.github/workflows/collecte.yml), lancé à la main, met à jour les classements, les prix et les nouveautés. Il publie sans approbation, mais seulement si rien d'autre n'a changé depuis la version en ligne (règle testée dans `tests/test_publication.py`). Une source en panne ou suspecte garde ses anciennes données, et le workflow est marqué en échec.
 
 Les actions sont épinglées par empreinte et chaque job reçoit seulement les droits nécessaires.
 

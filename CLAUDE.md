@@ -22,7 +22,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `podcast` (épisodes, flux RSS), `apercu` (serveur local), `graphiques` (calculs des graphiques), `site` (pages HTML et graphiques), `stockage` (écriture atomique), `cli`.
 - `config/podcast.json` : adresse publique, titre et description du flux RSS. `episodes/` : épisodes validés, `AAAA-MM-JJ.json` et `.mp3`. Sans épisode, ni page Podcast ni flux.
 - `systemd/` : collecte quotidienne à 8 h 30, à activer par lien (`systemctl --user link`). Elle écrit seulement dans `donnees/` : ni commit, ni push, ni site.
-- `.github/workflows/site.yml` : tests, contrôle que `docs/` est à jour, puis mise en ligne après approbation. Lancer `make site` avant chaque commit. `captures/` : images du README.
+- `.github/workflows/site.yml` : tests, contrôle que `docs/` est à jour, puis mise en ligne après approbation (`publier.yml`). `collecte.yml` (lancé à la main, simulation par défaut) : collecte, commit et mise en ligne sans approbation, si seules les données ont changé (`DONNEES` dans `publication.py`). Lancer `make site` avant chaque commit. `captures/` : images du README.
 - `donnees/` et `docs/` : générés, à ne pas modifier à la main. Styles, script, icônes, images, police et licences : `assets/`.
 
 ## Règles
