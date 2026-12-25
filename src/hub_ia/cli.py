@@ -103,6 +103,8 @@ def main(arguments=None):
                    help="aperçu privé dans prive/apercu/, avec les épisodes de podcast non validés")
     v = commandes.add_parser("videos", help="importe la playlist YouTube, en lecture seule")
     v.add_argument("--dry-run", action="store_true", help="compte les vidéos sans rien écrire")
+    v.add_argument("--accepter-baisse", action="store_true",
+                   help="après un tri voulu : accepte que la playlist ait perdu plus de la moitié de ses vidéos")
     a = commandes.add_parser("apercu", help="sert le site en local, sur cette machine seulement")
     a.add_argument("--brouillons", action="store_true", help="sert l'aperçu privé (port 8771)")
     commandes.add_parser("faits", help="podcast : affiche les faits des 7 derniers jours")
@@ -121,5 +123,6 @@ def main(arguments=None):
     if options.commande == "site":
         return site.generer(RACINE, options.dry_run, brouillons=options.brouillons)
     if options.commande == "videos":
-        return videos.importer(RACINE, options.dry_run, datetime.now(timezone.utc).date().isoformat())
+        return videos.importer(RACINE, options.dry_run, datetime.now(timezone.utc).date().isoformat(),
+                               accepter_baisse=options.accepter_baisse)
     return collecter(RACINE, options.dry_run)

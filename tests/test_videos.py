@@ -40,8 +40,8 @@ class Import(unittest.TestCase):
             raise reseau.ErreurReseau("panne simulée")
         return b'{"title": "Titre d\\u2019origine"}'
 
-    def importer(self, simulation=False, jour="2026-12-23"):
-        return videos.importer(self.racine, simulation, jour, self.lancer, lambda *_: None, self.oembed)
+    def importer(self, simulation=False, jour="2026-12-23", **options):
+        return videos.importer(self.racine, simulation, jour, self.lancer, lambda *_: None, self.oembed, **options)
 
     def test_seules_les_videos_classees_sont_publiees(self):
         self.importer()
@@ -83,6 +83,16 @@ class Import(unittest.TestCase):
         self.playlist = [A]
         with self.assertRaises(ValueError):
             self.importer()
+
+    def test_baisse_acceptee_sur_demande(self):
+        self.ecrire("prive/videos-masquees.json", {})
+        self.importer()
+        self.playlist = [B]
+        self.importer(jour="2026-12-25", accepter_baisse=True)
+        self.assertEqual(self.lire("donnees/videos.json")[0]["retrait"], "2026-12-25")
+        self.playlist = []
+        with self.assertRaises(ValueError, msg="une playlist vide reste refusée"):
+            self.importer(accepter_baisse=True)
 
 
 if __name__ == "__main__":

@@ -83,7 +83,7 @@ def synchroniser(connues, presentes, details, titres, aujourdhui):
 
 
 def importer(racine, simulation, aujourdhui, lancer=executer, afficher=print,
-             telecharger=reseau.telecharger):
+             telecharger=reseau.telecharger, accepter_baisse=False):
     reglages = stockage.lire(racine / "prive/reglages.json", None)
     if not reglages:
         raise SystemExit("prive/reglages.json absent : il contient l'identifiant de la playlist.")
@@ -95,11 +95,14 @@ def importer(racine, simulation, aujourdhui, lancer=executer, afficher=print,
 
     presentes, absentes = lire_playlist(reglages["playlist"], lancer)
     presentes = [v for v in presentes if v["id"] not in masquees]
-    stockage.verifier_volume("playlist", sum(not v["retrait"] for v in connues.values()), len(presentes))
+    avant = sum(not v["retrait"] for v in connues.values())
+    # Après un tri voulu, la baisse est acceptée ; une playlist vide reste refusée (source sans doute en panne).
+    if not (accepter_baisse and presentes):
+        stockage.verifier_volume("playlist", avant, len(presentes))
     a_detailler = [v["id"] for v in presentes if not connues.get(v["id"], {}).get("date")]
     if simulation:
         afficher(f"Playlist : {len(presentes)} vidéos, {absentes} indisponibles, {len(masquees)} masquées, "
-                 f"{len(a_detailler)} nouvelles")
+                 f"{len(a_detailler)} nouvelles, {avant} avant")
         afficher("(simulation : rien n'a été écrit)")
         return 0
     sans_titre = [v["id"] for v in presentes if not connues.get(v["id"], {}).get("titre_origine")]

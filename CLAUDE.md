@@ -6,7 +6,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `make test` : tests hors ligne (aucune requête réseau).
 - `make simuler` : collecte complète sans rien écrire (`--dry-run`).
 - `make collecter` : collecte et écriture dans `donnees/`. Code 1 si une source a échoué ; ses anciennes données sont conservées.
-- `make videos` : importe la playlist YouTube avec `yt-dlp`, en lecture seule (`python3 -m hub_ia videos --dry-run` pour simuler).
+- `make videos` : importe la playlist YouTube avec `yt-dlp`, en lecture seule (`python3 -m hub_ia videos --dry-run` pour simuler). Baisse de plus de moitié refusée ; après un tri voulu : `python3 -m hub_ia videos --accepter-baisse`.
 - `make site` : génère `docs/` à partir de `donnees/` et `assets/` (`python3 -m hub_ia site --dry-run` pour simuler).
 - `make faits` : podcast, faits des 7 derniers jours. `python3 -m hub_ia voix <episode.json> <sortie.json>` prépare le texte pour la voix (`--dry-run` pour simuler).
 - `make brouillon` : aperçu privé avec les épisodes de podcast non validés, dans `prive/apercu/`, sur http://127.0.0.1:8771/.
