@@ -1,10 +1,55 @@
 [
  {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22",
+  "date": "2026-12-25",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.22",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.21",
+  "date": "2026-12-25",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.21",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.21",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20",
+  "date": "2026-12-25",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.20",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.20",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+  "date": "2026-12-25",
+  "type": "outil",
+  "editeur": "Ollama",
+  "titre": "Ollama v0.40.26",
+  "lien": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.19",
+  "date": "2026-12-24",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.19",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.19",
+  "mineure": true
+ },
+ {
   "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.18",
   "date": "2026-12-24",
   "type": "outil",
   "editeur": "OpenAI",
-  "titre": "Codex rust-v0.181.0-alpha.18",
+  "titre": "Codex 0.181.0-alpha.18",
   "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.18",
   "mineure": true
  },
@@ -49,7 +94,7 @@
   "date": "2026-12-24",
   "type": "outil",
   "editeur": "Ollama",
-  "titre": "Ollama v0.40.26",
+  "titre": "Ollama v0.40.26-rc1",
   "lien": "https://github.com/ollama/ollama/releases/tag/v0.40.26-rc1",
   "mineure": true
  },
