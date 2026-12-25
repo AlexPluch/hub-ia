@@ -2,6 +2,9 @@ name: Collecte
 
 # Classements, prix et nouveautés : publiés sans approbation, si rien d'autre n'a changé depuis la version en ligne.
 on:
+  # Heure universelle : 8 h 30 en hiver, 9 h 30 en été, parfois avec du retard. Sans « inputs », donc une vraie collecte.
+  schedule:
+    - cron: "30 7 * * *"
   workflow_dispatch:
     inputs:
       simulation:
