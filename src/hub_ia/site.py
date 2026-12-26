@@ -353,6 +353,24 @@ de leurs propriétaires ; ce site n'est lié à aucun d'eux.</p></details>
 """
 
 
+# Usages où l'on paie une image ou une vidéo : un prix par million de tokens y dit peu de chose.
+VISUELS = {"image", "retouche", "video"}
+COUT_VISUEL = ("Le coût d'une image ou d'une vidéo dépend souvent de sa taille ou de sa durée\u00a0: "
+               "il se compare mal à un prix par million de tokens.")
+
+
+def note_prix(c, prix):
+    """Sous le podium : l'unité des prix affichés, et pourquoi il en manque."""
+    connus = [bool(tarif(prix.get(m["prix_cle"]))) for m in c["modeles"][:3]]
+    phrases = ["Prix par million de tokens, entrée / sortie."] if any(connus) else []
+    if not all(connus):
+        phrases.append("«\u00a0Prix non connu\u00a0»\u00a0: notre source, models.dev, n'indique pas de prix officiel pour ce modèle, "
+                       "ou le nomme autrement. Aucun prix n'est deviné.")
+        if c["id"] in VISUELS:
+            phrases.append(COUT_VISUEL)
+    return " ".join(phrases)
+
+
 def podium(c, prix):
     egaux = {id(m) for m in ex_aequo(c) or []}
     marches = []
@@ -369,7 +387,7 @@ def podium(c, prix):
     eco = moins_cher(c, prix)
     conseil = (f'<p><strong>Le moins cher du top 10 :</strong> {escape(nom_affiche(eco, prix))}, {tarif(prix[eco["prix_cle"]])}.</p>'
                if eco and eco is not c["modeles"][0] else "")
-    return (f'<ol class="podium">{"".join(marches)}</ol><div class="pied-podium">{conseil}<p>Prix par million de tokens, entrée / sortie.</p>'
+    return (f'<ol class="podium">{"".join(marches)}</ol><div class="pied-podium">{conseil}<p>{note_prix(c, prix)}</p>'
             f'<p><a href="comparatifs.html#{c["id"]}">Voir le classement complet</a>. Source : {lien(c["lien"], c["source"])}, {date_fr(c["date"])}.</p></div>')
 
 
@@ -479,7 +497,7 @@ def tableau(c, prix):
     return bande("lilas", f"""<h2>{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"])}</h2>
 <p>{escape(c["note"])} <span class="source">{lien(c["lien"], c["source"])}, {
         "relevé" if c["source"] == "Arena" else "dernier modèle testé sorti le" if c["source"] == "Epoch AI" else ""} {
-        "du " if c["source"] == "Arena" else ""}{date_fr(c["date"])}</span></p>
+        "du " if c["source"] == "Arena" else ""}{date_fr(c["date"])}</span></p>{f"<p>{COUT_VISUEL}</p>" if c["id"] in VISUELS else ""}
 {nuage_prix(c, prix)}
 <table><thead><tr><th scope="col" class="n" aria-sort="ascending">{tri("Rang")}</th><th scope="col">Modèle</th>
 <th scope="col" class="n">{tri(unite)}</th><th scope="col" class="trace">{"Marge d'erreur" if marge else "Position"} <small>{echelle}</small></th>
@@ -497,7 +515,7 @@ def comparatifs(classements, prix):
 <label class="case"><input type="checkbox" name="ouvert"> Poids ouverts seulement</label>
 <output></output></form>
 <p class="legende">Les {LIGNES} premiers de chaque classement. Prix en dollars par million de tokens, en entrée / en sortie,
-trié sur la sortie. Un tiret signale une donnée inconnue. « Poids ouverts » : le modèle peut être téléchargé.
+trié sur la sortie. Un tiret : notre source, models.dev, n'a pas cette donnée, ou nomme le modèle autrement. Aucun prix n'est deviné. « Poids ouverts » : le modèle peut être téléchargé.
 « À égalité » : sa marge d'erreur recouvre celle du premier.</p></div></div>
 {"".join(tableau(c, prix) for c in classements)}"""
 

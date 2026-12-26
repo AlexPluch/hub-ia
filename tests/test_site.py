@@ -175,6 +175,21 @@ class Pages(unittest.TestCase):
         self.assertIn("Prix non connu", accueil, "un prix inconnu est dit, jamais deviné")
         self.assertNotIn('<li class="m3">', accueil, "deux modèles : pas de troisième marche")
 
+    def test_prix_manquant_explique(self):
+        """L'unité n'est citée que si un prix est affiché ; un prix absent est expliqué, avec un mot de plus pour les visuels."""
+        tarifs_connus = {"a": tarifs("a", 5, 20)}
+        c = lambda i, *cles: {"id": i, "modeles": [modele(n + 1, "M", 100 - n, cle) for n, cle in enumerate(cles)]}
+        self.assertEqual("Prix par million de tokens, entrée / sortie.", site.note_prix(c("maths", "a", "a", "a", None), tarifs_connus))
+        mixte = site.note_prix(c("maths", "a", None), tarifs_connus)
+        self.assertIn("par million de tokens, entrée", mixte)
+        self.assertIn("«\u00a0Prix non connu\u00a0»", mixte)
+        self.assertNotIn(site.COUT_VISUEL, mixte)
+        visuel = site.note_prix(c("image", None, None), tarifs_connus)
+        self.assertNotIn("entrée / sortie", visuel)
+        self.assertIn(site.COUT_VISUEL, visuel)
+        ids = {x["id"] for x in json.loads((RACINE / "config/sources.json").read_text())["arena"]}
+        self.assertLessEqual(site.VISUELS, ids)
+
     def test_robots_decoratifs_et_sans_script_en_ligne(self):
         for nom, html in site.construire(self.racine).items():
             if nom.endswith(".html"):
