@@ -8,6 +8,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `make collecter` : collecte et écriture dans `donnees/`. Code 1 si une source a échoué ; ses anciennes données sont conservées.
 - `make videos` : importe la playlist YouTube avec `yt-dlp`, en lecture seule (`python3 -m hub_ia videos --dry-run` pour simuler). Baisse de plus de moitié refusée ; après un tri voulu : `python3 -m hub_ia videos --accepter-baisse`.
 - `make site` : génère `docs/` à partir de `donnees/` et `assets/` (`python3 -m hub_ia site --dry-run` pour simuler).
+- `make partage` : redessine les images des liens partagés dans `assets/partage/` (Chrome et ffmpeg), seulement si un robot, un titre ou une couleur change.
 - `make faits` : podcast, faits des 7 derniers jours. `python3 -m hub_ia voix <episode.json> <sortie.json>` prépare le texte pour la voix (`--dry-run` pour simuler).
 - `make brouillon` : aperçu privé avec les épisodes de podcast non validés, dans `prive/apercu/`, sur http://127.0.0.1:8771/.
 - `make apercu` : site en local sur http://127.0.0.1:8770/.
@@ -19,7 +20,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `config/liens.json` : outils et liens validés par Alexandre. `config/resumes.json` : résumé de vidéo, points `[minute, texte]`, note « À savoir ». Jamais de transcription publiée.
 - `config/prononciation.json` : nom → écriture phonétique pour la voix. `donnees/tetes.json` : historique des premiers de classement.
 - `prive/` (hors Git) : `reglages.json` (playlist), `videos-a-classer.json` (nouveautés à valider), `videos-masquees.json` (exclues, avec la raison).
-- `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `podcast` (épisodes, flux RSS), `apercu` (serveur local), `graphiques` (calculs des graphiques), `site` (pages HTML et graphiques), `stockage` (écriture atomique), `cli`.
+- `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `podcast` (épisodes, flux RSS), `apercu` (serveur local), `partage` (images des liens partagés), `graphiques` (calculs des graphiques), `site` (pages HTML et graphiques), `stockage` (écriture atomique), `cli`.
 - `config/podcast.json` : adresse publique, titre et description du flux RSS. `episodes/` : épisodes validés, `AAAA-MM-JJ.json` et `.mp3`. Sans épisode, ni page Podcast ni flux.
 - `systemd/` : ancienne collecte quotidienne sur le PC, remplacée par `collecte.yml`. Ne pas activer les deux : les données se contrediraient. Elle écrit seulement dans `donnees/` : ni commit, ni push, ni site.
 - `.github/workflows/site.yml` : tests, contrôle que `docs/` est à jour, puis mise en ligne après approbation (`publier.yml`). `collecte.yml` (chaque jour à 7 h 30 UTC ; à la main, simulation par défaut) : collecte, commit et mise en ligne sans approbation, si seules les données ont changé (`DONNEES` dans `publication.py`). `git pull` avant de travailler : GitHub ajoute un commit de données par jour. Lancer `make site` avant chaque commit. `captures/` : images du README.

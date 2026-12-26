@@ -295,7 +295,19 @@ def records(classements, prix):
 
 # --- Pages -------------------------------------------------------------------
 
-def page(fichier, titre, description, corps, collecte, pages=PAGES):
+def apercu_partage(fichier, titre, description, adresse):
+    """Balises lues par Slack, WhatsApp ou LinkedIn. Elles demandent des adresses complètes. Images : partage.py."""
+    page = adresse + ("" if fichier == "index.html" else fichier)
+    proprietes = {"og:type": "website", "og:site_name": "Hub IA", "og:locale": "fr_FR", "og:title": titre,
+                  "og:description": description, "og:url": page,
+                  "og:image": f"{adresse}partage/{fichier.removesuffix('.html')}.png", "og:image:type": "image/png",
+                  "og:image:width": "1200", "og:image:height": "630", "og:image:alt": f"{titre}, avec les robots du site"}
+    return (f'<link rel="canonical" href="{escape(page)}">\n'
+            + "\n".join(f'<meta property="{p}" content="{escape(v)}">' for p, v in proprietes.items())
+            + '\n<meta name="twitter:card" content="summary_large_image">')
+
+
+def page(fichier, titre, description, corps, collecte, pages, adresse):
     menu = "".join(
         f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{t}</a>' for f, t in pages)
     flux = ('<link rel="alternate" type="application/rss+xml" title="Podcast Hub IA" href="podcast.xml">\n'
@@ -309,6 +321,7 @@ def page(fichier, titre, description, corps, collecte, pages=PAGES):
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <title>{escape(titre)}</title>
 <meta name="description" content="{escape(description)}">
+{apercu_partage(fichier, titre, description, adresse)}
 <link rel="icon" href="{ICONE}">
 <link rel="preload" href="polices/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -629,31 +642,34 @@ def construire(racine, brouillons=False):
     dossiers = [racine / "episodes"] + ([racine / "prive/podcast"] if brouillons else [])
     episodes = podcast.lire_episodes(*dossiers)
     pages = PAGES + [PAGE_PODCAST] if episodes else PAGES
+    reglages_podcast = stockage.lire(racine / "config/podcast.json", None)
+    adresse = reglages_podcast["adresse"]
     supplement = {
         "podcast.html": page("podcast.html", "Podcast | Hub IA", "L'actualité de l'IA en quelques minutes, chaque semaine.",
-                             page_podcast(episodes), collecte, pages),
-        "podcast.xml": podcast.flux_rss(episodes, stockage.lire(racine / "config/podcast.json", None)),
+                             page_podcast(episodes), collecte, pages, adresse),
+        "podcast.xml": podcast.flux_rss(episodes, reglages_podcast),
         **{f"podcast/{e['date']}.mp3": e["son"].read_bytes() for e in episodes},
     } if episodes else {}
     return {
         "index.html": page("index.html", "Hub IA : quel modèle pour quel usage",
                            "Les meilleurs modèles d'IA par usage, leurs prix et les dernières sorties.",
                            accueil(classements, prix, frise, etat, sum(not v["retrait"] for v in videos), len(liens),
-                                   episodes[0] if episodes else None), collecte, pages),
+                                   episodes[0] if episodes else None), collecte, pages, adresse),
         "comparatifs.html": page("comparatifs.html", "Comparatifs des modèles | Hub IA",
                                  "Classements des modèles d'IA par usage, avec score, marge d'erreur, prix et contexte.",
-                                 comparatifs(classements, prix), collecte, pages),
+                                 comparatifs(classements, prix), collecte, pages, adresse),
         "nouveautes.html": page("nouveautes.html", "Nouveautés de l'IA | Hub IA",
                                 "Les sorties de modèles et d'outils d'IA, filtrables par éditeur et par type.",
-                                nouveautes(frise, prix, collecte, classements), collecte, pages),
+                                nouveautes(frise, prix, collecte, classements), collecte, pages, adresse),
         "bibliotheque.html": page("bibliotheque.html", "Bibliothèque | Hub IA",
                                   "Une sélection de vidéos et d'outils sur l'IA, classées par sujet et par fraîcheur.",
-                                  bibliotheque(videos, rubriques, liens, resumes, collecte), collecte, pages),
+                                  bibliotheque(videos, rubriques, liens, resumes, collecte), collecte, pages, adresse),
         "style.css": (racine / "assets/style.css").read_text(encoding="utf-8"),
         "hub.js": (racine / "assets/hub.js").read_text(encoding="utf-8"),
         "icones.svg": (racine / "assets/icones.svg").read_text(encoding="utf-8"),
         **{f"{dossier}/{f.name}": f.read_bytes()
-           for dossier in ("images", "polices", "licences") for f in sorted((racine / "assets" / dossier).iterdir())},
+           for dossier in ("images", "partage", "polices", "licences") for f in sorted((racine / "assets" / dossier).iterdir())
+           if episodes or f.name != "podcast.png"},
         **supplement,
         ".nojekyll": "",
     }

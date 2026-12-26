@@ -2,6 +2,7 @@
 import json
 import re
 import shutil
+import struct
 import tempfile
 import unittest
 from pathlib import Path
@@ -117,6 +118,21 @@ class Pages(unittest.TestCase):
         for nom in site.IMAGES:
             self.assertIn(f"images/{nom}.webp", pages)
         self.assertEqual(3, sum(nom.startswith("licences/") for nom in pages))
+
+    def test_apercu_des_liens_partages(self):
+        """Chaque page annonce sa propre image, à une adresse complète, et cette image est publiée à la bonne taille."""
+        (self.racine / "episodes").mkdir()
+        (self.racine / "episodes/2026-12-23.json").write_text(json.dumps(
+            {"date": "2026-12-23", "titre": "T", "resume": "R", "paragraphes": ["P"], "sources": []}))
+        (self.racine / "episodes/2026-12-23.mp3").write_bytes(b"son")
+        pages = site.construire(self.racine)
+        for nom in site.COULEURS:
+            base, fichier = re.search(r'property="og:image" content="(https://.+/)(partage/[^"]+)"', pages[nom]).groups()
+            self.assertEqual(fichier, f"partage/{nom.removesuffix('.html')}.png")
+            self.assertIn(f'href="{base}{"" if nom == "index.html" else nom}"', pages[nom])
+            self.assertEqual(pages[fichier][:4], b"\x89PNG")
+            self.assertEqual(struct.unpack(">II", pages[fichier][16:24]), (1200, 630))
+            self.assertLess(len(pages[fichier]), 300_000)  # au-delà, WhatsApp peut ignorer l'image
 
     def test_podcast_non_valide_reste_prive(self):
         prive = self.racine / "prive/podcast"

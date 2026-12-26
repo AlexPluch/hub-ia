@@ -1,4 +1,4 @@
-.PHONY: test simuler collecter videos site apercu brouillon faits
+.PHONY: test simuler collecter videos site partage apercu brouillon faits
 export PYTHONPATH := src
 
 test:        ## Tests hors ligne
@@ -15,6 +15,9 @@ videos:      ## Importe la playlist YouTube (lecture seule)
 
 site:        ## Génère les pages dans docs/
 	python3 -m hub_ia site
+
+partage:     ## Dessine les images des liens partagés (assets/partage/)
+	python3 -m hub_ia partage
 
 faits:       ## Podcast : faits des 7 derniers jours
 	python3 -m hub_ia faits
