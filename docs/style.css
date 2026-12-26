@@ -113,7 +113,7 @@ h3 { margin: 0 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -.02em;
 .troupe .robot:nth-child(1):not(:only-child), .troupe .robot:nth-child(3) { flex-shrink: 1.12; }
 .banniere.jaune .troupe { padding-right: 14%; } /* le porte-voix dépasse du dessin, à droite */
 .reglages > .cadre { padding-block: 0 48px; }
-.graphique + .reglages > .cadre { padding-block: 40px; }
+.graphique + .reglages > .cadre, .depart + .reglages > .cadre { padding-block: 40px; }
 
 .bouton { display: inline-block; padding: 16px 28px; border-radius: 99px; background: var(--accent); color: var(--fond); font-weight: 800; font-size: 19px; text-decoration: none; }
 .bouton:hover { background: var(--texte); } .bouton:active { transform: scale(.97); }
@@ -163,6 +163,11 @@ h3 { margin: 0 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -.02em;
 .frise small { display: block; font-weight: 500; margin-top: 3px; }
 .frise a { overflow-wrap: anywhere; }
 .frise.longue > li { grid-template-columns: 150px minmax(0, 1fr); }
+.depart h2 { font-size: clamp(40px, 4.8vw, 84px); }
+.frise.etapes { counter-reset: rang; }
+.frise.etapes > li { counter-increment: rang; grid-template-columns: 56px minmax(0, 1fr); padding-block: 20px; }
+.etapes > li::before { content: counter(rang); width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: var(--encre); font-size: 21px; line-height: 44px; font-weight: 900; text-align: center; }
+.etapes p { margin: 6px 0 4px; font-weight: 500; }
 details { margin-top: 6px; max-width: 75ch; font-size: 17px; font-weight: 500; line-height: 1.5; }
 summary { cursor: pointer; width: fit-content; padding: 4px 0; font-weight: 700; }
 .frise summary { background: var(--c); color: var(--encre); border-radius: 99px; padding: 5px 16px; font-size: 15px; margin-top: 6px; list-style: none; }
@@ -298,6 +303,7 @@ footer { font-size: 15px; } footer .cadre { padding-block: 48px 64px; } footer p
   .recit, .cote, .colonnes { grid-template-columns: minmax(0, 1fr); }
   .cote > h2 { position: static; font-size: clamp(40px, 13vw, 72px); }
   .frise > li, .frise.longue > li { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 18px; }
+  .frise.etapes > li { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; }
   .filtres input[type=search] { width: 100%; margin: 6px 0 0; } .filtres label:has([type=search]) { width: 100%; }
   .plan { height: 340px; margin-left: 46px; } .colonnes .plan { height: 280px; } .colonnes .gx i { font-size: 11px; letter-spacing: -.03em; }
   .numerote .cle { width: 26px; height: 26px; margin: 0 0 -13px -13px; font-size: 14px; line-height: 26px; }

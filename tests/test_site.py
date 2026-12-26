@@ -77,7 +77,8 @@ class Pages(unittest.TestCase):
         self.ecrire("videos.json", [{"id": "aaaaaaaaaaa", "titre": PIEGE, "chaine": PIEGE, "date": "2026-12-01",
                                      "minutes": 10, "ajout": "2026-12-23", "retrait": None}])
         (self.racine / "config/bibliotheque.json").write_text(json.dumps(
-            {"rubriques": [{"id": "code", "titre": "Code"}], "videos": {"aaaaaaaaaaa": "code"}}))
+            {"rubriques": [{"id": "code", "titre": "Code"}], "videos": {"aaaaaaaaaaa": "code"},
+             "depart": [{"id": "aaaaaaaaaaa", "phrase": "Pour débuter " + PIEGE}]}))
         (self.racine / "config/resumes.json").write_text(json.dumps(
             {"aaaaaaaaaaa": {"resume": PIEGE, "points": [[2, "Point clé " + PIEGE]], "attention": PIEGE}}))
         (self.racine / "config/liens.json").write_text(json.dumps(
@@ -106,6 +107,14 @@ class Pages(unittest.TestCase):
         texte = site.construire(self.racine)["bibliotheque.html"]
         self.assertIn("Point clé", texte)
         self.assertIn("watch?v=aaaaaaaaaaa&amp;t=120s", texte)
+
+    def test_par_ou_commencer(self):
+        """La sélection précède les filtres, et une vidéo retirée de la playlist en disparaît."""
+        texte = site.construire(self.racine)["bibliotheque.html"]
+        self.assertLess(texte.index("Pour débuter"), texte.index('id="filtre-biblio"'))
+        videos = json.loads((self.racine / "donnees/videos.json").read_text())
+        self.ecrire("videos.json", [{**videos[0], "retrait": "2026-12-20"}])
+        self.assertNotIn("Par où commencer", site.construire(self.racine)["bibliotheque.html"])
 
     def test_icones_images_et_licences_presentes(self):
         pages = site.construire(self.racine)
@@ -184,6 +193,11 @@ class Pages(unittest.TestCase):
         self.assertLessEqual(set(config["videos"].values()), rubriques)
         self.assertLessEqual({x["rubrique"] for x in lire("liens.json")}, rubriques)
         self.assertLessEqual(set(resumes), set(config["videos"]))
+        depart = [x["id"] for x in config["depart"]]
+        self.assertEqual(len(depart), len(set(depart)))
+        self.assertLessEqual(set(depart), set(resumes))
+        presentes = {v["id"] for v in json.loads((RACINE / "donnees/videos.json").read_text()) if not v["retrait"]}
+        self.assertLessEqual(set(depart), presentes, "vidéo de « Par où commencer » absente ou retirée de la playlist")
 
     def test_compteurs_sans_versions_mineures(self):
         """Le nombre annoncé à côté d'un filtre est celui des lignes affichées au chargement."""

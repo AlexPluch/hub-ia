@@ -551,6 +551,30 @@ def bloc_resume(identifiant, resume):
             f'<ul>{points}</ul>{attention}</details>')
 
 
+def fiche_video(v, etat, resume, phrase=""):
+    """Titre, chaîne, durée, étiquette de fraîcheur et résumé ; « phrase » : ce que la vidéo apporte à un débutant."""
+    duree = f", {v['minutes']}{FINE}min" if v["minutes"] else ""
+    etiquette = "" if etat == "à jour" else f' <span class="etiquette">{etat}</span>'
+    return (f'<div>{lien("https://www.youtube.com/watch?v=" + v["id"], v["titre"])}'
+            f'{f"<p>{escape(phrase)}</p>" if phrase else ""}'
+            f'<small>{escape(v["chaine"])}{duree}{etiquette}</small>{bloc_resume(v["id"], resume)}</div>')
+
+
+def par_ou_commencer(videos, config, resumes, jour):
+    """Sélection numérotée pour débuter. Une vidéo retirée de la playlist n'y paraît plus."""
+    connues = {v["id"]: v for v in videos if not v["retrait"]}
+    choix = [(connues[x["id"]], x["phrase"]) for x in config.get("depart", []) if x["id"] in connues]
+    if not choix:
+        return ""
+    minutes = sum(v["minutes"] or 0 for v, _ in choix)
+    total = f"{minutes // 60}{FINE}h{FINE}{minutes % 60:02}" if minutes >= 60 else f"{minutes}{FINE}min"
+    fiches = "".join(f'<li>{fiche_video(v, statut(v, config["videos"][v["id"]], jour), resumes.get(v["id"]), phrase)}</li>'
+                     for v, phrase in choix)
+    return bande("vert", f'<div class="cote"><div><h2>Par où commencer</h2>'
+                         f'<p>{len(choix)} vidéos à regarder dans l\'ordre, pour débuter. Durée totale : {total}.</p></div>'
+                         f'<ol class="frise etapes">{fiches}</ol></div>', "depart")
+
+
 def bibliotheque(videos, config, liens, resumes, jour):
     par_rubrique = {r["id"]: [] for r in config["rubriques"]}
     for v in videos:
@@ -562,14 +586,11 @@ def bibliotheque(videos, config, liens, resumes, jour):
             etat = statut(v, r["id"], jour)
             comptes[etat] += 1
             quand = f'<time datetime="{v["date"]}">{date_fr(v["date"])}</time>' if v["date"] else "<span>Date inconnue</span>"
-            duree = f"{v['minutes']}{FINE}min" if v["minutes"] else ""
             resume = resumes.get(v["id"])
             mots = " ".join([v["titre"], v["chaine"], *([resume["resume"], *(t for _, t in resume["points"])] if resume else [])])
             fiches.append(
                 f'<li data-statut="{etat}" data-nom="{escape(mots.lower())}">{quand}'
-                f'<div>{lien("https://www.youtube.com/watch?v=" + v["id"], v["titre"])}'
-                f'<small>{escape(v["chaine"])}{", " + duree if duree else ""}'
-                f'{"" if etat == "à jour" else f' <span class="etiquette">{etat}</span>'}</small>{bloc_resume(v["id"], resume)}</div></li>')
+                f'{fiche_video(v, etat, resume)}</li>')
         favoris = [
             f'<li data-statut="lien" data-nom="{escape((x["titre"] + " " + x["description"]).lower())}"><span>{icone("link")}Lien</span>'
             f'<div>{lien(x["url"], x["titre"])}<small>{escape(x["description"])}</small></div></li>'
@@ -585,6 +606,7 @@ def bibliotheque(videos, config, liens, resumes, jour):
                     f'{"" if s == "dépassé" else " checked"}> {NOMS_STATUTS.get(s, s.capitalize())} ({n})</label>'
                     for s, n in comptes.items() if n)
     return f"""{banniere("Bibliothèque", "Les vidéos, outils et liens que j'ai gardés sur l'IA, classés par sujet.", robot("blanc", "", "livre"), "vert")}
+{par_ou_commencer(videos, config, resumes, jour)}
 <div class="bande plein vert reglages"><div class="cadre"><form class="filtres" id="filtre-biblio" hidden>
 <label>Chercher <input type="search" name="nom" autocomplete="off"></label>
 <label>Sujet <select name="rubrique"><option value="">Tous</option>{"".join(options)}</select></label>

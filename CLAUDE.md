@@ -16,7 +16,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 ## Structure
 - `config/sources.json` : classements, éditeurs et flux suivis. Ajouter une source ici, pas dans le code.
 - `config/correspondances.json` : nom de modèle dans un classement → clé de `prix.json`, seulement quand le lien est certain.
-- `config/bibliotheque.json` : rubriques, et rubrique de chaque vidéo. Une vidéo sans rubrique n'est pas publiée.
+- `config/bibliotheque.json` : rubriques, et rubrique de chaque vidéo. Une vidéo sans rubrique n'est pas publiée. `depart` : sélection « Par où commencer », dans l'ordre, validée par Alexandre (résumé obligatoire).
 - `config/liens.json` : outils et liens validés par Alexandre. `config/resumes.json` : résumé de vidéo, points `[minute, texte]`, note « À savoir ». Jamais de transcription publiée.
 - `config/prononciation.json` : nom → écriture phonétique pour la voix. `donnees/tetes.json` : historique des premiers de classement.
 - `prive/` (hors Git) : `reglages.json` (playlist), `videos-a-classer.json` (nouveautés à valider), `videos-masquees.json` (exclues, avec la raison).

@@ -33,6 +33,28 @@
    "titre": "Métiers et société"
   }
  ],
+ "depart": [
+  {
+   "id": "dGqjg21qvp4",
+   "phrase": "Comprendre ce que fait une IA quand elle répond, et pourquoi elle invente parfois."
+  },
+  {
+   "id": "7fdkUbVvwmU",
+   "phrase": "Apprendre à s'en servir sans cesser de réfléchir."
+  },
+  {
+   "id": "_i12oRKm8pc",
+   "phrase": "Savoir ce qu'est un agent, et quand un simple script suffit."
+  },
+  {
+   "id": "FHG4fO4wxi4",
+   "phrase": "Voir, avec une histoire vraie, pourquoi il faut surveiller les agents."
+  },
+  {
+   "id": "_pW-kUBo7AU",
+   "phrase": "Passer à la pratique et créer un premier site."
+  }
+ ],
  "videos": {
   "T-chqLy9krI": "modeles",
   "SkpwzfR4A1E": "modeles",
