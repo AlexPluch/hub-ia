@@ -34,6 +34,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - Images : domaine public seulement, déclarées dans `IMAGES` (`site.py`) avec crédit et page d'origine. Icône ou logo : symbole de `assets/icones.svg`.
 - Tout texte externe passe par `escape()`, tout lien par `lien()` (https obligatoire).
 - Design : une seule couleur par page (`COULEURS`), pleine en haut puis par touches sur fond clair (`bande()`), robots (`robot()`) décoratifs, donc `aria-hidden`. Pas de script en ligne (CSP) : animation dans `hub.js`, rien ne bouge avec `prefers-reduced-motion`.
+- `404.html` : affichée à n'importe quelle profondeur, donc liens depuis la racine (`page_introuvable()`), jamais relatifs. L'aperçu local la sert aussi.
 - Graphiques : éléments HTML placés en %, sans bibliothèque. Toute valeur montrée au survol existe aussi en texte (liste ou tableau).
 - Vérifier une modification de page sur ordinateur et à 375 px de large, en clair et en sombre.
 

@@ -2,6 +2,7 @@
 import re
 from datetime import date, timedelta
 from html import escape
+from urllib.parse import urlsplit
 
 from . import graphiques, podcast, stockage
 
@@ -9,6 +10,13 @@ LIGNES, VISIBLES, JOURS = 30, 10, 90
 MOIS = ("janvier février mars avril mai juin juillet août septembre octobre novembre décembre").split()
 PAGES = [("index.html", "Accueil"), ("comparatifs.html", "Comparatifs"), ("nouveautes.html", "Nouveautés"),
          ("bibliotheque.html", "Bibliothèque")]
+DESCRIPTIONS = {
+    "index.html": "Le podium des meilleurs modèles, usage par usage.",
+    "comparatifs.html": "Les classements complets, avec les scores et les prix.",
+    "nouveautes.html": "Les dernières sorties de modèles et d'outils.",
+    "bibliotheque.html": "Des vidéos, des outils et des liens, classés par sujet.",
+    "podcast.html": "L'actualité de l'IA en quelques minutes, chaque semaine."}
+PAGE_ERREUR = "404.html"
 PAGE_PODCAST = ("podcast.html", "Podcast")  # au menu dès qu'il y a un épisode
 # Au-delà, une vidéo est « à revérifier ». Les outils changent vite, les fondamentaux non.
 FRAICHEUR = {"fondamentaux": 365, "societe": 365}
@@ -121,7 +129,8 @@ ACCESSOIRES = {
     "casque": '<path class="arc" d="M-138-350V-372A138 128 0 0 1 138-372V-350"/>'
               '<rect class="or" x="-166" y="-396" width="46" height="104" rx="22"/><rect class="or" x="120" y="-396" width="46" height="104" rx="22"/>',
     "livre": '<path class="or" d="M0-96C-30-122-84-124-124-112V-226C-84-238-30-236 0-210C30-236 84-238 124-226V-112C84-124 30-122 0-96ZM0-96V-210"/>',
-    "porte-voix": '<path class="or" d="M96-196 214-262V-104L96-160ZM96-196H62V-160H96Z"/>'}
+    "porte-voix": '<path class="or" d="M96-196 214-262V-104L96-160ZM96-196H62V-160H96Z"/>',
+    "question": '<text class="or" x="112" y="-468" text-anchor="middle" transform="rotate(14 112 -500)">?</text>'}
 
 
 def robot(teinte="blanc", ventre="", accessoire=""):
@@ -139,7 +148,7 @@ def robot(teinte="blanc", ventre="", accessoire=""):
             f'<g class="t">{dessin}</g>{antenne}<rect class="n" x="-128" y="-452" width="256" height="206" rx="48"/>'
             f'<g class="t yeux"><rect x="-61" y="-392" width="26" height="56" rx="13"/><rect x="35" y="-392" width="26" height="56" rx="13"/></g>'
             f'<g class="t amour"><path transform="translate(-48 -364) scale(3)" d="{COEUR}"/><path transform="translate(48 -364) scale(3)" d="{COEUR}"/></g>'
-            f'<path class="bouche" d="M-30-296Q0-276 30-296"/>{ACCESSOIRES.get(accessoire, "")}</g></svg>')
+            f'<path class="bouche" d="{"M-32-286Q-16-302 0-286T32-286" if accessoire == "question" else "M-30-296Q0-276 30-296"}"/>{ACCESSOIRES.get(accessoire, "")}</g></svg>')
 
 
 def banniere(titre, chapo, robots, couleur):
@@ -308,6 +317,9 @@ def apercu_partage(fichier, titre, description, adresse):
 
 
 def page(fichier, titre, description, corps, collecte, pages, adresse):
+    # La page d'erreur n'a pas d'adresse à elle : ni image de partage, ni moteurs de recherche.
+    entete = (apercu_partage(fichier, titre, description, adresse) if fichier != PAGE_ERREUR
+              else '<meta name="robots" content="noindex">')
     menu = "".join(
         f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{t}</a>' for f, t in pages)
     flux = ('<link rel="alternate" type="application/rss+xml" title="Podcast Hub IA" href="podcast.xml">\n'
@@ -321,7 +333,7 @@ def page(fichier, titre, description, corps, collecte, pages, adresse):
 <meta http-equiv="Content-Security-Policy" content="{CSP}">
 <title>{escape(titre)}</title>
 <meta name="description" content="{escape(description)}">
-{apercu_partage(fichier, titre, description, adresse)}
+{entete}
 <link rel="icon" href="{ICONE}">
 <link rel="preload" href="polices/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
@@ -329,7 +341,7 @@ def page(fichier, titre, description, corps, collecte, pages, adresse):
 </head>
 <body>
 <a class="evitement" href="#contenu">Aller au contenu</a>
-<header class="tete plein {COULEURS[fichier]}"><div class="cadre">
+<header class="tete plein {COULEURS.get(fichier, "corail")}"><div class="cadre">
 <a class="marque" href="index.html">Hub IA</a>
 <nav aria-label="Pages">{menu}</nav>
 </div></header>
@@ -351,6 +363,16 @@ de leurs propriétaires ; ce site n'est lié à aucun d'eux.</p></details>
 </body>
 </html>
 """
+
+
+def page_introuvable(collecte, pages, adresse):
+    """GitHub Pages l'affiche pour toute adresse inconnue, à n'importe quelle profondeur (/hub-ia/a/b) :
+    un lien relatif y casserait, donc tout part de la racine du site. La CSP interdit <base>."""
+    liste = "".join(f'<li><div><a href="{f}">{t}</a><small>{DESCRIPTIONS[f]}</small></div></li>' for f, t in pages)
+    corps = (banniere("Page introuvable", "L'adresse est fausse, ou la page a changé de place.", robot("blanc", "", "question"), "corail")
+             + bande("corail", f'<div class="cote"><h2>Où aller&nbsp;?</h2><ol class="frise seule">{liste}</ol></div>'))
+    html = page(PAGE_ERREUR, "Page introuvable | Hub IA", "Cette page n'existe pas.", corps, collecte, pages, adresse)
+    return re.sub(r'(href|src)="(?!https:|data:|#)', rf'\1="{urlsplit(adresse).path}', html)
 
 
 # Usages où l'on paie une image ou une vidéo : un prix par million de tokens y dit peu de chose.
@@ -704,6 +726,7 @@ def construire(racine, brouillons=False):
         "bibliotheque.html": page("bibliotheque.html", "Bibliothèque | Hub IA",
                                   "Une sélection de vidéos et d'outils sur l'IA, classées par sujet et par fraîcheur.",
                                   bibliotheque(videos, rubriques, liens, resumes, collecte), collecte, pages, adresse),
+        PAGE_ERREUR: page_introuvable(collecte, pages, adresse),
         "style.css": (racine / "assets/style.css").read_text(encoding="utf-8"),
         "hub.js": (racine / "assets/hub.js").read_text(encoding="utf-8"),
         "icones.svg": (racine / "assets/icones.svg").read_text(encoding="utf-8"),

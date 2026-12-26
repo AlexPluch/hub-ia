@@ -75,6 +75,7 @@ h3 { margin: 0 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -.02em;
 .robot text { font: 900 104px "Schibsted Grotesk", sans-serif; }
 .robot .bouche { fill: none; stroke: var(--t); stroke-width: 10; stroke-linecap: round; }
 .robot .or { fill: var(--jaune); stroke: var(--encre); stroke-width: 10; stroke-linejoin: round; }
+.robot text.or { font-size: 170px; font-weight: 900; paint-order: stroke; stroke-width: 22; }
 .robot .arc { fill: none; stroke: var(--encre); stroke-width: 22; }
 .robot .yeux { transform: translate(calc(var(--dx) * 1px), calc(var(--dy) * 1px)); transition: transform .12s linear; }
 .robot .amour { display: none; }
@@ -164,6 +165,7 @@ h3 { margin: 0 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -.02em;
 .frise a { overflow-wrap: anywhere; }
 .frise.longue > li { grid-template-columns: 150px minmax(0, 1fr); }
 .depart h2 { font-size: clamp(40px, 4.8vw, 84px); }
+.frise.seule > li { grid-template-columns: minmax(0, 1fr); font-size: 24px; }
 .frise.etapes { counter-reset: rang; }
 .frise.etapes > li { counter-increment: rang; grid-template-columns: 56px minmax(0, 1fr); padding-block: 20px; }
 .etapes > li::before { content: counter(rang); width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: var(--encre); font-size: 21px; line-height: 44px; font-weight: 900; text-align: center; }
@@ -283,7 +285,7 @@ footer { font-size: 15px; } footer .cadre { padding-block: 48px 64px; } footer p
   .tete .cadre { flex-direction: column; align-items: stretch; gap: 8px; padding-block: 14px 8px; }
   .tete nav { justify-content: space-between; gap: 0; margin-inline: -8px; }
   .tete nav a { padding: 8px 7px; font-size: 13.5px; letter-spacing: -.02em; }
-  .tete nav a[href="index.html"] { display: none; } /* « Hub IA » ramène déjà à l'accueil */
+  .tete nav a[href$="index.html"] { display: none; } /* « Hub IA » ramène déjà à l'accueil */
   .heros > .cadre { min-height: calc(92svh - 100px); padding-top: 16px; }
   .heros h1 { font-size: 20.5vw; } .banniere h1 { font-size: min(14.8vw, 90px); }
   .foule .robot:nth-child(n+5) { display: none; }

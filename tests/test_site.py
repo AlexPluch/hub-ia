@@ -143,6 +143,19 @@ class Pages(unittest.TestCase):
             self.assertEqual(struct.unpack(">II", pages[fichier][16:24]), (1200, 630))
             self.assertLess(len(pages[fichier]), 300_000)  # au-delà, WhatsApp peut ignorer l'image
 
+    def test_page_introuvable(self):
+        """Affichée à n'importe quelle profondeur : chaque lien part de la racine du site et mène à un fichier publié."""
+        pages = site.construire(self.racine)
+        liens = re.findall(r'(?:href|src)="([^"]*)"', pages["404.html"])
+        internes = [x for x in liens if not x.startswith(("https:", "data:", "#"))]
+        self.assertIn("/hub-ia/style.css", internes)
+        for x in internes:
+            self.assertTrue(x.startswith("/hub-ia/"), x)
+            self.assertIn(x.removeprefix("/hub-ia/").partition("#")[0], pages)
+        self.assertIn('content="noindex"', pages["404.html"])
+        self.assertNotIn("canonical", pages["404.html"])
+        self.assertLessEqual({f for f, _ in site.PAGES + [site.PAGE_PODCAST]}, set(site.DESCRIPTIONS))
+
     def test_podcast_non_valide_reste_prive(self):
         prive = self.racine / "prive/podcast"
         prive.mkdir(parents=True)

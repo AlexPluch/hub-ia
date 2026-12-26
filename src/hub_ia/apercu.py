@@ -1,5 +1,6 @@
 """Serveur d'aperçu local. Comme http.server, plus les requêtes partielles (Range) :
-sans elles, le navigateur ne peut pas avancer dans un fichier audio. GitHub Pages les gère déjà."""
+sans elles, le navigateur ne peut pas avancer dans un fichier audio. GitHub Pages les gère déjà.
+Comme lui aussi, une adresse inconnue affiche 404.html, dont les liens partent de /hub-ia/."""
 import io
 import re
 from functools import partial
@@ -17,6 +18,21 @@ def plage(entete, taille):
 
 
 class Serveur(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        return super().translate_path(path.removeprefix("/hub-ia"))
+
+    def send_error(self, code, message=None, explain=None):
+        page = Path(self.directory) / "404.html"
+        if code != 404 or not page.is_file():
+            return super().send_error(code, message, explain)
+        octets = page.read_bytes()
+        self.send_response(404)
+        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(octets)))
+        self.end_headers()
+        if self.command != "HEAD":
+            self.wfile.write(octets)
+
     def send_head(self):
         fichier = Path(self.translate_path(self.path))
         morceau = plage(self.headers.get("Range"), fichier.stat().st_size) if fichier.is_file() else None
