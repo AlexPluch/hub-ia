@@ -2,9 +2,9 @@ name: Collecte
 
 # Classements, prix et nouveautés : publiés sans approbation, si rien d'autre n'a changé depuis la version en ligne.
 on:
-  # Heure universelle : 8 h 30 en hiver, 9 h 30 en été, parfois avec du retard. Sans « inputs », donc une vraie collecte.
+  # Heure universelle : 5 h 17 en hiver, 6 h 17 en été. Tôt et à une minute creuse, car GitHub peut avoir des heures de retard. Sans « inputs », donc une vraie collecte.
   schedule:
-    - cron: "30 7 * * *"
+    - cron: "17 4 * * *"
   workflow_dispatch:
     inputs:
       simulation:
