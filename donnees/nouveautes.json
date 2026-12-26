@@ -1,5 +1,14 @@
 [
  {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
+  "date": "2026-12-26",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.23",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
+  "mineure": true
+ },
+ {
   "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.22",
   "date": "2026-12-25",
   "type": "outil",
