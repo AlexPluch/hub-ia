@@ -164,7 +164,8 @@ h3 { margin: 0 0 8px; font-size: 21px; font-weight: 800; letter-spacing: -.02em;
 .frise small { display: block; font-weight: 500; margin-top: 3px; }
 .frise a { overflow-wrap: anywhere; }
 .frise.longue > li { grid-template-columns: 150px minmax(0, 1fr); }
-.depart h2 { font-size: clamp(40px, 4.8vw, 84px); }
+.avis p { margin: 4px 0; max-width: 62ch; font-weight: 500; }
+.depart h2, .pour-vous h2 { font-size: clamp(40px, 4.8vw, 84px); }
 .frise.seule > li { grid-template-columns: minmax(0, 1fr); font-size: 24px; }
 .frise.etapes { counter-reset: rang; }
 .frise.etapes > li { counter-increment: rang; grid-template-columns: 56px minmax(0, 1fr); padding-block: 20px; }

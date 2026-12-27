@@ -1,0 +1,18 @@
+[
+ {"id": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/",
+  "pour": "À savoir si vous laissez une IA agir seule",
+  "phrase": "Une page web peut cacher des ordres qui la détournent. Google ajoute un contrôle avant les actions, dans Antigravity et Gemini. Aucune protection n'arrête tout : gardez la main sur les actions sensibles."},
+ {"id": "modèle:anthropic/claude-opus-5-6:2026-12-21",
+  "lien": "https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6",
+  "pour": "Utile si vous codez ou confiez de longues tâches",
+  "phrase": "Claude Opus 5.6 coûte le même prix que la version 5.5. Si vous l'appelez depuis un programme, testez avant de changer : du code écrit pour la 5.5 peut ne plus marcher."},
+ {"id": "https://openai.com/index/voyager",
+  "pour": "Rien à faire pour l'instant",
+  "phrase": "Voyager, le nouveau programme d'OpenAI, est réservé à un petit groupe d'entreprises et de laboratoires. GPT-Ada, que vous voyez dans nos classements, n'est donc pas ouvert à tous."},
+ {"id": "https://huggingface.co/blog/LiquidAI/lfm3-dflash2",
+  "pour": "Utile si vous faites tourner une IA chez vous",
+  "phrase": "LFM3, un petit modèle, répond 3 à 4,5 fois plus vite, d'après ses auteurs. Ils l'ont mesuré sur un ordinateur et un téléphone récents, haut de gamme : n'attendez pas ce gain sur un vieil appareil."},
+ {"id": "https://openai.com/index/introducing-gpt-live-1-2",
+  "pour": "À essayer si vous avez ChatGPT Plus ou Pro",
+  "phrase": "Sur téléphone, ChatGPT voit par la caméra pendant que vous lui parlez, par exemple pour monter un meuble. Il peut mal lire un petit texte. Avec un compte gratuit ou Go, seule la voix s'améliore."}
+]

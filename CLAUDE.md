@@ -18,6 +18,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `config/correspondances.json` : nom de modèle dans un classement → clé de `prix.json`, seulement quand le lien est certain.
 - `config/bibliotheque.json` : rubriques, et rubrique de chaque vidéo. Une vidéo sans rubrique n'est pas publiée. `depart` : sélection « Par où commencer », dans l'ordre, validée par Alexandre (résumé obligatoire).
 - `config/liens.json` : outils et liens validés par Alexandre. `config/resumes.json` : résumé de vidéo, points `[minute, texte]`, note « À savoir ». Jamais de transcription publiée.
+- `config/pour-vous.json` : « Ce que ça change pour vous » (Nouveautés). Par annonce : `id` de `nouveautes.json`, `pour`, `phrase`, `lien` facultatif. Écrit avec nos mots après lecture de la source, validé par Alexandre ; disparaît avec l'annonce.
 - `config/prononciation.json` : nom → écriture phonétique pour la voix. `donnees/tetes.json` : historique des premiers de classement.
 - `prive/` (hors Git) : `reglages.json` (playlist), `videos-a-classer.json` (nouveautés à valider), `videos-masquees.json` (exclues, avec la raison).
 - `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `podcast` (épisodes, flux RSS), `apercu` (serveur local), `partage` (images des liens partagés), `graphiques` (calculs des graphiques), `site` (pages HTML et graphiques), `stockage` (écriture atomique), `cli`.

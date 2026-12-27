@@ -83,6 +83,9 @@ class Pages(unittest.TestCase):
             {"aaaaaaaaaaa": {"resume": PIEGE, "points": [[2, "Point clé " + PIEGE]], "attention": PIEGE}}))
         (self.racine / "config/liens.json").write_text(json.dumps(
             [{"rubrique": "code", "titre": PIEGE, "url": "https://a.test", "description": PIEGE}]))
+        (self.racine / "config/pour-vous.json").write_text(json.dumps(
+            [{"id": "1", "pour": "Utile " + PIEGE, "phrase": "Ça change tout " + PIEGE},
+             {"id": "2", "pour": "Périmé", "phrase": "Phrase périmée"}]))
         self.etat = {"arena": {"dernier_succes": "2026-12-23T08:00:00+00:00", "erreur": None}}
         self.ecrire("etat.json", self.etat)
 
@@ -224,6 +227,9 @@ class Pages(unittest.TestCase):
         depart = [x["id"] for x in config["depart"]]
         self.assertEqual(len(depart), len(set(depart)))
         self.assertLessEqual(set(depart), set(resumes))
+        choix = [x["id"] for x in lire("pour-vous.json")]
+        self.assertEqual(len(choix), len(set(choix)))
+        self.assertLessEqual(set(choix), {e["id"] for e in json.loads((RACINE / "donnees/nouveautes.json").read_text())})
         presentes = {v["id"] for v in json.loads((RACINE / "donnees/videos.json").read_text()) if not v["retrait"]}
         self.assertLessEqual(set(depart), presentes, "vidéo de « Par où commencer » absente ou retirée de la playlist")
 
@@ -233,6 +239,13 @@ class Pages(unittest.TestCase):
         frise = [{**base, "id": "a", "titre": "O 1.0.0", "mineure": False},
                  {**base, "id": "b", "titre": "O 1.1.0-rc1", "mineure": True}]
         self.assertIn('Outils (<span class="nombre">1</span>)', site.nouveautes(frise, [], "2026-12-23"))
+
+    def test_ce_que_ca_change(self):
+        """Les phrases précèdent les filtres et disparaissent avec leur annonce ; sans phrase, pas de bloc."""
+        texte = site.construire(self.racine)["nouveautes.html"]
+        self.assertLess(texte.index("Ça change tout"), texte.index('id="filtre-frise"'))
+        self.assertNotIn("Phrase périmée", texte)
+        self.assertEqual(site.pour_vous([], [{"id": "1", "pour": "", "phrase": ""}]), "")
 
     def test_nouveautes_anciennes_masquees(self):
         self.assertNotIn("trop ancien", site.construire(self.racine)["nouveautes.html"])

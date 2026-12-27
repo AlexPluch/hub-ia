@@ -542,7 +542,20 @@ trié sur la sortie. Un tiret : notre source, models.dev, n'a pas cette donnée,
 {"".join(tableau(c, prix) for c in classements)}"""
 
 
-def nouveautes(frise, prix, jusqua, classements=()):
+def pour_vous(frise, choix):
+    """Ce qu'une annonce change pour le lecteur, en une phrase écrite et validée à la main. Hors des filtres."""
+    phrases = {x["id"]: x for x in choix}
+    lignes = "".join(
+        f'<li><time datetime="{e["date"]}">{date_fr(e["date"], annee=False)}</time><div>'
+        f'<strong>{escape(x["pour"])}</strong><p>{escape(x["phrase"])}</p>'
+        f'<small>{lien(x.get("lien", e["lien"]), e["titre"], "en")} '
+        f'<span class="editeur">{logo(e["editeur"])}{escape(e["editeur"])}</span></small></div></li>'
+        for e in frise if (x := phrases.get(e["id"])))
+    return bande("jaune", f'<div class="cote"><h2>Ce que ça change pour vous</h2>'
+                          f'<ol class="frise avis">{lignes}</ol></div>', "pour-vous") if lignes else ""
+
+
+def nouveautes(frise, prix, jusqua, classements=(), choix=()):
     limite = (date.fromisoformat(jusqua[:10]) - timedelta(days=JOURS)).isoformat()
     recentes = [e for e in frise if e["date"] >= limite]
     par_mois = {}
@@ -560,6 +573,7 @@ def nouveautes(frise, prix, jusqua, classements=()):
         for t, l in libelles.items() if t in presents)
     editeurs = "".join(f"<option>{escape(x)}</option>" for x in sorted({e["editeur"] for e in recentes}, key=str.lower))
     return f"""{banniere("Nouveautés", f"Modèles, outils, prix et annonces des {JOURS} derniers jours.", robot("blanc", "", "porte-voix"), "jaune")}
+{pour_vous(recentes, choix)}
 {records(classements, prix)}
 <div class="bande jaune reglages"><div class="cadre"><form class="filtres" id="filtre-frise" hidden>{cases}
 <label class="case"><input type="checkbox" name="mineure"> Versions mineures</label>
@@ -698,6 +712,7 @@ def construire(racine, brouillons=False):
     liens = stockage.lire(racine / "config/liens.json", [])
     resumes = stockage.lire(racine / "config/resumes.json", {})
     rubriques = stockage.lire(racine / "config/bibliotheque.json", {})
+    choix = stockage.lire(racine / "config/pour-vous.json", [])
     if not (classements and prix and frise):
         raise SystemExit("Données absentes : lancer d'abord « make collecter ».")
     collecte = max(s["dernier_succes"] for s in etat.values() if s["dernier_succes"])
@@ -722,7 +737,7 @@ def construire(racine, brouillons=False):
                                  comparatifs(classements, prix), collecte, pages, adresse),
         "nouveautes.html": page("nouveautes.html", "Nouveautés de l'IA | Hub IA",
                                 "Les sorties de modèles et d'outils d'IA, filtrables par éditeur et par type.",
-                                nouveautes(frise, prix, collecte, classements), collecte, pages, adresse),
+                                nouveautes(frise, prix, collecte, classements, choix), collecte, pages, adresse),
         "bibliotheque.html": page("bibliotheque.html", "Bibliothèque | Hub IA",
                                   "Une sélection de vidéos et d'outils sur l'IA, classées par sujet et par fraîcheur.",
                                   bibliotheque(videos, rubriques, liens, resumes, collecte), collecte, pages, adresse),
