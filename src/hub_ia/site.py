@@ -50,6 +50,11 @@ MARQUES = {
 MARQUES_COMPAREES = {"openai": "OpenAI", "anthropic": "Anthropic", "google": "Google", "meta": "Meta", "xai": "xAI",
                      "qwen": "Alibaba", "moonshot": "Moonshot", "deepseek": "DeepSeek", "zai": "Z.ai", "mistral": "Mistral"}
 USAGES_ACCUEIL = ("conversation", "francais", "code-web", "agents", "exactitude")
+# Questions de « Trouver mon IA » : classement → usage, en mots simples.
+USAGES_GUIDE = {
+    "francais": "Discuter en français", "redaction": "Écrire", "code-web": "Coder",
+    "agents": "Longue tâche", "recherche": "Chercher sur le web", "maths": "Calculer",
+    "vision": "Lire une image", "image": "Créer une image", "retouche": "Retoucher", "video": "Créer une vidéo"}
 RECORDS = ("maths-avancees", "exactitude")
 IMAGES = {  # fichier : (largeur, hauteur, description, crédit, page d'origine)
     "turc": (900, 911, "Gravure d'un automate joueur d'échecs, un homme caché dans son meuble", "Joseph Racknitz, le Turc mécanique, 1789",
@@ -413,6 +418,74 @@ def podium(c, prix):
             f'<p><a href="comparatifs.html#{c["id"]}">Voir le classement complet</a>. Source : {lien(c["lien"], c["source"])}, {date_fr(c["date"])}.</p></div>')
 
 
+def conseiller(c, prix, budget, libre):
+    """Conseils de « Trouver mon IA » : [(modèle, raison)], et le modèle en cours de retrait écarté alors qu'il était mieux classé.
+
+    « meilleur » : le mieux classé, et au plus deux autres que la marge d'erreur ne départage pas.
+    « eco » : le moins cher des 10 premiers dont le prix est connu.
+    """
+    retire = lambda m: (prix.get(m["prix_cle"]) or {}).get("statut") == "deprecated"
+    possibles = [m for m in c["modeles"] if ouvert(m, prix) or not libre]
+    restants = [m for m in possibles if not retire(m)]
+    if not restants:
+        return [], None
+    premier, genre = restants[0], " à poids ouverts" if libre else ""
+    ecarte = possibles[0] if possibles[0] is not premier else None
+    if budget == "eco":
+        premiers = [m for m in possibles[:10] if not retire(m)]
+        choix = moins_cher({"modeles": premiers}, prix)
+        if not choix:
+            return [], None
+        parmi = min(10, len(possibles))
+        raison = f"Le moins cher des {parmi} mieux classés{genre}, parmi les prix connus." if parmi > 1 else f"Le seul modèle{genre} de ce classement."
+        return [(choix, raison)], None
+    conseils, vus = [(premier, f"Le mieux classé{genre}{', hors modèles retirés' if ecarte else ''}.")], {premier["nom"].partition(" (")[0]}
+    for m in ex_aequo({"modeles": restants}) or []:
+        nom = m["nom"].partition(" (")[0]  # un même modèle paraît avec plusieurs réglages : « (High) », « (Max) »
+        if nom not in vus and len(conseils) < 3:
+            vus.add(nom)
+            conseils.append((m, "À égalité avec le premier conseil, vu la marge d'erreur."))
+    return conseils, ecarte
+
+
+def guide(classements, prix):
+    """« Trouver mon IA » : toutes les réponses sont calculées ici ; hub.js montre seulement celle qui correspond."""
+    connus = {c["id"]: c for c in classements}
+    usages = [(connus[i], libelle) for i, libelle in USAGES_GUIDE.items() if i in connus]
+    if not usages:
+        return ""
+    reponses = []
+    for c, _ in usages:
+        for budget in ("meilleur",) if c["id"] in VISUELS else ("meilleur", "eco"):
+            for libre in (False, True):
+                conseils, ecarte = conseiller(c, prix, budget, libre)
+                fiches = "".join(
+                    f'<li><strong>{logo(m.get("editeur"))}{escape(nom_affiche(m, prix))}</strong><p>{raison}</p>'
+                    f'<small>{m["rang"]}{"er" if m["rang"] == 1 else "e"} sur {len(c["modeles"])}. '
+                    f'{(tarif(prix.get(m["prix_cle"])) or "Prix non connu") + "." if c["id"] not in VISUELS else ""}</small></li>'
+                    for m, raison in conseils)
+                corps = f"<ol>{fiches}</ol>" if fiches else (
+                    "<p><strong>Pas de conseil possible.</strong> "
+                    + ("Aucun prix connu pour ces modèles." if budget == "eco" else "Aucun modèle de ce classement ne correspond.") + "</p>")
+                if ecarte:
+                    corps += f"<p>{escape(nom_affiche(ecarte, prix))} est mieux classé, mais son retrait est annoncé.</p>"
+                if libre and conseils:
+                    corps += "<p>Téléchargeable ne veut pas dire léger : beaucoup demandent une machine puissante. Lire aussi la licence.</p>"
+                reponses.append(f'<div class="conseil" data-choix="{c["id"]} {budget} {"libre" if libre else "tous"}" hidden>{corps}'
+                                f'<p><a href="comparatifs.html#{c["id"]}">Voir le classement complet</a>, du {date_fr(c["date"])}.</p></div>')
+    puce = lambda nom, valeur, texte, coche, plus="": (
+        f'<label class="puce"><input type="radio" name="{nom}" value="{valeur}"{" checked" if coche else ""}{plus}><span>{texte}</span></label>')
+    choix_usages = "".join(puce("usage", c["id"], icone(ICONES_USAGES.get(c["id"], "box")) + libelle, i == 0,
+                                " data-visuel" if c["id"] in VISUELS else "") for i, (c, libelle) in enumerate(usages))
+    return bande("corail", f'''<h2>Trouver mon IA</h2><div class="questions"><form>
+<fieldset><legend>Pour quoi faire ?</legend>{choix_usages}</fieldset>
+<fieldset class="budget"><legend>Quel budget ?</legend>{puce("budget", "meilleur", "Le meilleur", True)}{puce("budget", "eco", "Le moins cher parmi les bons", False)}</fieldset>
+<fieldset><legend>Une contrainte ?</legend>{puce("contrainte", "tous", "Aucune", True)}{puce("contrainte", "libre", "Un modèle téléchargeable", False)}</fieldset></form>
+<div class="reponse" aria-live="polite"><div class="tete-reponse"><h3>Notre conseil</h3>{robot("blanc")}</div>{"".join(reponses)}</div></div>
+<p class="legende">Prix pour les développeurs, en dollars par million de tokens, entrée / sortie. Un abonnement se paie autrement.
+Un classement ne remplace pas un essai sur votre propre travail.</p>''', "guide", " hidden")
+
+
 def podiums(classements, prix):
     menu = "".join(f'<a href="comparatifs.html#{c["id"]}" data-vue="{c["id"]}"{"" if i else " aria-current=true"}>'
                    f'{icone(ICONES_USAGES.get(c["id"], "box"))}{escape(c["titre"].partition(" (")[0])}</a>'
@@ -445,6 +518,7 @@ def accueil(classements, prix, frise, etat, nb_videos, nb_liens, episode=None):
     return f"""<div class="bande plein corail heros"><div class="cadre">{alerte}<div><h1>Quelle IA pour quoi faire&nbsp;?</h1>
 <p class="chapo">Les meilleurs modèles du moment, usage par usage. <a href="#podium">Voir le podium</a></p></div>
 <div class="foule">{foule}</div></div></div>
+{guide(classements, prix)}
 {podiums(classements, prix)}
 {score_et_prix(classements, prix)}
 {bande("nuit", f'<h2>Ils viennent d’arriver</h2><ol class="arrivees">{"".join(sorties)}</ol><p class="legende">Prix par million de tokens, entrée / sortie.</p><p><a class="bouton" href="nouveautes.html">Toutes les nouveautés</a></p>')}

@@ -93,6 +93,22 @@ if (robots.length && !calme) {
   }, { passive: true });
 }
 
+// « Trouver mon IA » : les réponses sont déjà dans la page, on montre celle qui correspond aux trois choix.
+const guide = document.querySelector(".guide");
+if (guide) {
+  guide.hidden = false;
+  const form = guide.querySelector("form");
+  const repondre = () => {
+    const visuel = "visuel" in form.querySelector("[name=usage]:checked").dataset; // pas de prix connus : pas de question de budget
+    form.querySelector(".budget").hidden = visuel;
+    const choix = `${form.usage.value} ${visuel ? "meilleur" : form.budget.value} ${form.contrainte.value}`;
+    guide.querySelectorAll(".conseil").forEach((c) => { c.hidden = c.dataset.choix !== choix; });
+  };
+  form.addEventListener("change", () => { repondre(); sauter(guide.querySelector(".robot")); });
+  form.addEventListener("submit", (e) => e.preventDefault());
+  repondre();
+}
+
 // Accueil : changer d'usage sans quitter la page.
 document.querySelectorAll(".sommaire a[data-vue]").forEach((lien) => {
   lien.addEventListener("click", (e) => {

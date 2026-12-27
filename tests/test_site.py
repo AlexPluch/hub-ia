@@ -56,6 +56,36 @@ class Derives(unittest.TestCase):
         self.assertEqual(site.moins_cher(self.c, self.prix)["nom"], "B")
         self.assertIsNone(site.moins_cher(self.c, {}))
 
+    def noms(self, budget, libre=False):
+        conseils, ecarte = site.conseiller(self.c, self.prix, budget, libre)
+        return [m["nom"] for m, _ in conseils], ecarte and ecarte["nom"]
+
+    def test_guide_meilleur_et_moins_cher(self):
+        self.assertEqual(self.noms("meilleur"), (["A", "B"], None), "B n'est pas départagé, C est trop loin")
+        self.assertEqual(self.noms("eco"), (["B"], None))
+        self.prix["b"]["prix_sortie"] = None
+        self.assertEqual(self.noms("eco"), (["A"], None), "un prix inconnu n'est jamais conseillé comme moins cher")
+
+    def test_guide_ecarte_un_modele_retire(self):
+        self.prix["a"]["statut"] = "deprecated"
+        self.assertEqual(self.noms("meilleur"), (["B"], "A"))
+
+    def test_guide_moins_cher_reste_dans_les_dix_premiers(self):
+        """Un modèle retiré ne fait pas entrer le onzième, même moins cher."""
+        self.c["modeles"] = [modele(i, f"M{i}", 100, "a" if i == 1 else "b" if i == 11 else "d") for i in range(1, 12)]
+        self.prix["a"]["statut"], self.prix["d"] = "deprecated", tarifs("d", 5, 30)
+        self.assertEqual(self.noms("eco"), (["M2"], None))
+
+    def test_guide_un_seul_reglage_par_modele(self):
+        self.c["modeles"][0]["nom"], self.c["modeles"][1]["nom"] = "A (Max)", "A (High)"
+        self.assertEqual(self.noms("meilleur"), (["A (Max)"], None))
+
+    def test_guide_modeles_telechargeables(self):
+        self.assertEqual(self.noms("meilleur", libre=True), ([], None))
+        self.c["modeles"][2]["licence"] = "MIT"
+        self.assertEqual(self.noms("meilleur", libre=True), (["C"], None))
+        self.assertEqual(self.noms("eco", libre=True), ([], None), "prix nul : inconnu")
+
 
 class Pages(unittest.TestCase):
     def setUp(self):
@@ -239,6 +269,14 @@ class Pages(unittest.TestCase):
         frise = [{**base, "id": "a", "titre": "O 1.0.0", "mineure": False},
                  {**base, "id": "b", "titre": "O 1.1.0-rc1", "mineure": True}]
         self.assertIn('Outils (<span class="nombre">1</span>)', site.nouveautes(frise, [], "2026-12-23"))
+
+    def test_guide_repond_a_chaque_choix(self):
+        """Une réponse, et une seule, par combinaison ; pas de budget pour les images et les vidéos."""
+        texte = site.construire(self.racine)["index.html"]
+        choix = re.findall(r'data-choix="([^"]+)"', texte)
+        self.assertEqual(len(choix), len(set(choix)))
+        self.assertEqual(set(choix), {f"{u} {b} {l}" for u in site.USAGES_GUIDE for l in ("tous", "libre")
+                                      for b in (("meilleur",) if u in site.VISUELS else ("meilleur", "eco"))})
 
     def test_ce_que_ca_change(self):
         """Les phrases précèdent les filtres et disparaissent avec leur annonce ; sans phrase, pas de bloc."""

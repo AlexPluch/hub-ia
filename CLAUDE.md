@@ -36,6 +36,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - Tout texte externe passe par `escape()`, tout lien par `lien()` (https obligatoire).
 - Design : une seule couleur par page (`COULEURS`), pleine en haut puis par touches sur fond clair (`bande()`), robots (`robot()`) décoratifs, donc `aria-hidden`. Pas de script en ligne (CSP) : animation dans `hub.js`, rien ne bouge avec `prefers-reduced-motion`.
 - `404.html` : affichée à n'importe quelle profondeur, donc liens depuis la racine (`page_introuvable()`), jamais relatifs. L'aperçu local la sert aussi.
+- « Trouver mon IA » (accueil) : règles dans `conseiller()`, réponses toutes calculées en Python, `hub.js` montre seulement la bonne. Usages dans `USAGES_GUIDE`. Jamais de modèle en cours de retrait ni de prix deviné.
 - Graphiques : éléments HTML placés en %, sans bibliothèque. Toute valeur montrée au survol existe aussi en texte (liste ou tableau).
 - Vérifier une modification de page sur ordinateur et à 375 px de large, en clair et en sombre.
 

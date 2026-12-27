@@ -184,6 +184,28 @@ details li { padding: 4px 0; } details li a { font-size: 15px; white-space: nowr
 .sommaire a:hover { background: var(--voile); }
 .sommaire a[aria-current] { background: var(--texte); color: var(--fond); }
 .reglages .sommaire { margin-top: 0; }
+
+/* « Trouver mon IA » : questions à gauche, réponse à droite */
+.questions { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 32px 5vw; align-items: start; margin-top: 40px; }
+.guide fieldset { border: 0; margin: 0 0 28px; padding: 0; min-width: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.guide legend { padding: 0; margin-bottom: 12px; font-size: 21px; font-weight: 800; letter-spacing: -.02em; }
+.puce { position: relative; cursor: pointer; }
+.puce input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.puce span { display: inline-flex; align-items: center; padding: 9px 18px; border: 2.5px solid var(--texte); border-radius: 99px; font-weight: 750; }
+.puce:hover span { background: var(--voile); }
+.puce input:checked + span { background: var(--texte); color: var(--fond); }
+.puce input:focus-visible + span { outline: 3px solid var(--texte); outline-offset: 3px; }
+.reponse { background: var(--c); color: var(--encre); border-radius: 28px; padding: 28px; }
+.tete-reponse { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 18px; }
+.tete-reponse h3 { margin: 0; } .reponse .robot { width: 120px; margin-top: -96px; }
+.reponse ol { list-style: none; margin: 0; padding: 0; }
+.reponse li { padding: 14px 0; border-top: 2px solid var(--encre); }
+.reponse li:first-child { border-top: 0; padding-top: 0; }
+.reponse strong { font-size: 21px; font-weight: 900; letter-spacing: -.02em; line-height: 1.15; }
+.reponse li:first-child strong { font-size: clamp(28px, 2.6vw, 44px); letter-spacing: -.035em; line-height: 1; }
+.reponse p { margin: 6px 0 0; } .reponse ol ~ p { margin-top: 14px; }
+.reponse small { color: inherit; font-weight: 700; }
+
 .filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; font-weight: 650; }
 .filtres input[type=search], .filtres select { font: inherit; color: var(--encre); background: #fff; border: 2.5px solid var(--encre); border-radius: 99px; padding: 11px 18px; margin-left: 8px; max-width: 100%; }
 .case { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; }
@@ -300,6 +322,9 @@ footer { font-size: 15px; } footer .cadre { padding-block: 48px 64px; } footer p
   .marche strong { font-size: 17px; } .podium { grid-template-columns: repeat(3, 1fr); }
   .m1 .marche { --h: 290px; } .m2 .marche { --h: 245px; } .m3 .marche { --h: 205px; }
   .sommaire { gap: 6px; } .sommaire a { padding: 7px 13px; font-size: 15px; border-width: 2px; }
+  .questions { grid-template-columns: minmax(0, 1fr); margin-top: 28px; }
+  .guide fieldset { gap: 6px; margin-bottom: 22px; } .puce span { padding: 7px 13px; font-size: 15px; border-width: 2px; }
+  .reponse { padding: 22px 18px; } .reponse .robot { width: 92px; margin-top: -52px; }
   .scene .sommaire { flex-wrap: nowrap; overflow-x: auto; margin-inline: -16px; padding: 4px 16px; scrollbar-width: none; } .scene .sommaire a { flex: none; }
   .arrivees li { flex-direction: column; align-items: flex-start; gap: 4px; } .arrivees span { text-align: left; font-size: 15px; }
   .portes { grid-auto-flow: row; } .porte { min-height: 0; padding-inline: 16px; }
