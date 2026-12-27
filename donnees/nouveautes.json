@@ -1,5 +1,59 @@
 [
  {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.29",
+  "date": "2026-12-27",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.29",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.29",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28",
+  "date": "2026-12-27",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.28",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.28",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27",
+  "date": "2026-12-27",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.27",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.27",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.26",
+  "date": "2026-12-27",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.26",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.26",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25",
+  "date": "2026-12-27",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.25",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.25",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.24",
+  "date": "2026-12-27",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.24",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.24",
+  "mineure": true
+ },
+ {
   "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
   "date": "2026-12-26",
   "type": "outil",
