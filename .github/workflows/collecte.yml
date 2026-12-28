@@ -5,6 +5,8 @@ on:
   # Heure universelle : 5 h 17 en hiver, 6 h 17 en été. Tôt et à une minute creuse, car GitHub peut avoir des heures de retard. Sans « inputs », donc une vraie collecte.
   schedule:
     - cron: "17 4 * * *"
+    # Secours, 14 h 17 en hiver, 15 h 17 en été : ne fait rien si la collecte du jour a déjà réussi.
+    - cron: "17 13 * * *"
   workflow_dispatch:
     inputs:
       simulation:
@@ -39,9 +41,42 @@ jobs:
         if: always()
         run: git diff --exit-code --stat
 
+  besoin:
+    name: Reste-t-il à collecter ?
+    if: ${{ !inputs.simulation && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      faire: ${{ steps.besoin.outputs.faire }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main # la dernière version, même si ce passage a attendu la fin de l'autre
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - id: besoin
+        name: Collecte du jour déjà réussie ?
+        env:
+          PYTHONPATH: src
+        run: |
+          deja=false
+          # Lancée à la main, la collecte a toujours lieu.
+          if [ "$GITHUB_EVENT_NAME" = schedule ]; then deja=$(python3 -m hub_ia deja-collecte); fi
+          if [ "$deja" = true ]; then
+            echo "Toutes les sources ont déjà réussi aujourd'hui : rien à faire."
+            echo "faire=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "faire=true" >> "$GITHUB_OUTPUT"
+          fi
+
   collecte:
     name: Collecte et enregistrement
-    if: ${{ !inputs.simulation && github.ref == 'refs/heads/main' }}
+    needs: besoin
+    if: needs.besoin.outputs.faire == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -54,6 +89,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: main
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0

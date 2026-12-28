@@ -56,6 +56,15 @@ class Publication(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 self.attente(reference) if reference else publication.changements(self.racine, "")
 
+    def test_deja_collecte(self):
+        """Le passage de secours ne s'arrête que si toutes les sources ont réussi le jour même."""
+        ok, hier = ({"dernier_succes": f"2026-12-{j}T11:12:06+00:00", "erreur": None} for j in (28, 27))
+        panne = {**ok, "erreur": "502"}
+        jamais = {"dernier_succes": None, "erreur": None}
+        self.assertTrue(publication.deja_collecte({"a": ok, "b": ok}, "2026-12-28"))
+        for etat in ({}, {"a": ok, "b": hier}, {"a": ok, "b": panne}, {"a": ok, "b": jamais}):
+            self.assertFalse(publication.deja_collecte(etat, "2026-12-28"), etat)
+
 
 if __name__ == "__main__":
     unittest.main()
