@@ -1,5 +1,41 @@
 [
  {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
+  "date": "2026-12-28",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.33",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+  "date": "2026-12-27",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.32",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31",
+  "date": "2026-12-27",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.31",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.31",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30",
+  "date": "2026-12-27",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.30",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.30",
+  "mineure": true
+ },
+ {
   "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.29",
   "date": "2026-12-27",
   "type": "outil",
@@ -52,6 +88,15 @@
   "titre": "Codex 0.181.0-alpha.24",
   "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.24",
   "mineure": true
+ },
+ {
+  "id": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+  "date": "2026-12-27",
+  "type": "annonce",
+  "editeur": "Google DeepMind",
+  "titre": "Dedicated cryptanalysis safeguards for Gemini",
+  "lien": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+  "mineure": false
  },
  {
   "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.23",
