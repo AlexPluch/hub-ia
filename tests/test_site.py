@@ -5,6 +5,7 @@ import shutil
 import struct
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 from hub_ia import site
@@ -175,6 +176,28 @@ class Pages(unittest.TestCase):
             self.assertEqual(pages[fichier][:4], b"\x89PNG")
             self.assertEqual(struct.unpack(">II", pages[fichier][16:24]), (1200, 630))
             self.assertLess(len(pages[fichier]), 300_000)  # au-delà, WhatsApp peut ignorer l'image
+
+    def test_flux_nouveautes(self):
+        def e(ident, **k):
+            return {"id": ident, "date": "2026-12-20", "type": "outil", "editeur": "Éditeur", "titre": ident,
+                    "lien": "https://a.test/?a=1&b=2", "mineure": False, **k}
+        frise = [e("outil"), e("Éditeur v2"), e("mineur", mineure=True), e("annonce tue", type="annonce"),
+                 e("annonce dite", type="annonce"), e("vieux", date="2026-11-01"), e(PIEGE),
+                 e("modele", type="modèle", modele="a")]
+        def flux(f):
+            return site.flux_nouveautes(f, {"a": tarifs("a", 1, 4)}, "2026-12-27T00:00:00", [{"id": "annonce dite", "phrase": "Ça change."}], "https://h.test/")
+        items = ET.fromstring(flux(frise)).findall("channel/item")
+        self.assertEqual([i.findtext("title") for i in items],
+                         ["Éditeur : outil", "Éditeur v2", "Éditeur : annonce dite", f"Éditeur : {PIEGE}", "Éditeur : modele"])
+        self.assertEqual([i.findtext("description") for i in items][2], "Ça change.")
+        self.assertIn("par million de tokens", items[-1].findtext("description"))
+        self.assertEqual(items[0].findtext("link"), "https://a.test/?a=1&b=2")
+        self.assertEqual(items[0].findtext("pubDate"), "Sun, 20 Dec 2026 06:00:00 +0000")
+        with self.assertRaises(ValueError):
+            flux([e("x", lien="javascript:alert(1)")])
+        pages = site.construire(self.racine)
+        ET.fromstring(pages["nouveautes.xml"])
+        self.assertIn('href="nouveautes.xml"', pages["index.html"])
 
     def test_page_introuvable(self):
         """Affichée à n'importe quelle profondeur : chaque lien part de la racine du site et mène à un fichier publié."""

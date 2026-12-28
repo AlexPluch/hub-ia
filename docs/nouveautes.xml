@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Hub IA : nouveautés</title>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html</link>
+<atom:link href="https://alexpluch.github.io/hub-ia/nouveautes.xml" rel="self" type="application/rss+xml"/>
+<language>fr</language>
+<description>Les sorties de modèles et d'outils d'IA, et ce que certaines annonces changent pour vous.</description>
+<item>
+<title>OpenAI : Codex 0.180.0</title>
+<link>https://github.com/openai/codex/releases/tag/rust-v0.180.0</link>
+<guid isPermaLink="false">https://github.com/openai/codex/releases/tag/rust-v0.180.0</guid>
+<category>outil</category>
+<pubDate>Wed, 23 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>ComfyUI v0.50.0</title>
+<link>https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0</link>
+<guid isPermaLink="false">https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0</guid>
+<category>outil</category>
+<pubDate>Wed, 23 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 4 changements dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-22</guid>
+<category>outil</category>
+<pubDate>Tue, 22 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>n8n@3.8.0</title>
+<link>https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.0</link>
+<guid isPermaLink="false">https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.0</guid>
+<category>outil</category>
+<pubDate>Tue, 22 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Google DeepMind : Bringing real-time security oversight to AI agents</title>
+<description>Une page web peut cacher des ordres qui la détournent. Google ajoute un contrôle avant les actions, dans Antigravity et Gemini. Aucune protection n&#x27;arrête tout : gardez la main sur les actions sensibles.</description>
+<link>https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/</link>
+<guid isPermaLink="false">https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/</guid>
+<category>annonce</category>
+<pubDate>Tue, 22 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 11 changements dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-21</guid>
+<category>outil</category>
+<pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Sonnet 5.6</title>
+<description>2 / 10 $ par million de tokens, contexte 1 M</description>
+<link>https://models.dev</link>
+<guid isPermaLink="false">modèle:anthropic/claude-sonnet-5-6:2026-12-21</guid>
+<category>modèle</category>
+<pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Opus 5.6</title>
+<description>Claude Opus 5.6 coûte le même prix que la version 5.5. Si vous l&#x27;appelez depuis un programme, testez avant de changer : du code écrit pour la 5.5 peut ne plus marcher.</description>
+<link>https://models.dev</link>
+<guid isPermaLink="false">modèle:anthropic/claude-opus-5-6:2026-12-21</guid>
+<category>modèle</category>
+<pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Introducing OpenAI Voyager</title>
+<description>Voyager, le nouveau programme d&#x27;OpenAI, est réservé à un petit groupe d&#x27;entreprises et de laboratoires. GPT-Ada, que vous voyez dans nos classements, n&#x27;est donc pas ouvert à tous.</description>
+<link>https://openai.com/index/voyager</link>
+<guid isPermaLink="false">https://openai.com/index/voyager</guid>
+<category>annonce</category>
+<pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Hugging Face : Up to 4.5x faster LFM3 on laptops and phones with DFlash2 drafters</title>
+<description>LFM3, un petit modèle, répond 3 à 4,5 fois plus vite, d&#x27;après ses auteurs. Ils l&#x27;ont mesuré sur un ordinateur et un téléphone récents, haut de gamme : n&#x27;attendez pas ce gain sur un vieil appareil.</description>
+<link>https://huggingface.co/blog/LiquidAI/lfm3-dflash2</link>
+<guid isPermaLink="false">https://huggingface.co/blog/LiquidAI/lfm3-dflash2</guid>
+<category>annonce</category>
+<pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 3 changements dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-18</guid>
+<category>outil</category>
+<pubDate>Fri, 18 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Google : Gemini Helium</title>
+<description>1,50 / 7,50 $ par million de tokens, contexte 1 M</description>
+<link>https://models.dev</link>
+<guid isPermaLink="false">modèle:google/gemini-helium:2026-12-18</guid>
+<category>modèle</category>
+<pubDate>Fri, 18 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>OpenAI : Introducing GPT-Live-1.2 with full-duplex video</title>
+<description>Sur téléphone, ChatGPT voit par la caméra pendant que vous lui parlez, par exemple pour monter un meuble. Il peut mal lire un petit texte. Avec un compte gratuit ou Go, seule la voix s&#x27;améliore.</description>
+<link>https://openai.com/index/introducing-gpt-live-1-2</link>
+<guid isPermaLink="false">https://openai.com/index/introducing-gpt-live-1-2</guid>
+<category>annonce</category>
+<pubDate>Fri, 18 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 1 changement dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-17</guid>
+<category>outil</category>
+<pubDate>Thu, 17 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Mistral AI : Mistral 5 Nano</title>
+<description>0,105 / 0,30 $ par million de tokens, contexte 1 M, poids ouverts</description>
+<link>https://models.dev</link>
+<guid isPermaLink="false">modèle:mistral/mistral-5-nano:2026-12-17</guid>
+<category>modèle</category>
+<pubDate>Thu, 17 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Mistral AI : Mistral 5 Flash</title>
+<description>0,21 / 0,60 $ par million de tokens, contexte 1 M, poids ouverts</description>
+<link>https://models.dev</link>
+<guid isPermaLink="false">modèle:mistral/mistral-5-flash:2026-12-17</guid>
+<category>modèle</category>
+<pubDate>Thu, 17 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 8 changements dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-16</guid>
+<category>outil</category>
+<pubDate>Wed, 16 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 5 changements dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-15</guid>
+<category>outil</category>
+<pubDate>Tue, 15 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Google : Gemini CLI Release v0.74.0</title>
+<link>https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0</link>
+<guid isPermaLink="false">https://github.com/google-gemini/gemini-cli/releases/tag/v0.74.0</guid>
+<category>outil</category>
+<pubDate>Tue, 15 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>ComfyUI v0.49.0</title>
+<link>https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0</link>
+<guid isPermaLink="false">https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.49.0</guid>
+<category>outil</category>
+<pubDate>Tue, 15 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 1 changement dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-14</guid>
+<category>outil</category>
+<pubDate>Mon, 14 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>DeepSeek V4.1 Flash 1214</title>
+<description>0,15 / 0,60 $ par million de tokens, contexte 1 M, poids ouverts</description>
+<link>https://models.dev</link>
+<guid isPermaLink="false">modèle:deepseek/deepseek-flash:2026-12-14</guid>
+<category>modèle</category>
+<pubDate>Mon, 14 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 1 changement dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-11</guid>
+<category>outil</category>
+<pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>OpenAI : GPT-6.3 Astra</title>
+<description>8 / 40 $ par million de tokens, contexte 1 M</description>
+<link>https://models.dev</link>
+<guid isPermaLink="false">modèle:openai/gpt-6.3-astra:2026-12-11</guid>
+<category>modèle</category>
+<pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 3 changements dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-10</guid>
+<category>outil</category>
+<pubDate>Thu, 10 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 10 changements dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-09</guid>
+<category>outil</category>
+<pubDate>Wed, 09 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>ComfyUI v0.48.0</title>
+<link>https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0</link>
+<guid isPermaLink="false">https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.48.0</guid>
+<category>outil</category>
+<pubDate>Wed, 09 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 3 changements dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-08</guid>
+<category>outil</category>
+<pubDate>Tue, 08 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Meta : Muse Ember 1.1</title>
+<description>0,07 / 0,35 $ par million de tokens, contexte 1 M</description>
+<link>https://models.dev</link>
+<guid isPermaLink="false">modèle:meta/muse-ember-1.1:2026-12-08</guid>
+<category>modèle</category>
+<pubDate>Tue, 08 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 1 changement dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-04</guid>
+<category>outil</category>
+<pubDate>Fri, 04 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Alibaba (Qwen) : Qwen4 35B-A3B</title>
+<description>0,06 / 0,36 $ par million de tokens, contexte 1 M, poids ouverts</description>
+<link>https://models.dev</link>
+<guid isPermaLink="false">modèle:alibaba/qwen4-35b-a3b:2026-12-04</guid>
+<category>modèle</category>
+<pubDate>Fri, 04 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 3 changements dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-03</guid>
+<category>outil</category>
+<pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>MiniMax-M4</title>
+<description>0,80 / 3,10 $ par million de tokens, contexte 1 M</description>
+<link>https://models.dev</link>
+<guid isPermaLink="false">modèle:minimax/MiniMax-M4:2026-12-03</guid>
+<category>modèle</category>
+<pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 1 changement dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-12-01</guid>
+<category>outil</category>
+<pubDate>Tue, 01 Dec 2026 06:00:00 +0000</pubDate>
+</item>
+<item>
+<title>Anthropic : Claude Platform : 6 changements dans l&#x27;API</title>
+<link>https://platform.claude.com/docs/en/release-notes/overview</link>
+<guid isPermaLink="false">notes-claude-2026-11-30</guid>
+<category>outil</category>
+<pubDate>Mon, 30 Nov 2026 06:00:00 +0000</pubDate>
+</item>
+</channel>
+</rss>

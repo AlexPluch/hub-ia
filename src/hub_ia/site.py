@@ -1,12 +1,14 @@
 """Génère le site statique (docs/) à partir des JSON de donnees/."""
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, time, timedelta, timezone
+from email.utils import format_datetime
 from html import escape
 from urllib.parse import urlsplit
 
 from . import graphiques, podcast, stockage
 
 LIGNES, VISIBLES, JOURS = 30, 10, 90
+JOURS_FLUX = 30
 MOIS = ("janvier février mars avril mai juin juillet août septembre octobre novembre décembre").split()
 PAGES = [("index.html", "Accueil"), ("comparatifs.html", "Comparatifs"), ("nouveautes.html", "Nouveautés"),
          ("bibliotheque.html", "Bibliothèque")]
@@ -327,8 +329,8 @@ def page(fichier, titre, description, corps, collecte, pages, adresse):
               else '<meta name="robots" content="noindex">')
     menu = "".join(
         f'<a href="{f}"{" aria-current=page" if f == fichier else ""}>{t}</a>' for f, t in pages)
-    flux = ('<link rel="alternate" type="application/rss+xml" title="Podcast Hub IA" href="podcast.xml">\n'
-            if PAGE_PODCAST in pages else "")
+    abonnements = [("Nouveautés Hub IA", "nouveautes.xml")] + ([("Podcast Hub IA", "podcast.xml")] if PAGE_PODCAST in pages else [])
+    flux = "".join(f'<link rel="alternate" type="application/rss+xml" title="{t}" href="{f}">\n' for t, f in abonnements)
     credits = "".join(f"<li>{lien(url, credit)}</li>" for _, _, _, credit, url in IMAGES.values())
     return f"""<!doctype html>
 <html lang="fr">
@@ -532,14 +534,17 @@ def accueil(classements, prix, frise, etat, nb_videos, nb_liens, episode=None):
 puis essayer le modèle sur son propre travail.</p></div>{image("turc")}</div>''')}"""
 
 
+def details_modele(e, prix):
+    m = prix.get(e.get("modele")) if e["type"] == "modèle" else None
+    faits = [f"{tarif(m)} par million de tokens" if tarif(m) else None,
+             f"contexte {contexte(m)}" if contexte(m) else None,
+             "poids ouverts" if m and m["poids_ouverts"] else None]
+    return ", ".join(f for f in faits if f)
+
+
 def entree(e, prix):
-    details = ""
+    details = details_modele(e, prix)
     if e["type"] == "modèle":
-        m = prix.get(e.get("modele"))
-        faits = [f"{tarif(m)} par million de tokens" if tarif(m) else None,
-                 f"contexte {contexte(m)}" if contexte(m) else None,
-                 "poids ouverts" if m and m["poids_ouverts"] else None]
-        details = ", ".join(f for f in faits if f)
         titre = f"<strong>{escape(e['titre'])}</strong>"
     elif e["type"] == "annonce":
         titre = lien(e["lien"], e["titre"], "en")
@@ -652,8 +657,45 @@ def nouveautes(frise, prix, jusqua, classements=(), choix=()):
 <div class="bande jaune reglages"><div class="cadre"><form class="filtres" id="filtre-frise" hidden>{cases}
 <label class="case"><input type="checkbox" name="mineure"> Versions mineures</label>
 <label>Éditeur <select name="editeur"><option value="">Tous</option>{editeurs}</select></label>
-<output></output></form></div></div>
+<output></output></form>
+<p class="suivre">Pour être prévenu des sorties, copier l'adresse du <a href="nouveautes.xml">flux RSS</a> dans un lecteur comme Thunderbird.</p></div></div>
 {"".join(blocs)}"""
+
+
+def flux_nouveautes(frise, prix, jusqua, choix, base):
+    """Flux RSS de ce que la page montre d'emblée : ni versions mineures, ni annonces d'éditeurs,
+    sauf celles expliquées dans « Ce que ça change pour vous »."""
+    limite = (date.fromisoformat(jusqua[:10]) - timedelta(days=JOURS_FLUX)).isoformat()
+    phrases = {x["id"]: x["phrase"] for x in choix}
+    elements = []
+    for e in frise:
+        if e["date"] < limite or e["mineure"] or (e["type"] == "annonce" and e["id"] not in phrases):
+            continue
+        if not e["lien"].startswith("https://"):
+            raise ValueError(f"lien refusé : {e['lien']}")
+        # Le titre porte l'éditeur, sauf s'il le contient déjà (« ComfyUI v0.50.0 »).
+        titre = e["titre"] if e["editeur"].lower() in e["titre"].lower() else f"{e['editeur']} : {e['titre']}"
+        texte = phrases.get(e["id"]) or details_modele(e, prix)
+        publie = datetime.combine(date.fromisoformat(e["date"]), time(6), timezone.utc)
+        elements.append(f"""<item>
+<title>{escape(titre)}</title>
+{f"<description>{escape(texte)}</description>{chr(10)}" if texte else ""}<link>{escape(e["lien"])}</link>
+<guid isPermaLink="false">{escape(e["id"])}</guid>
+<category>{escape(e["type"])}</category>
+<pubDate>{format_datetime(publie)}</pubDate>
+</item>
+""")
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Hub IA : nouveautés</title>
+<link>{escape(base)}nouveautes.html</link>
+<atom:link href="{escape(base)}nouveautes.xml" rel="self" type="application/rss+xml"/>
+<language>fr</language>
+<description>Les sorties de modèles et d'outils d'IA, et ce que certaines annonces changent pour vous.</description>
+{"".join(elements)}</channel>
+</rss>
+"""
 
 
 NOMS_STATUTS = {"lien": "Outils et liens"}
@@ -815,6 +857,7 @@ def construire(racine, brouillons=False):
         "bibliotheque.html": page("bibliotheque.html", "Bibliothèque | Hub IA",
                                   "Une sélection de vidéos et d'outils sur l'IA, classées par sujet et par fraîcheur.",
                                   bibliotheque(videos, rubriques, liens, resumes, collecte), collecte, pages, adresse),
+        "nouveautes.xml": flux_nouveautes(frise, prix, collecte, choix, adresse),
         PAGE_ERREUR: page_introuvable(collecte, pages, adresse),
         "style.css": (racine / "assets/style.css").read_text(encoding="utf-8"),
         "hub.js": (racine / "assets/hub.js").read_text(encoding="utf-8"),

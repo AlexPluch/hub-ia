@@ -211,6 +211,7 @@ details li { padding: 4px 0; } details li a { font-size: 15px; white-space: nowr
 .case { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; }
 .case input { width: 22px; height: 22px; margin: 0; accent-color: var(--encre); }
 .filtres output { font-size: 15px; }
+.suivre { margin: 20px 0 0; font-size: 15px; }
 
 /* Tableaux */
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
