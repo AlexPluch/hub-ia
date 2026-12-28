@@ -5,7 +5,7 @@ from email.utils import format_datetime
 from html import escape
 from urllib.parse import urlsplit
 
-from . import graphiques, podcast, stockage
+from . import graphiques, mesures, podcast, stockage
 
 LIGNES, VISIBLES, JOURS = 30, 10, 90
 JOURS_FLUX = 30
@@ -17,8 +17,11 @@ DESCRIPTIONS = {
     "comparatifs.html": "Les classements complets, avec les scores et les prix.",
     "nouveautes.html": "Les dernières sorties de modèles et d'outils.",
     "bibliotheque.html": "Des vidéos, des outils et des liens, classés par sujet.",
+    "pc.html": "Des modèles gratuits, essayés sur un ordinateur portable.",
     "podcast.html": "L'actualité de l'IA en quelques minutes, chaque semaine."}
 PAGE_ERREUR = "404.html"
+PAGE_PC = ("pc.html", "Sur PC")  # au menu dès qu'il y a des mesures
+LECTURE = 4  # mots lus par seconde, en silence : ordre de grandeur
 PAGE_PODCAST = ("podcast.html", "Podcast")  # au menu dès qu'il y a un épisode
 # Au-delà, une vidéo est « à revérifier ». Les outils changent vite, les fondamentaux non.
 FRAICHEUR = {"fondamentaux": 365, "societe": 365}
@@ -32,8 +35,8 @@ ICONE = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
          "%3Crect x='9.3' y='6.4' width='1.7' height='3.6' rx='.85' fill='%23fff'/%3E%3C/svg%3E")
 # Une couleur par page : pleine en haut, par touches ensuite.
 COULEURS = {"index.html": "corail", "comparatifs.html": "lilas", "nouveautes.html": "jaune",
-            "bibliotheque.html": "vert", "podcast.html": "rose"}
-TEINTES = {"blanc": "#fff", "jaune": "#ffd45c", "vert": "#8fd9a8", "lilas": "#b3bcff", "rose": "#ff9ec4", "corail": "#ff7a52"}
+            "bibliotheque.html": "vert", "podcast.html": "rose", "pc.html": "ciel"}
+TEINTES = {"blanc": "#fff", "jaune": "#ffd45c", "vert": "#8fd9a8", "lilas": "#b3bcff", "rose": "#ff9ec4", "corail": "#ff7a52", "ciel": "#8ed4f5"}
 ICONES_USAGES = {
     "conversation": "message-circle", "francais": "languages", "redaction": "pen-line", "maths": "sigma",
     "code-web": "code", "agents": "bot", "vision": "scan-eye", "recherche": "globe", "image": "image",
@@ -44,7 +47,7 @@ ICONES_RUBRIQUES = {
     "automatisation": "workflow", "fondamentaux": "graduation-cap", "societe": "users"}
 # Début ou partie du nom d'éditeur → logo de assets/icones.svg. Sans correspondance, pas de logo.
 MARQUES = {
-    "hugging": "huggingface", "openai": "openai", "anthropic": "anthropic", "google": "google", "mistral": "mistral",
+    "hugging": "huggingface", "openai": "openai", "anthropic": "anthropic", "google": "google", "mistral": "mistral", "ministral": "mistral",
     "meta": "meta", "alibaba": "qwen", "qwen": "qwen", "z.ai": "zai", "zai": "zai", "xai": "xai", "minimax": "minimax",
     "moonshot": "moonshot", "xiaomi": "xiaomimimo", "deepseek": "deepseek", "cohere": "cohere", "ollama": "ollama",
     "comfyui": "comfyui", "n8n": "n8n"}
@@ -821,6 +824,54 @@ def page_podcast(episodes):
 <p>Cette voix est clonée à partir de la mienne, sur mon ordinateur. Le texte est préparé avec une IA, puis je le relis.</p></aside></div>''')}"""
 
 
+def page_pc(donnees):
+    """Modèles locaux mesurés sur un vrai PC (mesures.py). Tout vient du fichier de mesures : rien n'est estimé."""
+    machine, modeles = donnees["machine"], sorted(donnees["modeles"], key=lambda m: -m["mots_par_seconde"])
+    epreuves = {e["id"]: e for e in mesures.EPREUVES}
+    notees = sum("attendu" in e for e in mesures.EPREUVES)
+    go = lambda octets: f"{nombre(octets / 1e9, 1)}{FINE}Go"
+    fiches, blocs = [], []
+    for m in modeles:
+        justes = sum(bool(e["reussie"]) for e in m["epreuves"])
+        bas, haut = m.get("bornes", [m["mots_par_seconde"]] * 2)
+        rythme = ("plus vite qu'on ne lit" if bas > LECTURE else "moins vite qu'on ne lit" if haut < LECTURE
+                  else "à peu près le rythme de lecture")
+        ecart = f"de {nombre(bas, 1)} à {nombre(haut, 1)} selon les passages, " if bas != haut else ""
+        lignes = (("Vitesse", f'{nombre(m["mots_par_seconde"], 1)} mots par seconde <small>{ecart}{rythme}</small>'),
+                  ("Mémoire utilisée", go(m["memoire"])), ("À télécharger", go(m["disque"])),
+                  ("Réponses exactes", f"{justes} sur {notees}"))
+        fiches.append(f'<li><strong>{logo(m["modele"])}{escape(m["modele"])}</strong><dl>'
+                      + "".join(f"<div><dt>{t}</dt><dd>{v}</dd></div>" for t, v in lignes) + "</dl></li>")
+        reponses = ""
+        for e in m["epreuves"]:
+            verdict = {None: "", True: "exact, ", False: "raté, "}[e["reussie"]]
+            temps = nombre(e["secondes"], 0 if e["secondes"] >= 10 else 1)
+            reponses += (f'<li><div>{escape(epreuves[e["id"]]["titre"])} <span class="editeur">{verdict}{temps}{FINE}s</span>'
+                         f'<details><summary>Lire la réponse</summary><p class="consigne"><b>Consigne</b>{escape(epreuves[e["id"]]["invite"])}</p>'
+                         f'<p class="brut"><b>Réponse</b>{escape(e["reponse"])}</p></details></div></li>')
+        blocs.append(bande("ciel", f'<div class="cote"><h2>{escape(m["modele"])}</h2><ol class="frise seule">{reponses}</ol></div>'))
+    processeur = re.sub(r"\(R\)|\(TM\)|\d+th Gen ", "", machine["processeur"])
+    dernier = date_fr(max(m["date"] for m in modeles))
+    resultats = f"""<h2>Les mesures</h2><ul class="fiches">{"".join(fiches)}</ul>
+<p class="legende">On lit environ {LECTURE} mots par seconde : au-dessus, on n'attend pas la suite du texte.
+Trois épreuves ont une seule bonne réponse. C'est trop peu pour classer des modèles, assez pour repérer ceux qui se trompent sur des choses simples.</p>"""
+    methode = f"""<div class="cote"><h2>Comment c'est mesuré</h2><div class="methode">
+<p>L'ordinateur : un portable avec un processeur {escape(processeur)}, {nombre(machine["memoire"] / 2**30)}{FINE}Go de mémoire
+et pas de carte graphique dédiée. Il est réglé pour rester silencieux, donc bridé, et d'autres programmes sont ouverts.
+Un PC réglé pour la vitesse ira plus vite.</p>
+<p>Chaque modèle passe les mêmes épreuves {modeles[0]["passages"]} fois, avec Ollama {escape(machine["ollama"])}. La vitesse est la valeur
+du milieu, relevée sur les deux textes longs. Un passage est refait si d'autres programmes
+ont trop travaillé pendant ce temps, et la mesure est jetée si les passages diffèrent de plus d'un quart.
+Une réponse n'est comptée exacte que si elle l'est à chaque fois. Les modèles répondent directement, sans le mode « réflexion » que certains
+proposent : plus lent, il aide souvent pour les calculs. Dernière mesure : {dernier}.</p>
+<p>Pour essayer chez vous, installez {lien("https://ollama.com", "Ollama")}, puis tapez
+<code>ollama run {escape(modeles[0]["modele"])}</code> dans un terminal.</p></div></div>"""
+    chapo = ("Des modèles gratuits, essayés sur un portable sans carte graphique dédiée. "
+             "Une fois téléchargés, ils marchent sans Internet.")
+    return (banniere("L'IA sur un PC ordinaire", chapo, robot("blanc", "", "casque"), "ciel")
+            + bande("ciel", resultats) + "".join(blocs) + bande("ciel", methode))
+
+
 # --- Génération --------------------------------------------------------------
 
 def construire(racine, brouillons=False):
@@ -843,6 +894,10 @@ def construire(racine, brouillons=False):
     dossiers = [racine / "episodes"] + ([racine / "prive/podcast"] if brouillons else [])
     episodes = podcast.lire_episodes(*dossiers)
     pages = PAGES + [PAGE_PODCAST] if episodes else PAGES
+    # Page à l'essai : ses mesures sont dans prive/, donc elle n'existe que dans l'aperçu privé.
+    essais = stockage.lire(racine / "prive/mesures.json", None) if brouillons else None
+    if essais:
+        pages = pages[:3] + [PAGE_PC] + pages[3:]
     reglages_podcast = stockage.lire(racine / "config/podcast.json", None)
     adresse = reglages_podcast["adresse"]
     supplement = {
@@ -851,6 +906,10 @@ def construire(racine, brouillons=False):
         "podcast.xml": podcast.flux_rss(episodes, reglages_podcast),
         **{f"podcast/{e['date']}.mp3": e["son"].read_bytes() for e in episodes},
     } if episodes else {}
+    if essais:
+        supplement["pc.html"] = page("pc.html", "L'IA sur un PC ordinaire | Hub IA",
+                                     "Des modèles d'IA gratuits mesurés sur un ordinateur portable : vitesse, mémoire et réponses.",
+                                     page_pc(essais), collecte, pages, adresse)
     return {
         "index.html": page("index.html", "Hub IA : quel modèle pour quel usage",
                            "Les meilleurs modèles d'IA par usage, leurs prix et les dernières sorties.",

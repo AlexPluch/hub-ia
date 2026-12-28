@@ -10,6 +10,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `make site` : génère `docs/` à partir de `donnees/` et `assets/` (`python3 -m hub_ia site --dry-run` pour simuler).
 - `make partage` : redessine les images des liens partagés dans `assets/partage/` (Chrome et ffmpeg), seulement si un robot, un titre ou une couleur change.
 - `make faits` : podcast, faits des 7 derniers jours. `python3 -m hub_ia voix <episode.json> <sortie.json>` prépare le texte pour la voix (`--dry-run` pour simuler).
+- `python3 -m hub_ia mesurer <modèle>` : mesure un modèle déjà installé dans Ollama (`--dry-run` : contrôle seulement). Refuse s'il reste trop peu de mémoire, refait un passage si d'autres programmes ont trop travaillé, n'écrit rien si les passages diffèrent trop. Lancer PC au calme. Résultat dans `prive/mesures.json`.
 - `make brouillon` : aperçu privé avec les épisodes de podcast non validés, dans `prive/apercu/`, sur http://127.0.0.1:8771/.
 - `make apercu` : site en local sur http://127.0.0.1:8770/.
 
@@ -21,7 +22,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `config/pour-vous.json` : « Ce que ça change pour vous » (Nouveautés). Par annonce : `id` de `nouveautes.json`, `pour`, `phrase`, `lien` facultatif. Écrit avec nos mots après lecture de la source, validé par Alexandre ; disparaît avec l'annonce.
 - `config/prononciation.json` : nom → écriture phonétique pour la voix. `donnees/tetes.json` : historique des premiers de classement.
 - `prive/` (hors Git) : `reglages.json` (playlist), `videos-a-classer.json` (nouveautés à valider), `videos-masquees.json` (exclues, avec la raison).
-- `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `podcast` (épisodes, flux RSS), `apercu` (serveur local), `partage` (images des liens partagés), `graphiques` (calculs des graphiques), `site` (pages HTML et graphiques), `stockage` (écriture atomique), `cli`.
+- `src/hub_ia/` : `reseau` (HTTPS), `classements` (Arena, Epoch AI), `prix` (models.dev), `nouveautes` (frise), `videos` (playlist), `noms` (rapprochement), `podcast` (épisodes, flux RSS), `apercu` (serveur local), `partage` (images des liens partagés), `mesures` (modèles locaux, par Ollama), `graphiques` (calculs des graphiques), `site` (pages HTML et graphiques), `stockage` (écriture atomique), `cli`.
 - `config/podcast.json` : adresse publique, titre et description du flux RSS. `episodes/` : épisodes validés, `AAAA-MM-JJ.json` et `.mp3`. Sans épisode, ni page Podcast ni flux.
 - `systemd/` : ancienne collecte quotidienne sur le PC, remplacée par `collecte.yml`. Ne pas activer les deux : les données se contrediraient. Elle écrit seulement dans `donnees/` : ni commit, ni push, ni site.
 - `.github/workflows/site.yml` : tests, contrôle que `docs/` est à jour, puis mise en ligne après approbation (`publier.yml`). `collecte.yml` (chaque jour à 4 h 17 UTC, souvent plus tard, et 13 h 17 en secours, sans effet si toutes les sources ont déjà réussi ce jour-là ; à la main, simulation par défaut) : collecte, commit et mise en ligne sans approbation, si seules les données ont changé (`DONNEES` dans `publication.py`). `git pull` avant de travailler : GitHub ajoute un commit de données par jour. Lancer `make site` avant chaque commit. `captures/` : images du README.
@@ -33,6 +34,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - Afficher la source et la date de chaque classement (CC-BY 4.0 : Arena, Epoch AI ; MIT : models.dev).
 - Nouveautés : titre et lien seulement, jamais le texte des éditeurs.
 - `nouveautes.xml` (`flux_nouveautes()`) : flux RSS des 30 derniers jours, ce que la page montre d'emblée. Ni versions mineures, ni annonces d'éditeurs, sauf celles de `config/pour-vous.json`. Une ligne venue de models.dev mène à son repère dans `nouveautes.html` (`ancre()`).
+- « Sur un PC » (`page_pc()`, `mesures.py`) : page à l'essai, visible seulement dans l'aperçu privé. Seulement des mesures faites ici, jamais d'estimation. Avant de la publier : déplacer les mesures hors de `prive/`, dessiner son image de partage.
 - Images : domaine public seulement, déclarées dans `IMAGES` (`site.py`) avec crédit et page d'origine. Icône ou logo : symbole de `assets/icones.svg`.
 - Tout texte externe passe par `escape()`, tout lien par `lien()` (https obligatoire).
 - Design : une seule couleur par page (`COULEURS`), pleine en haut puis par touches sur fond clair (`bande()`), robots (`robot()`) décoratifs, donc `aria-hidden`. Pas de script en ligne (CSP) : animation dans `hub.js`, rien ne bouge avec `prefers-reduced-motion`.

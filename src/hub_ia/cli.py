@@ -1,10 +1,10 @@
-"""Commandes : python3 -m hub_ia collecter|videos|site|partage|apercu|faits|voix|a-approuver|deja-collecte [--dry-run]"""
+"""Commandes : python3 -m hub_ia collecter|videos|site|partage|apercu|faits|voix|mesurer|a-approuver|deja-collecte [--dry-run]"""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
-from . import apercu, classements, nouveautes, partage, podcast, prix, publication, site, stockage, videos
+from . import apercu, classements, mesures, nouveautes, partage, podcast, prix, publication, site, stockage, videos
 from .noms import index_prix, rapprocher
 from .reseau import telecharger as telecharger_reseau
 
@@ -121,6 +121,9 @@ def main(arguments=None):
     x.add_argument("--dry-run", action="store_true", help="affiche le texte sans rien écrire")
     p = commandes.add_parser("a-approuver", help="liste ce qui a changé, hors données, depuis une version publiée")
     p.add_argument("reference", help="commit de la version en ligne")
+    m = commandes.add_parser("mesurer", help="mesure un modèle local avec Ollama, résultat dans prive/mesures.json")
+    m.add_argument("modele", help="nom exact dans « ollama list »")
+    m.add_argument("--dry-run", action="store_true", help="vérifie le modèle et la mémoire, sans rien lancer")
     commandes.add_parser("deja-collecte", help="true si toutes les sources ont réussi aujourd'hui (UTC), sinon false")
     options = analyseur.parse_args(arguments)
     if options.commande == "deja-collecte":
@@ -131,6 +134,9 @@ def main(arguments=None):
     if options.commande == "a-approuver":
         print(*publication.a_approuver(publication.changements(RACINE, options.reference)), sep="\n", end="")
         return 0
+    if options.commande == "mesurer":
+        return mesures.mesurer(options.modele, RACINE / "prive/mesures.json", options.dry_run,
+                               datetime.now(timezone.utc).date().isoformat())
     if options.commande == "faits":
         return podcast.afficher_faits(RACINE, datetime.now(timezone.utc).date().isoformat())
     if options.commande == "apercu":
