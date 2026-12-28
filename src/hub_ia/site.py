@@ -534,6 +534,11 @@ def accueil(classements, prix, frise, etat, nb_videos, nb_liens, episode=None):
 puis essayer le modèle sur son propre travail.</p></div>{image("turc")}</div>''')}"""
 
 
+def ancre(e):
+    """Repère d'une ligne tirée de models.dev (modèle, prix, retrait), qui n'a pas de page à elle chez son éditeur."""
+    return re.sub(r"[^a-z0-9]+", "-", e["id"].lower().replace("è", "e"))
+
+
 def details_modele(e, prix):
     m = prix.get(e.get("modele")) if e["type"] == "modèle" else None
     faits = [f"{tarif(m)} par million de tokens" if tarif(m) else None,
@@ -551,7 +556,8 @@ def entree(e, prix):
     else:
         titre = lien(e["lien"], e["titre"])
     details = f"<small>{details}</small>" if details else ""
-    return (f'<li data-type="{escape(e["type"])}" data-editeur="{escape(e["editeur"])}"'
+    repere = f' id="{ancre(e)}"' if "modele" in e else ""
+    return (f'<li{repere} data-type="{escape(e["type"])}" data-editeur="{escape(e["editeur"])}"'
             f'{" data-mineure" if e["mineure"] else ""}>'
             f'<time datetime="{e["date"]}">{date_fr(e["date"], annee=False)}</time>'
             f'<div>{titre} <span class="editeur">{logo(e["editeur"])}{escape(e["editeur"])}</span>{details}</div></li>')
@@ -673,13 +679,15 @@ def flux_nouveautes(frise, prix, jusqua, choix, base):
             continue
         if not e["lien"].startswith("https://"):
             raise ValueError(f"lien refusé : {e['lien']}")
+        # models.dev n'a pas de page par modèle : on mène à la ligne de notre page, avec le prix.
+        cible = f"{base}nouveautes.html#{ancre(e)}" if "modele" in e else e["lien"]
         # Le titre porte l'éditeur, sauf s'il le contient déjà (« ComfyUI v0.50.0 »).
         titre = e["titre"] if e["editeur"].lower() in e["titre"].lower() else f"{e['editeur']} : {e['titre']}"
         texte = phrases.get(e["id"]) or details_modele(e, prix)
         publie = datetime.combine(date.fromisoformat(e["date"]), time(6), timezone.utc)
         elements.append(f"""<item>
 <title>{escape(titre)}</title>
-{f"<description>{escape(texte)}</description>{chr(10)}" if texte else ""}<link>{escape(e["lien"])}</link>
+{f"<description>{escape(texte)}</description>{chr(10)}" if texte else ""}<link>{escape(cible)}</link>
 <guid isPermaLink="false">{escape(e["id"])}</guid>
 <category>{escape(e["type"])}</category>
 <pubDate>{format_datetime(publie)}</pubDate>

@@ -52,7 +52,7 @@
 <item>
 <title>Anthropic : Claude Sonnet 5.6</title>
 <description>2 / 10 $ par million de tokens, contexte 1 M</description>
-<link>https://models.dev</link>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html#modele-anthropic-claude-sonnet-5-6-2026-12-21</link>
 <guid isPermaLink="false">modèle:anthropic/claude-sonnet-5-6:2026-12-21</guid>
 <category>modèle</category>
 <pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
@@ -60,7 +60,7 @@
 <item>
 <title>Anthropic : Claude Opus 5.6</title>
 <description>Claude Opus 5.6 coûte le même prix que la version 5.5. Si vous l&#x27;appelez depuis un programme, testez avant de changer : du code écrit pour la 5.5 peut ne plus marcher.</description>
-<link>https://models.dev</link>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html#modele-anthropic-claude-opus-5-6-2026-12-21</link>
 <guid isPermaLink="false">modèle:anthropic/claude-opus-5-6:2026-12-21</guid>
 <category>modèle</category>
 <pubDate>Mon, 21 Dec 2026 06:00:00 +0000</pubDate>
@@ -91,7 +91,7 @@
 <item>
 <title>Google : Gemini Helium</title>
 <description>1,50 / 7,50 $ par million de tokens, contexte 1 M</description>
-<link>https://models.dev</link>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html#modele-google-gemini-helium-2026-12-18</link>
 <guid isPermaLink="false">modèle:google/gemini-helium:2026-12-18</guid>
 <category>modèle</category>
 <pubDate>Fri, 18 Dec 2026 06:00:00 +0000</pubDate>
@@ -114,7 +114,7 @@
 <item>
 <title>Mistral AI : Mistral 5 Nano</title>
 <description>0,105 / 0,30 $ par million de tokens, contexte 1 M, poids ouverts</description>
-<link>https://models.dev</link>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html#modele-mistral-mistral-5-nano-2026-12-17</link>
 <guid isPermaLink="false">modèle:mistral/mistral-5-nano:2026-12-17</guid>
 <category>modèle</category>
 <pubDate>Thu, 17 Dec 2026 06:00:00 +0000</pubDate>
@@ -122,7 +122,7 @@
 <item>
 <title>Mistral AI : Mistral 5 Flash</title>
 <description>0,21 / 0,60 $ par million de tokens, contexte 1 M, poids ouverts</description>
-<link>https://models.dev</link>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html#modele-mistral-mistral-5-flash-2026-12-17</link>
 <guid isPermaLink="false">modèle:mistral/mistral-5-flash:2026-12-17</guid>
 <category>modèle</category>
 <pubDate>Thu, 17 Dec 2026 06:00:00 +0000</pubDate>
@@ -165,7 +165,7 @@
 <item>
 <title>DeepSeek V4.1 Flash 1214</title>
 <description>0,15 / 0,60 $ par million de tokens, contexte 1 M, poids ouverts</description>
-<link>https://models.dev</link>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html#modele-deepseek-deepseek-flash-2026-12-14</link>
 <guid isPermaLink="false">modèle:deepseek/deepseek-flash:2026-12-14</guid>
 <category>modèle</category>
 <pubDate>Mon, 14 Dec 2026 06:00:00 +0000</pubDate>
@@ -180,7 +180,7 @@
 <item>
 <title>OpenAI : GPT-6.3 Astra</title>
 <description>8 / 40 $ par million de tokens, contexte 1 M</description>
-<link>https://models.dev</link>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html#modele-openai-gpt-6-3-astra-2026-12-11</link>
 <guid isPermaLink="false">modèle:openai/gpt-6.3-astra:2026-12-11</guid>
 <category>modèle</category>
 <pubDate>Fri, 11 Dec 2026 06:00:00 +0000</pubDate>
@@ -216,7 +216,7 @@
 <item>
 <title>Meta : Muse Ember 1.1</title>
 <description>0,07 / 0,35 $ par million de tokens, contexte 1 M</description>
-<link>https://models.dev</link>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html#modele-meta-muse-ember-1-1-2026-12-08</link>
 <guid isPermaLink="false">modèle:meta/muse-ember-1.1:2026-12-08</guid>
 <category>modèle</category>
 <pubDate>Tue, 08 Dec 2026 06:00:00 +0000</pubDate>
@@ -231,7 +231,7 @@
 <item>
 <title>Alibaba (Qwen) : Qwen4 35B-A3B</title>
 <description>0,06 / 0,36 $ par million de tokens, contexte 1 M, poids ouverts</description>
-<link>https://models.dev</link>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html#modele-alibaba-qwen4-35b-a3b-2026-12-04</link>
 <guid isPermaLink="false">modèle:alibaba/qwen4-35b-a3b:2026-12-04</guid>
 <category>modèle</category>
 <pubDate>Fri, 04 Dec 2026 06:00:00 +0000</pubDate>
@@ -246,7 +246,7 @@
 <item>
 <title>MiniMax-M4</title>
 <description>0,80 / 3,10 $ par million de tokens, contexte 1 M</description>
-<link>https://models.dev</link>
+<link>https://alexpluch.github.io/hub-ia/nouveautes.html#modele-minimax-minimax-m4-2026-12-03</link>
 <guid isPermaLink="false">modèle:minimax/MiniMax-M4:2026-12-03</guid>
 <category>modèle</category>
 <pubDate>Thu, 03 Dec 2026 06:00:00 +0000</pubDate>

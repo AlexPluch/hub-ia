@@ -183,7 +183,7 @@ class Pages(unittest.TestCase):
                     "lien": "https://a.test/?a=1&b=2", "mineure": False, **k}
         frise = [e("outil"), e("Éditeur v2"), e("mineur", mineure=True), e("annonce tue", type="annonce"),
                  e("annonce dite", type="annonce"), e("vieux", date="2026-11-01"), e(PIEGE),
-                 e("modele", type="modèle", modele="a")]
+                 e("modèle:e/a:2026-12-20", titre="modele", type="modèle", modele="a")]
         def flux(f):
             return site.flux_nouveautes(f, {"a": tarifs("a", 1, 4)}, "2026-12-27T00:00:00", [{"id": "annonce dite", "phrase": "Ça change."}], "https://h.test/")
         items = ET.fromstring(flux(frise)).findall("channel/item")
@@ -192,6 +192,7 @@ class Pages(unittest.TestCase):
         self.assertEqual([i.findtext("description") for i in items][2], "Ça change.")
         self.assertIn("par million de tokens", items[-1].findtext("description"))
         self.assertEqual(items[0].findtext("link"), "https://a.test/?a=1&b=2")
+        self.assertEqual(items[-1].findtext("link"), "https://h.test/nouveautes.html#modele-e-a-2026-12-20")
         self.assertEqual(items[0].findtext("pubDate"), "Sun, 20 Dec 2026 06:00:00 +0000")
         with self.assertRaises(ValueError):
             flux([e("x", lien="javascript:alert(1)")])

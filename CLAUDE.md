@@ -32,7 +32,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - Ne jamais deviner un prix : un nom non reconnu ou ambigu reste sans prix.
 - Afficher la source et la date de chaque classement (CC-BY 4.0 : Arena, Epoch AI ; MIT : models.dev).
 - Nouveautés : titre et lien seulement, jamais le texte des éditeurs.
-- `nouveautes.xml` (`flux_nouveautes()`) : flux RSS des 30 derniers jours, ce que la page montre d'emblée. Ni versions mineures, ni annonces d'éditeurs, sauf celles de `config/pour-vous.json`.
+- `nouveautes.xml` (`flux_nouveautes()`) : flux RSS des 30 derniers jours, ce que la page montre d'emblée. Ni versions mineures, ni annonces d'éditeurs, sauf celles de `config/pour-vous.json`. Une ligne venue de models.dev mène à son repère dans `nouveautes.html` (`ancre()`).
 - Images : domaine public seulement, déclarées dans `IMAGES` (`site.py`) avec crédit et page d'origine. Icône ou logo : symbole de `assets/icones.svg`.
 - Tout texte externe passe par `escape()`, tout lien par `lien()` (https obligatoire).
 - Design : une seule couleur par page (`COULEURS`), pleine en haut puis par touches sur fond clair (`bande()`), robots (`robot()`) décoratifs, donc `aria-hidden`. Pas de script en ligne (CSP) : animation dans `hub.js`, rien ne bouge avec `prefers-reduced-motion`.
