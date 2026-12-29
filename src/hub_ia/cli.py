@@ -121,7 +121,7 @@ def main(arguments=None):
     x.add_argument("--dry-run", action="store_true", help="affiche le texte sans rien écrire")
     p = commandes.add_parser("a-approuver", help="liste ce qui a changé, hors données, depuis une version publiée")
     p.add_argument("reference", help="commit de la version en ligne")
-    m = commandes.add_parser("mesurer", help="mesure un modèle local avec Ollama, résultat dans prive/mesures.json")
+    m = commandes.add_parser("mesurer", help="mesure un modèle local avec Ollama, résultat dans donnees/mesures.json")
     m.add_argument("modele", help="nom exact dans « ollama list »")
     m.add_argument("--dry-run", action="store_true", help="vérifie le modèle et la mémoire, sans rien lancer")
     commandes.add_parser("deja-collecte", help="true si toutes les sources ont réussi aujourd'hui (UTC), sinon false")
@@ -135,7 +135,7 @@ def main(arguments=None):
         print(*publication.a_approuver(publication.changements(RACINE, options.reference)), sep="\n", end="")
         return 0
     if options.commande == "mesurer":
-        return mesures.mesurer(options.modele, RACINE / "prive/mesures.json", options.dry_run,
+        return mesures.mesurer(options.modele, RACINE / "donnees/mesures.json", options.dry_run,
                                datetime.now(timezone.utc).date().isoformat())
     if options.commande == "faits":
         return podcast.afficher_faits(RACINE, datetime.now(timezone.utc).date().isoformat())

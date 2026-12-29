@@ -894,8 +894,7 @@ def construire(racine, brouillons=False):
     dossiers = [racine / "episodes"] + ([racine / "prive/podcast"] if brouillons else [])
     episodes = podcast.lire_episodes(*dossiers)
     pages = PAGES + [PAGE_PODCAST] if episodes else PAGES
-    # Page à l'essai : ses mesures sont dans prive/, donc elle n'existe que dans l'aperçu privé.
-    essais = stockage.lire(racine / "prive/mesures.json", None) if brouillons else None
+    essais = stockage.lire(donnees / "mesures.json", None)
     if essais:
         pages = pages[:3] + [PAGE_PC] + pages[3:]
     reglages_podcast = stockage.lire(racine / "config/podcast.json", None)

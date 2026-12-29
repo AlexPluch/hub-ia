@@ -24,6 +24,12 @@ def tarifs(cle, entree, sortie):
             "prix_entree": entree, "prix_sortie": sortie, "contexte": 1048576, "poids_ouverts": False,
             "raisonnement": True, "statut": None, "entrees": [], "sorties": []}
 
+EPREUVES = [{"id": "calcul", "reponse": PIEGE, "reussie": False, "secondes": 1.2},
+            {"id": "resume", "reponse": PIEGE, "reussie": None, "secondes": 12.0}]
+MESURES = {"machine": {"processeur": "P", "coeurs": 4, "memoire": 2**35, "ollama": "1"},
+           "modeles": [{"modele": n, "date": "2026-12-28", "disque": 2e9, "memoire": 3e9, "mots_par_seconde": v, "bornes": [v, v + 0.4],
+                        "passages": 3, "epreuves": EPREUVES} for n, v in (("lent", 2), ("moyen", 3.8), ("rapide", 9))]}
+
 
 class Formats(unittest.TestCase):
     def test_nombres_et_dates(self):
@@ -168,8 +174,9 @@ class Pages(unittest.TestCase):
         (self.racine / "episodes/2026-12-23.json").write_text(json.dumps(
             {"date": "2026-12-23", "titre": "T", "resume": "R", "paragraphes": ["P"], "sources": []}))
         (self.racine / "episodes/2026-12-23.mp3").write_bytes(b"son")
+        self.ecrire("mesures.json", MESURES)
         pages = site.construire(self.racine)
-        for nom in set(site.COULEURS) - {site.PAGE_PC[0]}:  # à l'essai : son image sera dessinée avant la publication
+        for nom in set(site.COULEURS):
             base, fichier = re.search(r'property="og:image" content="(https://.+/)(partage/[^"]+)"', pages[nom]).groups()
             self.assertEqual(fichier, f"partage/{nom.removesuffix('.html')}.png")
             self.assertIn(f'href="{base}{"" if nom == "index.html" else nom}"', pages[nom])
@@ -200,18 +207,12 @@ class Pages(unittest.TestCase):
         ET.fromstring(pages["nouveautes.xml"])
         self.assertIn('href="nouveautes.xml"', pages["index.html"])
 
-    def test_page_pc_seulement_en_brouillon(self):
-        (self.racine / "prive").mkdir(exist_ok=True)
-        epreuves = [{"id": "calcul", "reponse": PIEGE, "reussie": False, "secondes": 1.2},
-                    {"id": "resume", "reponse": PIEGE, "reussie": None, "secondes": 12.0}]
-        (self.racine / "prive/mesures.json").write_text(json.dumps(
-            {"machine": {"processeur": "P", "coeurs": 4, "memoire": 2**35, "ollama": "1"},
-             "modeles": [{"modele": n, "date": "2026-12-28", "disque": 2e9, "memoire": 3e9, "mots_par_seconde": v, "bornes": [v, v + 0.4],
-                          "passages": 3, "epreuves": epreuves} for n, v in (("lent", 2), ("moyen", 3.8), ("rapide", 9))]}))
-        public = site.construire(self.racine)
-        self.assertNotIn("pc.html", public)
-        self.assertNotIn("pc.html", public["index.html"])
-        pages = site.construire(self.racine, brouillons=True)
+    def test_page_pc(self):
+        sans = site.construire(self.racine)
+        self.assertNotIn("pc.html", sans)
+        self.assertNotIn("pc.html", sans["index.html"])
+        self.ecrire("mesures.json", MESURES)
+        pages = site.construire(self.racine)
         self.assertIn('href="pc.html"', pages["index.html"])
         html = pages["pc.html"]
         self.assertNotIn(PIEGE, html)

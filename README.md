@@ -1,6 +1,6 @@
 # Hub IA
 
-Quel modèle d'IA pour quel usage, à quel prix, et qu'est-ce qui vient de sortir ? Ce site statique en français réunit 14 classements, les prix, les nouveautés, une bibliothèque de vidéos et un podcast hebdomadaire.
+Quel modèle d'IA pour quel usage, à quel prix, et qu'est-ce qui vient de sortir ? Ce site statique en français réunit 14 classements, les prix, les nouveautés, une bibliothèque de vidéos, un podcast hebdomadaire et des modèles locaux mesurés sur un portable ordinaire.
 
 **Site : https://alexpluch.github.io/hub-ia/**
 
@@ -43,6 +43,7 @@ Il n'y a ni serveur, ni base de données, ni clé d'API. Les données sont des f
 | Garde-fou sur le volume | Une source qui perd d'un coup plus de la moitié de ses données est refusée. |
 | Écriture atomique | Un fichier est remplacé d'un bloc : jamais de JSON à moitié écrit. |
 | `--dry-run` sur les commandes qui écrivent | Voir le résultat avant de l'appliquer. |
+| Mesures locales surveillées | `python3 -m hub_ia mesurer` refait un passage si d'autres programmes ont trop occupé le processeur, et jette un résultat trop variable. |
 | Prix inconnu plutôt que deviné | Un nom de modèle ambigu reste sans prix. |
 | Graphiques en HTML et CSS, calculés à la génération | Pas de bibliothèque à charger, texte lisible sur téléphone, contenu présent sans JavaScript. |
 | CSP stricte, aucun appel à un tiers | Images, icônes et police sont servies par le site. Pas de cookie ni de mesure d'audience. |

@@ -10,7 +10,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - `make site` : génère `docs/` à partir de `donnees/` et `assets/` (`python3 -m hub_ia site --dry-run` pour simuler).
 - `make partage` : redessine les images des liens partagés dans `assets/partage/` (Chrome et ffmpeg), seulement si un robot, un titre ou une couleur change.
 - `make faits` : podcast, faits des 7 derniers jours. `python3 -m hub_ia voix <episode.json> <sortie.json>` prépare le texte pour la voix (`--dry-run` pour simuler).
-- `python3 -m hub_ia mesurer <modèle>` : mesure un modèle déjà installé dans Ollama (`--dry-run` : contrôle seulement). Refuse s'il reste trop peu de mémoire, refait un passage si d'autres programmes ont trop travaillé, n'écrit rien si les passages diffèrent trop. Lancer PC au calme. Résultat dans `prive/mesures.json`.
+- `python3 -m hub_ia mesurer <modèle>` : mesure un modèle déjà installé dans Ollama (`--dry-run` : contrôle seulement). Refuse s'il reste trop peu de mémoire, refait un passage si d'autres programmes ont trop travaillé, n'écrit rien si les passages diffèrent trop. Lancer PC au calme. Résultat dans `donnees/mesures.json`, publié seulement avec l'accord d'Alexandre (absent de `DONNEES`).
 - `make brouillon` : aperçu privé avec les épisodes de podcast non validés, dans `prive/apercu/`, sur http://127.0.0.1:8771/.
 - `make apercu` : site en local sur http://127.0.0.1:8770/.
 
@@ -34,7 +34,7 @@ Hub de connaissance sur l'IA : comparatifs, nouveautés et bibliothèque de ress
 - Afficher la source et la date de chaque classement (CC-BY 4.0 : Arena, Epoch AI ; MIT : models.dev).
 - Nouveautés : titre et lien seulement, jamais le texte des éditeurs.
 - `nouveautes.xml` (`flux_nouveautes()`) : flux RSS des 30 derniers jours, ce que la page montre d'emblée. Ni versions mineures, ni annonces d'éditeurs, sauf celles de `config/pour-vous.json`. Une ligne venue de models.dev mène à son repère dans `nouveautes.html` (`ancre()`).
-- « Sur un PC » (`page_pc()`, `mesures.py`) : page à l'essai, visible seulement dans l'aperçu privé. Seulement des mesures faites ici, jamais d'estimation. Avant de la publier : déplacer les mesures hors de `prive/`, dessiner son image de partage.
+- « Sur un PC » (`page_pc()`, `mesures.py`) : affichée dès que `donnees/mesures.json` existe. Seulement des mesures faites ici, jamais d'estimation.
 - Images : domaine public seulement, déclarées dans `IMAGES` (`site.py`) avec crédit et page d'origine. Icône ou logo : symbole de `assets/icones.svg`.
 - Tout texte externe passe par `escape()`, tout lien par `lien()` (https obligatoire).
 - Design : une seule couleur par page (`COULEURS`), pleine en haut puis par touches sur fond clair (`bande()`), robots (`robot()`) décoratifs, donc `aria-hidden`. Pas de script en ligne (CSP) : animation dans `hub.js`, rien ne bouge avec `prefers-reduced-motion`.

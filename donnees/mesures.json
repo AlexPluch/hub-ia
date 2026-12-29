@@ -1,0 +1,222 @@
+{
+ "modeles": [
+  {
+   "modele": "qwen3.5:4b",
+   "date": "2026-12-28",
+   "disque": 3324173934,
+   "memoire": 3146734631,
+   "parametres": "4.2B",
+   "precision": "Q4_K_M",
+   "chargement": 7.8,
+   "occupation": 0.14,
+   "passages": 3,
+   "mots_par_seconde": 3.4,
+   "bornes": [
+    3.1,
+    3.8
+   ],
+   "epreuves": [
+    {
+     "id": "calcul",
+     "reponse": "2",
+     "variantes": 1,
+     "reussie": false,
+     "secondes": 2.2
+    },
+    {
+     "id": "facture",
+     "reponse": "15/04/2026, 148,90 €",
+     "variantes": 1,
+     "reussie": true,
+     "secondes": 5.5
+    },
+    {
+     "id": "accords",
+     "reponse": "Les photos que j'ai prises hier sont très belles.",
+     "variantes": 1,
+     "reussie": true,
+     "secondes": 3.4
+    },
+    {
+     "id": "resume",
+     "reponse": "*   La médiathèque rouvre mardi 12 mai après six mois de travaux incluant l'isolation du toit, l'ajout de vingt places en salle de lecture et la pose d'un ascenseur.\n*   Les horaires sont modifiés : ouverture le dimanche matin et fermeture le lundi.\n*   Le tarif d'inscription est maintenu à 0 € pour les moins de 26 ans et passe de 10 à 12 euros par an pour les autres.",
+     "variantes": 1,
+     "reussie": null,
+     "secondes": 23.3
+    },
+    {
+     "id": "courriel",
+     "reponse": "Objet : Panne du chauffe-eau – [Votre nom]\n\nBonjour [Nom du propriétaire],\n\nJe vous écris pour vous informer que mon chauffe-eau est en panne depuis deux jours. Cela me pose problème car je n'arrive plus à m'approvisionner en eau chaude.\n\nAuriez-vous la possibilité de faire intervenir un réparateur cette semaine ? Je suis disponible [indiquez vos disponibilités, ex: mardi ou jeudi après-midi].\n\nMerci d'avance pour votre aide et bonne journée.\n\nCordialement,\n\n[Votre nom]\n[Votre numéro de téléphone]",
+     "variantes": 1,
+     "reussie": null,
+     "secondes": 26.8
+    }
+   ]
+  },
+  {
+   "modele": "ministral-3:3b",
+   "date": "2026-12-28",
+   "disque": 2953840808,
+   "memoire": 2928158964,
+   "parametres": "3.8B",
+   "precision": "Q4_K_M",
+   "chargement": 6.4,
+   "occupation": 0.1,
+   "passages": 3,
+   "mots_par_seconde": 3.6,
+   "bornes": [
+    3.5,
+    3.6
+   ],
+   "epreuves": [
+    {
+     "id": "calcul",
+     "reponse": "**26 €**",
+     "variantes": 1,
+     "reussie": false,
+     "secondes": 3.2
+    },
+    {
+     "id": "facture",
+     "reponse": "15/04/2026\n148,90 €",
+     "variantes": 1,
+     "reussie": true,
+     "secondes": 5.6
+    },
+    {
+     "id": "accords",
+     "reponse": "« Les photos que j’ai prises hier sont très belles. »",
+     "variantes": 1,
+     "reussie": true,
+     "secondes": 3.3
+    },
+    {
+     "id": "resume",
+     "reponse": "Voici un résumé en trois points courts :\n\n1. **Ouverture et améliorations** : La médiathèque rouvre le **12 mai** après six mois de travaux, avec une meilleure isolation du toit (réduction du chauffage de 33 %) et une salle de lecture élargie (20 places supplémentaires) + ascenseur.\n\n2. **Nouveaux horaires** : Ouverture le **dimanche matin**, fermeture le **lundi** (modification des horaires).\n\n3. **Tarifs mis à jour** :\n   - **Gratuit** pour les moins de 26 ans.\n   - **Prix annuel** : 10 € → 12 € pour les autres.",
+     "variantes": 1,
+     "reussie": null,
+     "secondes": 30.7
+    },
+    {
+     "id": "courriel",
+     "reponse": "Voici une proposition de courriel poli et concis pour votre propriétaire :\n\n---\n\n**Objet : Panne du chauffe-eau – Demande de réparation**\n\nBonjour [Nom du propriétaire],\n\nJe me permets de vous contacter concernant la panne persistante de notre chauffe-eau, qui n’est toujours pas fonctionnelle depuis deux jours.\n\nSerait-il possible d’organiser une intervention par un réparateur cette semaine ? Je reste à votre disposition pour toute information complémentaire ou pour faciliter les démarches.\n\nMerci beaucoup pour votre compréhension et votre aide.\n\nBien cordialement,\n[Votre prénom et nom]\n[Votre adresse si nécessaire]\n[Coordonnées si besoin]\n\n---\n\nN'hésitez pas à adapter selon votre relation avec le propriétaire ou les détails spécifiques (ex. : nom exact, numéro de panne, etc.).",
+     "variantes": 1,
+     "reussie": null,
+     "secondes": 33.0
+    }
+   ]
+  },
+  {
+   "modele": "qwen2.5:3b",
+   "date": "2026-12-28",
+   "disque": 1929912432,
+   "memoire": 2168360795,
+   "parametres": "3.1B",
+   "precision": "Q4_K_M",
+   "chargement": 4.2,
+   "occupation": 0.19,
+   "passages": 3,
+   "mots_par_seconde": 3.9,
+   "bornes": [
+    3.9,
+    4.2
+   ],
+   "epreuves": [
+    {
+     "id": "calcul",
+     "reponse": "16 Euros",
+     "variantes": 1,
+     "reussie": false,
+     "secondes": 1.7
+    },
+    {
+     "id": "facture",
+     "reponse": "15/04/2026\n148.90",
+     "variantes": 1,
+     "reussie": true,
+     "secondes": 3.6
+    },
+    {
+     "id": "accords",
+     "reponse": "Les photos que j'ai prises hier sont très belles.",
+     "variantes": 1,
+     "reussie": true,
+     "secondes": 2.3
+    },
+    {
+     "id": "resume",
+     "reponse": "Voici un résumé en trois points courts du texte :\n\n1. La médiathèque du quartier rouvre mardi 12 mai après travaux, avec améliorations comme l'isolation du toit, plus de places de lecture et un ascenseur.\n\n2. Les horaires changent avec une ouverture le dimanche matin et fermeture le lundi. Les inscriptions restent gratuites pour les moins de 26 ans, mais augmentent à 12 euros par an pour les autres.\n\n3. Les travaux ont permis d'économiser sur le chauffage grâce à l'isolation du toit, réduisant ainsi les coûts.",
+     "variantes": 1,
+     "reussie": null,
+     "secondes": 24.6
+    },
+    {
+     "id": "courriel",
+     "reponse": "Objet : Demande de Réparation Urgente du Chauffe-eau\n\nMadame/Monsieur,\n\nJe me permets de vous contacter concernant le chauffe-eau qui est en panne depuis deux jours. Je souhaiterais que vous fassiez savoir que je serais très reconnaissant(e) si un réparateur pouvait être en mesure de passer cette semaine pour effectuer les réparations nécessaires.\n\nJe vous remercie par avance pour votre attention à ce sujet.\n\nCordialement,\n\n[Votre Nom]",
+     "variantes": 1,
+     "reussie": null,
+     "secondes": 19.2
+    }
+   ]
+  },
+  {
+   "modele": "qwen2.5:7b",
+   "date": "2026-12-28",
+   "disque": 4683087332,
+   "memoire": 5069917388,
+   "parametres": "7.6B",
+   "precision": "Q4_K_M",
+   "chargement": 5.8,
+   "occupation": 0.17,
+   "passages": 3,
+   "mots_par_seconde": 1.8,
+   "bornes": [
+    1.8,
+    1.9
+   ],
+   "epreuves": [
+    {
+     "id": "calcul",
+     "reponse": "12",
+     "variantes": 1,
+     "reussie": false,
+     "secondes": 5.1
+    },
+    {
+     "id": "facture",
+     "reponse": "15/04/2026, 148,90 euros",
+     "variantes": 1,
+     "reussie": true,
+     "secondes": 11.6
+    },
+    {
+     "id": "accords",
+     "reponse": "Les photos que j'ai prises hier sont très belles.",
+     "variantes": 1,
+     "reussie": true,
+     "secondes": 7.1
+    },
+    {
+     "id": "resume",
+     "reponse": "1. La médiathèque rouvre après six mois de travaux, améliorant son isolation et ajoutant un ascenseur.\n2. Les horaires sont modifiés avec un ouverture dimanche matin et fermeture le lundi.\n3. Les frais d'inscription augmentent de 2 euros pour les adultes non-students.",
+     "variantes": 1,
+     "reussie": null,
+     "secondes": 36.4
+    },
+    {
+     "id": "courriel",
+     "reponse": "Objet : Demande de réparation du chauffe-eau\n\nMonsieur/Madame [Nom du propriétaire],\n\nJ’espère que ce courriel vous trouve bien.\n\nJe vous écris pour vous informer que mon chauffe-eau est en panne depuis deux jours maintenant. Je serais ravi de vous proposer que l’un de vos réparateurs passe cette semaine pour effectuer les réparations nécessaires.\n\nN’hésitez pas à me contacter si vous avez besoin de plus de détails ou si vous avez des questions.\n\nCordialement,\n\n[Votre nom]",
+     "variantes": 1,
+     "reussie": null,
+     "secondes": 43.4
+    }
+   ]
+  }
+ ],
+ "machine": {
+  "processeur": "12th Gen Intel(R) Core(TM) i7-1260P",
+  "coeurs": 16,
+  "memoire": 33337208832,
+  "ollama": "0.40.26"
+ }
+}
