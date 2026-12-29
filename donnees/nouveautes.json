@@ -1,5 +1,41 @@
 [
  {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/v1",
+  "date": "2026-12-29",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n v1: :rocket: Release 1.123.113 (#48890)",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/v1",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.21",
+  "date": "2026-12-29",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@2.50.21",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.21",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.113",
+  "date": "2026-12-29",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@1.123.113",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.113",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",
+  "date": "2026-12-28",
+  "type": "outil",
+  "editeur": "OpenAI",
+  "titre": "Codex 0.181.0-alpha.34",
+  "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",
+  "mineure": true
+ },
+ {
   "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
   "date": "2026-12-28",
   "type": "outil",
@@ -7,6 +43,15 @@
   "titre": "Codex 0.181.0-alpha.33",
   "lien": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.33",
   "mineure": true
+ },
+ {
+  "id": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+  "date": "2026-12-28",
+  "type": "annonce",
+  "editeur": "Google",
+  "titre": "6 ways to stick to your 2027 resolutions with Search",
+  "lien": "https://blog.google/products-and-platforms/products/search/new-years-resolutions-tips-2027/",
+  "mineure": false
  },
  {
   "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.32",
@@ -378,15 +423,6 @@
   "mineure": false
  },
  {
-  "id": "https://github.com/n8n-io/n8n/releases/tag/v1",
-  "date": "2026-12-23",
-  "type": "outil",
-  "editeur": "n8n",
-  "titre": "n8n v1: :rocket: Release 1.123.112 (#48584)",
-  "lien": "https://github.com/n8n-io/n8n/releases/tag/v1",
-  "mineure": true
- },
- {
   "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.1",
   "date": "2026-12-23",
   "type": "outil",
@@ -447,6 +483,16 @@
   "editeur": "Anthropic",
   "titre": "Claude Platform : 4 changements dans l'API",
   "lien": "https://platform.claude.com/docs/en/release-notes/overview",
+  "mineure": false
+ },
+ {
+  "id": "modèle:moonshotai/kimi-k3.2-flash:2026-12-22",
+  "date": "2026-12-22",
+  "type": "modèle",
+  "editeur": "Moonshot AI (Kimi)",
+  "titre": "Kimi K3.2 Flash",
+  "lien": "https://models.dev",
+  "modele": "moonshotai/kimi-k3.2-flash",
   "mineure": false
  },
  {

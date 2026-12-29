@@ -2961,6 +2961,27 @@
   ]
  },
  {
+  "cle": "moonshotai/kimi-k3.2-flash",
+  "id": "kimi-k3.2-flash",
+  "nom": "Kimi K3.2 Flash",
+  "editeur": "Moonshot AI (Kimi)",
+  "sortie": "2026-12-22",
+  "prix_entree": 0.3,
+  "prix_sortie": 1.2,
+  "contexte": 1048576,
+  "poids_ouverts": false,
+  "raisonnement": true,
+  "statut": null,
+  "entrees": [
+   "text",
+   "image",
+   "video"
+  ],
+  "sorties": [
+   "text"
+  ]
+ },
+ {
   "cle": "openai/gpt-4.1",
   "id": "gpt-4.1",
   "nom": "GPT-4.1",
