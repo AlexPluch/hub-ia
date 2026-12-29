@@ -1,6 +1,6 @@
 # Hub IA
 
-Quel modèle d'IA pour quel usage, à quel prix, et qu'est-ce qui vient de sortir ? Ce site statique en français réunit 14 classements, les prix, les nouveautés, une bibliothèque de vidéos, un podcast hebdomadaire et des modèles locaux mesurés sur un portable ordinaire.
+Quel modèle d'IA pour quel usage, à quel prix, et qu'est-ce qui vient de sortir ? Ce site statique en français réunit 14 classements, les prix, les nouveautés, une bibliothèque de vidéos, un podcast hebdomadaire, des bonnes pratiques sourcées et des modèles locaux mesurés sur un portable ordinaire.
 
 **Site : https://alexpluch.github.io/hub-ia/**
 

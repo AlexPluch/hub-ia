@@ -1,0 +1,310 @@
+[
+ {
+  "id": "demander",
+  "titre": "Bien demander",
+  "conseils": [
+   {
+    "titre": "Dire le but, les limites et le résultat attendu",
+    "pourquoi": "L'IA ne connaît ni votre situation ni ce que vous avez en tête. Ce que vous ne dites pas, elle le devine.",
+    "faire": "Faites lire votre demande à un collègue qui ne connaît pas le sujet. S'il hésite, l'IA hésitera aussi.",
+    "avant": "Écris un mail à mon propriétaire.",
+    "apres": "Écris un mail à mon propriétaire pour demander la réparation du chauffage, en panne depuis lundi. Ton poli mais ferme, dix lignes au plus, et demande une date d'intervention.",
+    "sources": [
+     {
+      "titre": "Guide des consignes, Anthropic",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     },
+     {
+      "titre": "Guide de Claude Code, Anthropic",
+      "url": "https://code.claude.com/docs/en/best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Expliquer pourquoi",
+    "pourquoi": "Une raison aide l'IA à prendre les bonnes décisions sur ce que vous n'avez pas précisé.",
+    "faire": "Ajoutez une phrase sur l'usage que vous ferez de la réponse.",
+    "avant": "Fais court.",
+    "apres": "Ce texte sera lu à voix haute en réunion : fais des phrases courtes, sans tableau.",
+    "sources": [
+     {
+      "titre": "Guide des consignes, Anthropic",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Montrer des exemples",
+    "pourquoi": "C'est l'un des moyens les plus sûrs d'obtenir le bon ton et le bon format.",
+    "faire": "Collez trois à cinq exemples de ce que vous aimez, assez différents les uns des autres.",
+    "sources": [
+     {
+      "titre": "Guide des consignes, Anthropic",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Se faire poser des questions",
+    "pourquoi": "Quand l'idée est encore floue, une réponse immédiate part souvent dans la mauvaise direction.",
+    "faire": "Demandez à l'IA de vous interroger avant de produire quoi que ce soit.",
+    "avant": "Organise mes vacances en Italie.",
+    "apres": "Je veux partir en Italie cet été, mais je n'ai rien décidé. Pose-moi tes questions une par une, puis propose un programme.",
+    "sources": [
+     {
+      "titre": "Guide de Claude Code, Anthropic",
+      "url": "https://code.claude.com/docs/en/best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "id": "verifier",
+  "titre": "Vérifier la réponse",
+  "conseils": [
+   {
+    "titre": "Recouper ce qui compte",
+    "pourquoi": "L'IA peut se tromper, et elle ne sait pas toujours ce qui est vrai ou faux.",
+    "faire": "Vérifiez les informations importantes avec une source fiable, surtout les chiffres, les dates et les noms.",
+    "sources": [
+     {
+      "titre": "IA générative et vie privée, CNIL",
+      "url": "https://www.cnil.fr/sites/default/files/2026-05/affiche_ia_generative_et_vie_privee_fr.pdf"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Ne pas lui confier un calcul sans contrôle",
+    "pourquoi": "Les quatre petits modèles mesurés pour ce site se trompent en rendant la monnaie sur 50 €.",
+    "faire": "Refaites le calcul, ou demandez la formule à coller dans un tableur.",
+    "sources": [
+     {
+      "titre": "Mesures de ce site",
+      "url": "pc.html"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Faire citer le passage",
+    "pourquoi": "Sur un long document, partir des extraits utiles aide l'IA à rester sur le sujet, et vous à contrôler.",
+    "faire": "Demandez d'abord les phrases du document qui répondent à la question, puis la réponse.",
+    "avant": "Résume ce contrat.",
+    "apres": "Cite les phrases du contrat qui parlent de résiliation, puis explique-les simplement.",
+    "sources": [
+     {
+      "titre": "Guide des consignes, Anthropic",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Demander une preuve",
+    "pourquoi": "« C'est fait » n'apprend rien. Un résultat se vérifie, une affirmation non.",
+    "faire": "Demandez ce qui a été contrôlé et le résultat obtenu : le test lancé, la capture d'écran, le lien.",
+    "sources": [
+     {
+      "titre": "Guide de Claude Code, Anthropic",
+      "url": "https://code.claude.com/docs/en/best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Réfléchir avant de demander",
+    "pourquoi": "Une première réponse bien tournée installe vite une seule façon de voir le problème.",
+    "faire": "Notez vos idées d'abord. Demandez ensuite deux ou trois options, avec les défauts de chacune.",
+    "sources": [
+     {
+      "titre": "Si vous utilisez l'IA, regardez cette vidéo, Shubham Sharma",
+      "url": "https://www.youtube.com/watch?v=7fdkUbVvwmU&t=480s"
+     }
+    ],
+    "avis": true,
+    "verifie": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "id": "donnees",
+  "titre": "Protéger ses données",
+  "conseils": [
+   {
+    "titre": "Ne rien confier de privé",
+    "pourquoi": "Ce que vous écrivez part chez l'éditeur du service, et pourrait être mal utilisé.",
+    "faire": "Pas de mot de passe, d'adresse, de coordonnées bancaires ni de problème personnel. Remplacez les noms avant de coller un texte.",
+    "sources": [
+     {
+      "titre": "IA générative et vie privée, CNIL",
+      "url": "https://www.cnil.fr/sites/default/files/2026-05/affiche_ia_generative_et_vie_privee_fr.pdf"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Refuser l'entraînement sur vos conversations",
+    "pourquoi": "Certains services peuvent utiliser vos échanges pour améliorer leurs modèles.",
+    "faire": "Cherchez ce réglage dans votre compte. La CNIL montre où il se trouve pour les principaux services.",
+    "sources": [
+     {
+      "titre": "S'opposer à la réutilisation de ses données, CNIL",
+      "url": "https://www.cnil.fr/fr/ia-comment-sopposer-la-reutilisation-de-ses-donnees-personnelles-entrainement-agent-conversationnel"
+     },
+     {
+      "titre": "IA générative et vie privée, CNIL",
+      "url": "https://www.cnil.fr/sites/default/files/2026-05/affiche_ia_generative_et_vie_privee_fr.pdf"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Nettoyer derrière soi",
+    "pourquoi": "Une vieille conversation oubliée reste une information enregistrée quelque part.",
+    "faire": "Supprimez les anciennes conversations, fermez les comptes inutiles et déconnectez-vous d'un appareil partagé.",
+    "sources": [
+     {
+      "titre": "IA générative et vie privée, CNIL",
+      "url": "https://www.cnil.fr/sites/default/files/2026-05/affiche_ia_generative_et_vie_privee_fr.pdf"
+     }
+    ],
+    "verifie": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "id": "modele",
+  "titre": "Choisir sans trop payer",
+  "conseils": [
+   {
+    "titre": "Une conversation par sujet",
+    "pourquoi": "À chaque message, l'IA relit toute la conversation. Plus elle est longue, plus elle coûte.",
+    "faire": "Ouvrez une nouvelle conversation quand vous changez de sujet.",
+    "sources": [
+     {
+      "titre": "Guide de Claude Code, Anthropic",
+      "url": "https://code.claude.com/docs/en/best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Repartir de zéro après deux échecs",
+    "pourquoi": "Une troisième correction s'ajoute à deux essais ratés, que l'IA continue de relire.",
+    "faire": "Ouvrez une nouvelle conversation, avec une seule demande qui contient ce que vous avez appris.",
+    "sources": [
+     {
+      "titre": "Guide de Claude Code, Anthropic",
+      "url": "https://code.claude.com/docs/en/best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Adapter l'effort à la tâche",
+    "pourquoi": "Faire réfléchir l'IA plus longtemps prend du temps et coûte plus cher, pour un résultat parfois identique.",
+    "faire": "Effort bas pour un brouillon que vous relisez, moyen au quotidien, élevé quand une erreur passerait inaperçue.",
+    "sources": [
+     {
+      "titre": "Guide de Claude Code, Anthropic",
+      "url": "https://code.claude.com/docs/en/best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   }
+  ]
+ },
+ {
+  "id": "agents",
+  "titre": "Confier un travail à un agent",
+  "conseils": [
+   {
+    "titre": "Se demander s'il faut un agent",
+    "pourquoi": "Un agent choisit lui-même ses étapes : il peut donner un résultat différent à chaque fois.",
+    "faire": "Même action à chaque fois : un simple script. Méthode connue mais cas variables : un agent. Sinon : un humain.",
+    "sources": [
+     {
+      "titre": "Tout comprendre aux agents IA, Eliott Meunier",
+      "url": "https://www.youtube.com/watch?v=_i12oRKm8pc&t=1560s"
+     }
+    ],
+    "avis": true,
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Lui donner un contrôle qui répond oui ou non",
+    "pourquoi": "Sans moyen de vérifier, il s'arrête quand le travail a l'air fini, et c'est vous qui trouvez les erreurs.",
+    "faire": "Donnez-lui un test à lancer, ou une page à ouvrir et à comparer. Il corrigera seul jusqu'à ce que ça passe.",
+    "sources": [
+     {
+      "titre": "Guide de Claude Code, Anthropic",
+      "url": "https://code.claude.com/docs/en/best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Regarder le début, et l'arrêter à temps",
+    "pourquoi": "Une mauvaise direction se voit dès la première minute.",
+    "faire": "Suivez les premières étapes. Dans Claude Code, la touche Échap l'arrête sans perdre le travail déjà fait.",
+    "sources": [
+     {
+      "titre": "Guide de Claude Code, Anthropic",
+      "url": "https://code.claude.com/docs/en/best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Écrire des règles courtes",
+    "pourquoi": "Dans Claude Code, le fichier CLAUDE.md accompagne toutes vos demandes. S'il est trop long, des lignes se perdent.",
+    "faire": "Gardez seulement ce que le code ne montre pas. Anthropic conseille moins de 200 lignes, d'autres moins de 100.",
+    "sources": [
+     {
+      "titre": "Guide de Claude Code, Anthropic",
+      "url": "https://code.claude.com/docs/en/best-practices"
+     },
+     {
+      "titre": "Comment le top 1 % utilise Claude Code, Melvynx",
+      "url": "https://www.youtube.com/watch?v=RPS5U6oa03o&t=420s"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Interdire par un réglage, pas par une phrase",
+    "pourquoi": "Une consigne écrite est suivie presque toujours. Pour un fichier de mots de passe, presque ne suffit pas.",
+    "faire": "Dans Claude Code, placez l'interdiction dans les règles de refus (deny) ou dans un hook, un contrôle lancé automatiquement.",
+    "sources": [
+     {
+      "titre": "Guide de Claude Code, Anthropic",
+      "url": "https://code.claude.com/docs/en/best-practices"
+     }
+    ],
+    "verifie": "2026-12-29"
+   },
+   {
+    "titre": "Garder la main sur ce qui ne s'annule pas",
+    "pourquoi": "Un mail piégé peut donner des ordres à un agent, et un envoi ou une suppression ne se rattrape pas toujours.",
+    "faire": "Donnez-lui le moins d'accès possible. Validez vous-même les paiements, les suppressions et les envois.",
+    "sources": [
+     {
+      "titre": "Guide des consignes, Anthropic",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices"
+     },
+     {
+      "titre": "Les agents IA, ça sert vraiment à quelque chose ?, Shubham Sharma",
+      "url": "https://www.youtube.com/watch?v=xjK13eSfyTQ&t=1200s"
+     }
+    ],
+    "verifie": "2026-12-29"
+   }
+  ]
+ }
+]

@@ -2,12 +2,12 @@
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 400 900; font-display: swap; src: url("polices/schibsted-grotesk-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB; }
 :root {
   color-scheme: light;
-  --encre: #17171c; --corail: #ff7a52; --jaune: #ffd45c; --vert: #8fd9a8; --lilas: #b3bcff; --rose: #ff9ec4; --ciel: #8ed4f5;
+  --encre: #17171c; --corail: #ff7a52; --jaune: #ffd45c; --vert: #8fd9a8; --lilas: #b3bcff; --rose: #ff9ec4; --ciel: #8ed4f5; --citron: #d3e86b;
   --elan: cubic-bezier(.16, 1, .3, 1);
 }
 /* Chaque bandeau fournit sa couleur (--c) ; les encres et les filets en découlent. */
 .corail { --c: var(--corail); } .jaune { --c: var(--jaune); } .vert { --c: var(--vert); }
-.lilas { --c: var(--lilas); } .rose { --c: var(--rose); } .ciel { --c: var(--ciel); } .nuit { --c: var(--corail); }
+.lilas { --c: var(--lilas); } .rose { --c: var(--rose); } .ciel { --c: var(--ciel); } .citron { --c: var(--citron); } .nuit { --c: var(--corail); }
 .bande, .porte, .tete {
   --fond: var(--c); --texte: var(--encre); --accent: var(--encre); --surface: #fff;
   --doux: color-mix(in srgb, var(--encre) 84%, var(--c)); --trait: color-mix(in srgb, var(--encre) 26%, var(--c));
@@ -48,9 +48,9 @@ a:hover { text-decoration-color: currentColor; }
 [hidden] { display: none !important; }
 .ic { width: 1.1em; height: 1.1em; flex: none; margin-right: .4em; vertical-align: -.16em; }
 
-.tete .cadre { display: flex; justify-content: space-between; align-items: center; gap: 12px 32px; padding-block: 24px; }
+.tete .cadre { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 32px; padding-block: 24px; }
 .marque { font-weight: 900; font-size: 30px; letter-spacing: -.04em; text-decoration: none; }
-.tete nav { display: flex; gap: 6px; }
+.tete nav { display: flex; flex-wrap: wrap; gap: 6px; }
 .tete nav a { padding: 9px 16px; border-radius: 99px; font-weight: 750; text-decoration: none; }
 .tete nav a:hover { background: color-mix(in srgb, #fff 45%, var(--c)); }
 .tete nav a[aria-current] { background: var(--encre); color: #fff; }
@@ -305,6 +305,12 @@ figcaption { font-size: 15px; color: var(--doux); margin-top: 40px; }
 .brut b, .consigne b { display: block; font-size: 15px; font-weight: 750; }
 .methode p { max-width: 62ch; margin: 0 0 18px; font-size: 19px; }
 
+.conseils > li { grid-template-columns: minmax(0, 1fr); gap: 8px; padding-block: 24px; font-weight: 500; }
+.conseils h3 { margin: 0; font-size: 28px; line-height: 1.12; } .conseils p { margin: 0; max-width: 62ch; }
+.exemple { margin: 8px 0; display: grid; gap: 8px; max-width: 66ch; }
+.exemple div { background: var(--voile); border-radius: 18px; padding: 14px 18px; } .exemple div + div { background: var(--c); color: var(--encre); }
+.exemple dt { font-size: 15px; font-weight: 750; } .exemple dd { margin: 2px 0 0; }
+
 footer { font-size: 15px; } footer .cadre { padding-block: 48px 64px; } footer p { max-width: 85ch; }
 
 @media (max-width: 1000px) {
@@ -321,6 +327,7 @@ footer { font-size: 15px; } footer .cadre { padding-block: 48px 64px; } footer p
   .tete nav { justify-content: space-between; gap: 0; margin-inline: -8px; }
   .tete nav a { padding: 8px 7px; font-size: 13.5px; letter-spacing: -.02em; }
   .tete nav:has(a:nth-child(6)) a { padding-inline: 4px; font-size: 12px; white-space: nowrap; }
+  .tete nav:has(a:nth-child(7)) { display: grid; grid-template-columns: repeat(3, 1fr); } .tete nav:has(a:nth-child(7)) a { font-size: 14px; text-align: center; }
   .tete nav a[href$="index.html"] { display: none; } /* « Hub IA » ramène déjà à l'accueil */
   .heros > .cadre { min-height: calc(92svh - 100px); padding-top: 16px; }
   .heros h1 { font-size: 20.5vw; } .banniere h1 { font-size: min(14.8vw, 90px); }
@@ -344,6 +351,7 @@ footer { font-size: 15px; } footer .cadre { padding-block: 48px 64px; } footer p
   .recit, .cote, .colonnes { grid-template-columns: minmax(0, 1fr); }
   .cote > h2 { position: static; font-size: clamp(40px, 13vw, 72px); }
   .frise > li, .frise.longue > li { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 18px; }
+  .frise.conseils > li { gap: 8px; }
   .frise.etapes > li { grid-template-columns: 44px minmax(0, 1fr); gap: 14px; }
   .filtres input[type=search] { width: 100%; margin: 6px 0 0; } .filtres label:has([type=search]) { width: 100%; }
   .plan { height: 340px; margin-left: 46px; } .colonnes .plan { height: 280px; } .colonnes .gx i { font-size: 11px; letter-spacing: -.03em; }

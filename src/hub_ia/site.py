@@ -18,9 +18,11 @@ DESCRIPTIONS = {
     "nouveautes.html": "Les dernières sorties de modèles et d'outils.",
     "bibliotheque.html": "Des vidéos, des outils et des liens, classés par sujet.",
     "pc.html": "Des modèles gratuits, essayés sur un ordinateur portable.",
+    "pratiques.html": "Mieux demander, vérifier et protéger ses données.",
     "podcast.html": "L'actualité de l'IA en quelques minutes, chaque semaine."}
 PAGE_ERREUR = "404.html"
 PAGE_PC = ("pc.html", "Sur PC")  # au menu dès qu'il y a des mesures
+PAGE_PRATIQUES = ("pratiques.html", "Pratiques")  # au menu dès que config/pratiques.json existe
 LECTURE = 4  # mots lus par seconde, en silence : ordre de grandeur
 PAGE_PODCAST = ("podcast.html", "Podcast")  # au menu dès qu'il y a un épisode
 # Au-delà, une vidéo est « à revérifier ». Les outils changent vite, les fondamentaux non.
@@ -35,8 +37,9 @@ ICONE = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='
          "%3Crect x='9.3' y='6.4' width='1.7' height='3.6' rx='.85' fill='%23fff'/%3E%3C/svg%3E")
 # Une couleur par page : pleine en haut, par touches ensuite.
 COULEURS = {"index.html": "corail", "comparatifs.html": "lilas", "nouveautes.html": "jaune",
-            "bibliotheque.html": "vert", "podcast.html": "rose", "pc.html": "ciel"}
-TEINTES = {"blanc": "#fff", "jaune": "#ffd45c", "vert": "#8fd9a8", "lilas": "#b3bcff", "rose": "#ff9ec4", "corail": "#ff7a52", "ciel": "#8ed4f5"}
+            "bibliotheque.html": "vert", "podcast.html": "rose", "pc.html": "ciel",
+            "pratiques.html": "citron"}
+TEINTES = {"blanc": "#fff", "jaune": "#ffd45c", "vert": "#8fd9a8", "lilas": "#b3bcff", "rose": "#ff9ec4", "corail": "#ff7a52", "ciel": "#8ed4f5", "citron": "#d3e86b"}
 ICONES_USAGES = {
     "conversation": "message-circle", "francais": "languages", "redaction": "pen-line", "maths": "sigma",
     "code-web": "code", "agents": "bot", "vision": "scan-eye", "recherche": "globe", "image": "image",
@@ -135,6 +138,7 @@ def bande(couleur, contenu, classe="", attributs=""):
 
 COEUR = "M0 9C-3 4-10 1-10-4C-10-8-7-10-5-10C-2-10 0-8 0-6C0-8 2-10 5-10C7-10 10-8 10-4C10 1 3 4 0 9Z"
 ACCESSOIRES = {
+    "coche": '<circle class="or" cx="112" cy="-486" r="54"/><path class="arc" d="M86-486 106-464 140-508"/>',
     "couronne": '<path class="or" d="M-80-462-92-548-44-506 0-560 44-506 92-548 80-462Z"/>',
     "casque": '<path class="arc" d="M-138-350V-372A138 128 0 0 1 138-372V-350"/>'
               '<rect class="or" x="-166" y="-396" width="46" height="104" rx="22"/><rect class="or" x="120" y="-396" width="46" height="104" rx="22"/>',
@@ -872,6 +876,36 @@ proposent : plus lent, il aide souvent pour les calculs. Dernière mesure : {der
             + bande("ciel", resultats) + "".join(blocs) + bande("ciel", methode))
 
 
+def page_pratiques(themes, jour):
+    """Conseils écrits à la main dans config/pratiques.json, chacun avec sa source et la date où elle a été relue."""
+    sommaire = "".join(f'<a href="#{t["id"]}">{escape(t["titre"])}</a>' for t in themes)
+    blocs = []
+    for t in themes:
+        fiches = ""
+        for c in t["conseils"]:
+            exemple = (f'<dl class="exemple"><div><dt>Au lieu de</dt><dd>{escape(c["avant"])}</dd></div>'
+                       f'<div><dt>Essayez</dt><dd>{escape(c["apres"])}</dd></div></dl>') if "avant" in c else ""
+            # Une source sans https est une page du site.
+            sources = ", ".join(lien(x["url"], x["titre"]) if ":" in x["url"] else f'<a href="{escape(x["url"])}">{escape(x["titre"])}</a>'
+                                for x in c["sources"])
+            age = (date.fromisoformat(jour[:10]) - date.fromisoformat(c["verifie"])).days
+            etiquettes = "".join(f' <span class="etiquette">{e}</span>' for e, vrai in
+                                 (("avis personnel", c.get("avis")), ("à revérifier", age > FRAICHEUR_DEFAUT)) if vrai)
+            fiches += (f'<li><h3>{escape(c["titre"])}</h3><p>{escape(c["pourquoi"])}</p><p class="faire"><b>À faire.</b> {escape(c["faire"])}</p>'
+                       f'{exemple}<small>Source : {sources}{etiquettes}</small></li>')
+        blocs.append(bande("citron", f'<div class="cote"><h2>{escape(t["titre"])}</h2><ol class="frise conseils">{fiches}</ol></div>',
+                           "theme", f' id="{t["id"]}"'))
+    dates = sorted(c["verifie"] for t in themes for c in t["conseils"])
+    quand = f"le {date_fr(dates[0])}" if dates[0] == dates[-1] else f"entre le {date_fr(dates[0])} et le {date_fr(dates[-1])}"
+    note = (f'<p class="legende">Sources relues {quand}. Au bout de {FRAICHEUR_DEFAUT} jours, un conseil est marqué « à revérifier ». '
+            "« Avis personnel » : le conseil d'un vidéaste, à prendre comme tel. Les guides d'Anthropic parlent de Claude ; "
+            "les conseils retenus ici ont du sens avec les autres IA, mais les réglages changent d'un outil à l'autre.</p>")
+    html = (banniere("Bonnes pratiques", "Tout le monde se sert de l'IA. Quelques habitudes suffisent pour s'en servir mieux.",
+                     robot("blanc", "", "coche"), "citron")
+            + bande("citron", f'<nav class="sommaire" aria-label="Thèmes">{sommaire}</nav>{note}') + "".join(blocs))
+    return re.sub(r"(?<=«) | (?=[»:;?!€])", "\u00a0", html)  # pas de guillemet ni de « ? » seul en début de ligne
+
+
 # --- Génération --------------------------------------------------------------
 
 def construire(racine, brouillons=False):
@@ -897,6 +931,10 @@ def construire(racine, brouillons=False):
     essais = stockage.lire(donnees / "mesures.json", None)
     if essais:
         pages = pages[:3] + [PAGE_PC] + pages[3:]
+    conseils = stockage.lire(racine / "config/pratiques.json", None)
+    if conseils:
+        i = pages.index(("bibliotheque.html", "Bibliothèque"))
+        pages = pages[:i] + [PAGE_PRATIQUES] + pages[i:]
     reglages_podcast = stockage.lire(racine / "config/podcast.json", None)
     adresse = reglages_podcast["adresse"]
     supplement = {
@@ -909,6 +947,10 @@ def construire(racine, brouillons=False):
         supplement["pc.html"] = page("pc.html", "L'IA sur un PC ordinaire | Hub IA",
                                      "Des modèles d'IA gratuits mesurés sur un ordinateur portable : vitesse, mémoire et réponses.",
                                      page_pc(essais), collecte, pages, adresse)
+    if conseils:
+        supplement["pratiques.html"] = page("pratiques.html", "Bonnes pratiques avec l'IA | Hub IA",
+                                            "Bien demander, vérifier la réponse, protéger ses données : des conseils simples, avec leur source.",
+                                            page_pratiques(conseils, collecte), collecte, pages, adresse)
     return {
         "index.html": page("index.html", "Hub IA : quel modèle pour quel usage",
                            "Les meilleurs modèles d'IA par usage, leurs prix et les dernières sorties.",

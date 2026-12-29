@@ -223,6 +223,39 @@ class Pages(unittest.TestCase):
         self.assertIn("plus vite qu'on ne lit", html)
         self.assertIn("0 sur 3", html)
 
+    def test_page_pratiques(self):
+        fichier = self.racine / "config/pratiques.json"
+        def conseil(titre, verifie, **k):
+            return {"titre": titre, "pourquoi": PIEGE, "faire": PIEGE, "sources": [{"titre": PIEGE, "url": "https://a.test"}], "verifie": verifie, **k}
+        # Données collectées le 23 décembre 2026 : 90 jours avant, c'est le 24 septembre.
+        fichier.write_text(json.dumps([{"id": "t", "titre": PIEGE, "conseils": [
+            conseil("limite", "2026-09-24", avant=PIEGE, apres=PIEGE), conseil("vieux", "2026-09-23"), conseil("video", "2026-12-20", avis=True)]}]))
+        pages = site.construire(self.racine)
+        html = pages["pratiques.html"]
+        self.assertNotIn(PIEGE, html)
+        fiches = dict(re.findall(r"<li><h3>(\w+)</h3>(.*?)</li>", html, re.S))
+        self.assertEqual([n for n, f in fiches.items() if "à revérifier" in f], ["vieux"])
+        self.assertEqual([n for n, f in fiches.items() if "avis personnel" in f], ["video"])
+        self.assertEqual([n for n, f in fiches.items() if "Au lieu de" in f], ["limite"])
+        self.assertIn('href="pratiques.html"', pages["index.html"])
+        fichier.unlink()
+        sans = site.construire(self.racine)
+        self.assertNotIn("pratiques.html", sans)
+        self.assertNotIn("pratiques.html", sans["index.html"])
+
+    def test_conseils_publies(self):
+        """Chaque conseil a une source lisible ; une source interne ou un repère mène à une vraie page."""
+        self.ecrire("mesures.json", MESURES)
+        pages = site.construire(self.racine)
+        themes = json.loads((RACINE / "config/pratiques.json").read_text())
+        for t in themes:
+            self.assertIn(f'id="{t["id"]}"', pages["pratiques.html"])
+            for c in t["conseils"]:
+                self.assertTrue(c["sources"], c["titre"])
+                self.assertEqual("avant" in c, "apres" in c, c["titre"])
+                for x in c["sources"]:
+                    self.assertTrue(x["url"].startswith("https://") or x["url"] in pages, x["url"])
+
     def test_page_introuvable(self):
         """Affichée à n'importe quelle profondeur : chaque lien part de la racine du site et mène à un fichier publié."""
         pages = site.construire(self.racine)

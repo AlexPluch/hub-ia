@@ -16,6 +16,7 @@ IMAGES = {  # page : (titre, phrase, robots)
                     (("jaune", "2"), ("blanc", "1", "couronne"), ("rose", "3"))),
     "nouveautes": ("Nouveautés", "Les sorties de modèles et d’outils d’IA.", (("blanc", "", "porte-voix"),)),
     "pc": ("L’IA sur PC", "Des modèles gratuits, mesurés sur un portable ordinaire.", (("blanc", "", "casque"),)),
+    "pratiques": ("Bonnes<br>pratiques", "", (("blanc", "", "coche"),)),
     "bibliotheque": ("Bibliothèque", "Vidéos et outils sur l’IA, classés par sujet.", (("blanc", "", "livre"),)),
     "podcast": ("Podcast", "L’actualité de l’IA en quelques minutes.", (("blanc", "", "casque"),)),
 }
