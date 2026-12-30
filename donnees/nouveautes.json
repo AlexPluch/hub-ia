@@ -1,5 +1,50 @@
 [
  {
+  "id": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc1",
+  "date": "2026-12-30",
+  "type": "outil",
+  "editeur": "Ollama",
+  "titre": "Ollama v0.41.0-rc1",
+  "lien": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc1",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.3",
+  "date": "2026-12-30",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@3.8.3",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.3",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.7",
+  "date": "2026-12-30",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@3.7.7",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.7",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.22",
+  "date": "2026-12-30",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@2.50.22",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.22",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc0",
+  "date": "2026-12-29",
+  "type": "outil",
+  "editeur": "Ollama",
+  "titre": "Ollama v0.41.0-rc0",
+  "lien": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc0",
+  "mineure": true
+ },
+ {
   "id": "https://github.com/n8n-io/n8n/releases/tag/v1",
   "date": "2026-12-29",
   "type": "outil",
@@ -25,6 +70,24 @@
   "titre": "n8n@1.123.113",
   "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%401.123.113",
   "mineure": true
+ },
+ {
+  "id": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+  "date": "2026-12-29",
+  "type": "annonce",
+  "editeur": "Google",
+  "titre": "60 of our biggest announcements in 2026",
+  "lien": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+  "mineure": false
+ },
+ {
+  "id": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+  "date": "2026-12-29",
+  "type": "annonce",
+  "editeur": "Google",
+  "titre": "The latest AI news we announced in December 2026",
+  "lien": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+  "mineure": false
  },
  {
   "id": "https://github.com/openai/codex/releases/tag/rust-v0.181.0-alpha.34",

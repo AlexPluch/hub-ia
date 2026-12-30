@@ -4450,369 +4450,369 @@
   "lien": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset",
   "licence_donnees": "CC-BY-4.0",
   "unite": "score Arena",
-  "date": "2026-12-28",
+  "date": "2026-12-29",
   "modeles": [
    {
     "rang": 1,
     "nom": "GPT-6.3 Astra (Max)",
     "editeur": "openai",
     "licence": "Proprietary",
-    "score": 1936.1,
-    "bas": 1918.1,
-    "haut": 1954.1,
-    "votes": 2265,
+    "score": 1932.9,
+    "bas": 1915.0,
+    "haut": 1950.8,
+    "votes": 2279,
     "prix_cle": "openai/gpt-6.3-astra"
    },
    {
     "rang": 2,
-    "nom": "Claude Opus 5.6 (High)",
+    "nom": "Claude Opus 5.6 (Max)",
     "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1861.2,
-    "bas": 1843.8,
-    "haut": 1878.6,
-    "votes": 2070,
+    "score": 1913.8,
+    "bas": 1893.5,
+    "haut": 1934.1,
+    "votes": 1844,
     "prix_cle": "anthropic/claude-opus-5-6"
    },
    {
     "rang": 3,
-    "nom": "Claude Opus 5.5 (Max)",
+    "nom": "Claude Opus 5.6 (High)",
     "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1820.5,
-    "bas": 1811.3,
-    "haut": 1829.7,
-    "votes": 7073,
-    "prix_cle": "anthropic/claude-opus-5-5"
+    "score": 1862.2,
+    "bas": 1845.1,
+    "haut": 1879.3,
+    "votes": 2170,
+    "prix_cle": "anthropic/claude-opus-5-6"
    },
    {
     "rang": 4,
-    "nom": "Claude Fable 5.2 (xHigh)",
+    "nom": "Claude Opus 5.5 (Max)",
     "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1815.9,
-    "bas": 1804.5,
-    "haut": 1827.2,
-    "votes": 4026,
-    "prix_cle": "anthropic/claude-fable-5-2"
+    "score": 1820.8,
+    "bas": 1811.6,
+    "haut": 1830.0,
+    "votes": 7148,
+    "prix_cle": "anthropic/claude-opus-5-5"
    },
    {
     "rang": 5,
+    "nom": "Claude Fable 5.2 (xHigh)",
+    "editeur": "anthropic",
+    "licence": "Proprietary",
+    "score": 1815.7,
+    "bas": 1804.4,
+    "haut": 1827.0,
+    "votes": 4090,
+    "prix_cle": "anthropic/claude-fable-5-2"
+   },
+   {
+    "rang": 6,
     "nom": "GPT-6.2 Astra (Max)",
     "editeur": "openai",
     "licence": "Proprietary",
     "score": 1778.4,
     "bas": 1768.0,
     "haut": 1788.8,
-    "votes": 4558,
+    "votes": 4575,
     "prix_cle": "openai/gpt-6.2-astra"
    },
    {
-    "rang": 6,
+    "rang": 7,
     "nom": "Kimi K3.2 Flash (Max)",
     "editeur": "moonshot",
     "licence": "Proprietary",
-    "score": 1773.4,
-    "bas": 1760.2,
-    "haut": 1786.5,
-    "votes": 3204,
+    "score": 1771.5,
+    "bas": 1758.9,
+    "haut": 1784.1,
+    "votes": 3545,
     "prix_cle": "moonshotai/kimi-k3.2-flash"
    },
    {
-    "rang": 7,
+    "rang": 8,
     "nom": "Claude Sonnet 5.5 (xHigh)",
     "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1769.6,
-    "bas": 1761.6,
-    "haut": 1777.6,
-    "votes": 9210,
+    "score": 1769.4,
+    "bas": 1761.4,
+    "haut": 1777.3,
+    "votes": 9305,
     "prix_cle": "anthropic/claude-sonnet-5-5"
    },
    {
-    "rang": 8,
+    "rang": 9,
     "nom": "GPT-6 Astra (Max)",
     "editeur": "openai",
     "licence": "Proprietary",
     "score": 1765.8,
-    "bas": 1758.3,
-    "haut": 1773.2,
-    "votes": 11313,
+    "bas": 1758.4,
+    "haut": 1773.3,
+    "votes": 11328,
     "prix_cle": "openai/gpt-6-astra"
    },
    {
-    "rang": 9,
+    "rang": 10,
     "nom": "Gemini 4 Neon (xHigh)",
     "editeur": "google",
     "licence": "Proprietary",
-    "score": 1760.8,
-    "bas": 1751.5,
-    "haut": 1770.0,
-    "votes": 5562,
+    "score": 1759.9,
+    "bas": 1750.7,
+    "haut": 1769.0,
+    "votes": 5624,
     "prix_cle": "google/gemini-4-neon"
    },
    {
-    "rang": 10,
+    "rang": 11,
     "nom": "Gemini 4 Carbon (High)",
     "editeur": "google",
     "licence": "Proprietary",
-    "score": 1758.7,
-    "bas": 1749.3,
-    "haut": 1768.0,
-    "votes": 5910,
+    "score": 1757.9,
+    "bas": 1748.6,
+    "haut": 1767.1,
+    "votes": 6001,
     "prix_cle": "google/gemini-4-carbon"
    },
    {
-    "rang": 11,
+    "rang": 12,
     "nom": "GPT-6.2 Sol (Max)",
     "editeur": "openai",
     "licence": "Proprietary",
-    "score": 1756.2,
-    "bas": 1745.8,
-    "haut": 1766.5,
-    "votes": 4577,
+    "score": 1756.0,
+    "bas": 1745.7,
+    "haut": 1766.4,
+    "votes": 4585,
     "prix_cle": "openai/gpt-6.2-sol"
    },
    {
-    "rang": 12,
+    "rang": 13,
     "nom": "Gemini Helium (xHigh)",
     "editeur": "google",
     "licence": "Proprietary",
-    "score": 1754.5,
-    "bas": 1740.7,
-    "haut": 1768.3,
-    "votes": 3092,
+    "score": 1754.4,
+    "bas": 1740.6,
+    "haut": 1768.2,
+    "votes": 3089,
     "prix_cle": "google/gemini-helium"
    },
    {
-    "rang": 13,
+    "rang": 14,
     "nom": "GPT-6.1 Sol (Max)",
     "editeur": "openai",
     "licence": "Proprietary",
-    "score": 1750.0,
-    "bas": 1741.9,
-    "haut": 1758.0,
-    "votes": 8703,
+    "score": 1750.2,
+    "bas": 1742.2,
+    "haut": 1758.2,
+    "votes": 8788,
     "prix_cle": "openai/gpt-6.1-sol"
-   },
-   {
-    "rang": 14,
-    "nom": "Claude Fable 5.1 (Max)",
-    "editeur": "anthropic",
-    "licence": "Proprietary",
-    "score": 1740.9,
-    "bas": 1734.0,
-    "haut": 1747.8,
-    "votes": 12741,
-    "prix_cle": "anthropic/claude-fable-5-1"
    },
    {
     "rang": 15,
     "nom": "MAI-Code-2.1",
     "editeur": "microsoft-ai",
     "licence": "Proprietary",
-    "score": 1740.1,
-    "bas": 1723.2,
-    "haut": 1757.1,
-    "votes": 1477,
+    "score": 1742.0,
+    "bas": 1725.4,
+    "haut": 1758.6,
+    "votes": 1562,
     "prix_cle": null
    },
    {
     "rang": 16,
-    "nom": "Qwen4-Max (xHigh)",
-    "editeur": "alibaba",
+    "nom": "Claude Fable 5.1 (Max)",
+    "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1734.9,
-    "bas": 1723.9,
-    "haut": 1746.0,
-    "votes": 3586,
-    "prix_cle": "alibaba/qwen4-max"
+    "score": 1740.2,
+    "bas": 1733.3,
+    "haut": 1747.1,
+    "votes": 12821,
+    "prix_cle": "anthropic/claude-fable-5-1"
    },
    {
     "rang": 17,
     "nom": "MiniMax-M4",
     "editeur": "minimax",
     "licence": "Proprietary",
-    "score": 1734.8,
-    "bas": 1723.5,
-    "haut": 1746.0,
-    "votes": 3445,
+    "score": 1734.6,
+    "bas": 1723.4,
+    "haut": 1745.8,
+    "votes": 3522,
     "prix_cle": "minimax/MiniMax-M4"
    },
    {
     "rang": 18,
-    "nom": "Muse Wonder Full (Max)",
-    "editeur": "meta",
+    "nom": "Qwen4-Max (xHigh)",
+    "editeur": "alibaba",
     "licence": "Proprietary",
-    "score": 1722.0,
-    "bas": 1707.4,
-    "haut": 1736.5,
-    "votes": 2015,
-    "prix_cle": null
+    "score": 1733.7,
+    "bas": 1722.7,
+    "haut": 1744.7,
+    "votes": 3648,
+    "prix_cle": "alibaba/qwen4-max"
    },
    {
     "rang": 19,
-    "nom": "Claude Sonnet 5.5 (High)",
-    "editeur": "anthropic",
+    "nom": "Muse Wonder Full (Max)",
+    "editeur": "meta",
     "licence": "Proprietary",
-    "score": 1710.4,
-    "bas": 1703.3,
-    "haut": 1717.5,
-    "votes": 11358,
-    "prix_cle": "anthropic/claude-sonnet-5-5"
+    "score": 1721.6,
+    "bas": 1707.1,
+    "haut": 1736.1,
+    "votes": 2021,
+    "prix_cle": null
    },
    {
     "rang": 20,
-    "nom": "Gemini 4 Hydrogen (xHigh)",
-    "editeur": "google",
+    "nom": "Claude Sonnet 5.5 (High)",
+    "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1697.2,
-    "bas": 1687.7,
-    "haut": 1706.6,
-    "votes": 5102,
-    "prix_cle": "google/gemini-4-hydrogen"
+    "score": 1710.1,
+    "bas": 1703.1,
+    "haut": 1717.2,
+    "votes": 11469,
+    "prix_cle": "anthropic/claude-sonnet-5-5"
    },
    {
     "rang": 21,
-    "nom": "DeepSeek-V4.1-Flash-20261214 (Max)",
-    "editeur": "deepseek",
-    "licence": "MIT",
-    "score": 1694.5,
-    "bas": 1686.4,
-    "haut": 1702.6,
-    "votes": 9552,
-    "prix_cle": "deepseek/deepseek-flash"
+    "nom": "Gemini 4 Hydrogen (xHigh)",
+    "editeur": "google",
+    "licence": "Proprietary",
+    "score": 1698.0,
+    "bas": 1688.7,
+    "haut": 1707.4,
+    "votes": 5189,
+    "prix_cle": "google/gemini-4-hydrogen"
    },
    {
     "rang": 22,
-    "nom": "GLM-5.4 (Max)",
-    "editeur": "zai",
-    "licence": "GLM-5.4 License",
-    "score": 1694.1,
-    "bas": 1684.2,
-    "haut": 1704.1,
-    "votes": 4326,
-    "prix_cle": "zai/glm-5.4"
+    "nom": "DeepSeek-V4.1-Flash-20261214 (Max)",
+    "editeur": "deepseek",
+    "licence": "MIT",
+    "score": 1695.5,
+    "bas": 1687.7,
+    "haut": 1703.3,
+    "votes": 10372,
+    "prix_cle": "deepseek/deepseek-flash"
    },
    {
     "rang": 23,
     "nom": "GPT-6.1 Terra (Max)",
     "editeur": "openai",
     "licence": "Proprietary",
-    "score": 1693.8,
-    "bas": 1685.6,
-    "haut": 1702.1,
-    "votes": 7520,
+    "score": 1694.0,
+    "bas": 1685.8,
+    "haut": 1702.3,
+    "votes": 7530,
     "prix_cle": "openai/gpt-6.1-terra"
    },
    {
     "rang": 24,
-    "nom": "Claude Opus 5 (Max)",
-    "editeur": "anthropic",
-    "licence": "Proprietary",
-    "score": 1691.9,
-    "bas": 1685.8,
-    "haut": 1698.1,
-    "votes": 19221,
-    "prix_cle": "anthropic/claude-opus-5"
+    "nom": "GLM-5.4 (Max)",
+    "editeur": "zai",
+    "licence": "GLM-5.4 License",
+    "score": 1693.3,
+    "bas": 1683.5,
+    "haut": 1703.1,
+    "votes": 4406,
+    "prix_cle": "zai/glm-5.4"
    },
    {
     "rang": 25,
+    "nom": "Claude Opus 5 (Max)",
+    "editeur": "anthropic",
+    "licence": "Proprietary",
+    "score": 1691.8,
+    "bas": 1685.7,
+    "haut": 1697.8,
+    "votes": 19255,
+    "prix_cle": "anthropic/claude-opus-5"
+   },
+   {
+    "rang": 26,
     "nom": "Gemini 4 Argon (High)",
     "editeur": "google",
     "licence": "Proprietary",
     "score": 1684.1,
     "bas": 1676.1,
-    "haut": 1692.1,
-    "votes": 7923,
+    "haut": 1692.0,
+    "votes": 7938,
     "prix_cle": "google/gemini-4-argon"
    },
    {
-    "rang": 26,
+    "rang": 27,
     "nom": "Kimi K3.1 Pro (Max)",
     "editeur": "moonshot",
     "licence": "Kimi K3.1 Pro License",
-    "score": 1682.7,
-    "bas": 1674.9,
-    "haut": 1690.5,
-    "votes": 8486,
+    "score": 1681.8,
+    "bas": 1674.0,
+    "haut": 1689.5,
+    "votes": 8588,
     "prix_cle": "moonshotai/kimi-k3.1-pro"
    },
    {
-    "rang": 27,
+    "rang": 28,
     "nom": "GPT-6 Sol (Max)",
     "editeur": "openai",
     "licence": "Proprietary",
     "score": 1673.9,
-    "bas": 1666.7,
-    "haut": 1681.0,
-    "votes": 10318,
+    "bas": 1666.8,
+    "haut": 1681.1,
+    "votes": 10323,
     "prix_cle": "openai/gpt-6-sol"
    },
    {
-    "rang": 28,
+    "rang": 29,
     "nom": "Seed-2.2-turbo",
     "editeur": "bytedance",
     "licence": "Proprietary",
-    "score": 1670.7,
-    "bas": 1657.6,
-    "haut": 1683.9,
-    "votes": 2304,
-    "prix_cle": null
-   },
-   {
-    "rang": 29,
-    "nom": "Qwen3.8-Max",
-    "editeur": "alibaba",
-    "licence": "Proprietary",
-    "score": 1670.7,
+    "score": 1671.4,
     "bas": 1658.5,
-    "haut": 1682.9,
-    "votes": 3327,
-    "prix_cle": "alibaba/qwen3.8-max"
+    "haut": 1684.4,
+    "votes": 2399,
+    "prix_cle": null
    },
    {
     "rang": 30,
-    "nom": "Qwen3.8-Max (0902)",
+    "nom": "Qwen3.8-Max",
     "editeur": "alibaba",
     "licence": "Proprietary",
-    "score": 1668.0,
-    "bas": 1663.1,
-    "haut": 1673.0,
-    "votes": 36874,
-    "prix_cle": null
+    "score": 1670.5,
+    "bas": 1658.3,
+    "haut": 1682.6,
+    "votes": 3328,
+    "prix_cle": "alibaba/qwen3.8-max"
    },
    {
     "rang": 31,
-    "nom": "Kimi K3 (Max)",
-    "editeur": "moonshot",
-    "licence": "Kimi K3 license",
-    "score": 1658.5,
-    "bas": 1653.1,
-    "haut": 1663.8,
-    "votes": 25669,
-    "prix_cle": "moonshotai/kimi-k3"
+    "nom": "Qwen3.8-Max (0902)",
+    "editeur": "alibaba",
+    "licence": "Proprietary",
+    "score": 1668.1,
+    "bas": 1663.1,
+    "haut": 1673.0,
+    "votes": 37247,
+    "prix_cle": null
    },
    {
     "rang": 32,
-    "nom": "Mistral 5 Flash (max)",
-    "editeur": "mistral",
-    "licence": "Mistral Ecosystem Open-Weight 5",
-    "score": 1657.9,
-    "bas": 1644.7,
-    "haut": 1671.1,
-    "votes": 2735,
-    "prix_cle": "mistral/mistral-5-flash"
+    "nom": "Kimi K3 (Max)",
+    "editeur": "moonshot",
+    "licence": "Kimi K3 license",
+    "score": 1658.7,
+    "bas": 1653.4,
+    "haut": 1664.0,
+    "votes": 25762,
+    "prix_cle": "moonshotai/kimi-k3"
    },
    {
     "rang": 33,
     "nom": "DeepSeek-V4.1-Flash-20261017 (Max)",
     "editeur": "deepseek",
     "licence": "MIT",
-    "score": 1657.3,
-    "bas": 1651.8,
-    "haut": 1662.8,
-    "votes": 25560,
+    "score": 1657.0,
+    "bas": 1651.5,
+    "haut": 1662.5,
+    "votes": 25545,
     "prix_cle": null
    },
    {
@@ -4823,282 +4823,282 @@
     "score": 1656.7,
     "bas": 1651.5,
     "haut": 1662.0,
-    "votes": 26369,
+    "votes": 26412,
     "prix_cle": "anthropic/claude-opus-5"
    },
    {
     "rang": 35,
-    "nom": "Muse Ember 1.1 (Max)",
-    "editeur": "meta",
-    "licence": "Proprietary",
-    "score": 1655.2,
-    "bas": 1644.7,
-    "haut": 1665.7,
-    "votes": 3850,
-    "prix_cle": "meta/muse-ember-1.1"
+    "nom": "Mistral 5 Flash (max)",
+    "editeur": "mistral",
+    "licence": "Mistral Ecosystem Open-Weight 5",
+    "score": 1655.9,
+    "bas": 1642.9,
+    "haut": 1669.0,
+    "votes": 2829,
+    "prix_cle": "mistral/mistral-5-flash"
    },
    {
     "rang": 36,
-    "nom": "Muse Spark 1.3 (Max)",
+    "nom": "Muse Ember 1.1 (Max)",
     "editeur": "meta",
     "licence": "Proprietary",
-    "score": 1652.2,
-    "bas": 1646.1,
-    "haut": 1658.4,
-    "votes": 16173,
-    "prix_cle": "meta/muse-spark-1.3"
+    "score": 1655.7,
+    "bas": 1645.3,
+    "haut": 1666.1,
+    "votes": 3944,
+    "prix_cle": "meta/muse-ember-1.1"
    },
    {
     "rang": 37,
+    "nom": "Muse Spark 1.3 (Max)",
+    "editeur": "meta",
+    "licence": "Proprietary",
+    "score": 1651.7,
+    "bas": 1645.5,
+    "haut": 1657.8,
+    "votes": 16284,
+    "prix_cle": "meta/muse-spark-1.3"
+   },
+   {
+    "rang": 38,
     "nom": "Hy4",
     "editeur": "tencent",
     "licence": "Proprietary",
     "score": 1651.3,
     "bas": 1643.0,
-    "haut": 1659.7,
-    "votes": 6600,
+    "haut": 1659.6,
+    "votes": 6670,
     "prix_cle": null
    },
    {
-    "rang": 38,
+    "rang": 39,
     "nom": "Muse Wonder (Max)",
     "editeur": "meta",
     "licence": "Proprietary",
-    "score": 1642.3,
-    "bas": 1634.9,
-    "haut": 1649.7,
-    "votes": 9452,
+    "score": 1642.4,
+    "bas": 1635.1,
+    "haut": 1649.8,
+    "votes": 9564,
     "prix_cle": "meta/muse-wonder-1.0"
    },
    {
-    "rang": 39,
+    "rang": 40,
     "nom": "Grok 4.7 (xHigh)",
     "editeur": "xai",
     "licence": "Proprietary",
-    "score": 1641.4,
-    "bas": 1634.5,
-    "haut": 1648.2,
-    "votes": 11704,
+    "score": 1641.2,
+    "bas": 1634.3,
+    "haut": 1648.0,
+    "votes": 11776,
     "prix_cle": "xai/grok-4.7"
    },
    {
-    "rang": 40,
+    "rang": 41,
     "nom": "Inkling 2 Small",
     "editeur": "thinky",
     "licence": "Apache 2.0",
     "score": 1639.5,
-    "bas": 1621.8,
+    "bas": 1621.9,
     "haut": 1657.1,
-    "votes": 1215,
+    "votes": 1220,
     "prix_cle": null
-   },
-   {
-    "rang": 41,
-    "nom": "MiMo-V2.6-Flash",
-    "editeur": "xiaomi",
-    "licence": "MIT",
-    "score": 1635.7,
-    "bas": 1628.8,
-    "haut": 1642.5,
-    "votes": 12000,
-    "prix_cle": "xiaomi/mimo-v2.6-flash"
    },
    {
     "rang": 42,
-    "nom": "Hy4.1 Flash (High)",
-    "editeur": "tencent",
-    "licence": "tencent-hy-license",
-    "score": 1632.2,
-    "bas": 1618.1,
-    "haut": 1646.3,
-    "votes": 2254,
-    "prix_cle": null
+    "nom": "MiMo-V2.6-Flash",
+    "editeur": "xiaomi",
+    "licence": "MIT",
+    "score": 1635.5,
+    "bas": 1628.6,
+    "haut": 1642.3,
+    "votes": 12010,
+    "prix_cle": "xiaomi/mimo-v2.6-flash"
    },
    {
     "rang": 43,
-    "nom": "Hy4 preview",
+    "nom": "Hy4.1 Flash (High)",
     "editeur": "tencent",
-    "licence": "Apache 2.0",
-    "score": 1630.7,
-    "bas": 1620.9,
-    "haut": 1640.5,
-    "votes": 4511,
+    "licence": "tencent-hy-license",
+    "score": 1632.3,
+    "bas": 1618.2,
+    "haut": 1646.4,
+    "votes": 2253,
     "prix_cle": null
    },
    {
     "rang": 44,
-    "nom": "Qwen3.8-Flash-Next",
-    "editeur": "alibaba",
-    "licence": "qwen-community-1.0",
-    "score": 1627.9,
-    "bas": 1621.5,
-    "haut": 1634.2,
-    "votes": 14713,
+    "nom": "Hy4 preview",
+    "editeur": "tencent",
+    "licence": "Apache 2.0",
+    "score": 1630.6,
+    "bas": 1620.7,
+    "haut": 1640.4,
+    "votes": 4512,
     "prix_cle": null
    },
    {
     "rang": 45,
-    "nom": "MiMo-V2.6-Pro",
-    "editeur": "xiaomi",
-    "licence": "MIT",
-    "score": 1626.6,
-    "bas": 1620.1,
-    "haut": 1633.2,
-    "votes": 13668,
-    "prix_cle": "xiaomi/mimo-v2.6-pro"
+    "nom": "Qwen3.8-Flash-Next",
+    "editeur": "alibaba",
+    "licence": "qwen-community-1.0",
+    "score": 1628.0,
+    "bas": 1621.6,
+    "haut": 1634.3,
+    "votes": 14822,
+    "prix_cle": null
    },
    {
     "rang": 46,
-    "nom": "Claude Fable 5 (High)",
-    "editeur": "anthropic",
-    "licence": "Proprietary",
-    "score": 1625.3,
-    "bas": 1619.4,
-    "haut": 1631.3,
-    "votes": 16652,
-    "prix_cle": "anthropic/claude-fable-5"
+    "nom": "MiMo-V2.6-Pro",
+    "editeur": "xiaomi",
+    "licence": "MIT",
+    "score": 1626.9,
+    "bas": 1620.3,
+    "haut": 1633.4,
+    "votes": 13669,
+    "prix_cle": "xiaomi/mimo-v2.6-pro"
    },
    {
     "rang": 47,
-    "nom": "GLM-5.3 (Max)",
-    "editeur": "zai",
-    "licence": "MIT",
-    "score": 1620.2,
-    "bas": 1614.1,
-    "haut": 1626.3,
-    "votes": 16461,
-    "prix_cle": "zai/glm-5.3"
+    "nom": "Claude Fable 5 (High)",
+    "editeur": "anthropic",
+    "licence": "Proprietary",
+    "score": 1625.5,
+    "bas": 1619.5,
+    "haut": 1631.5,
+    "votes": 16669,
+    "prix_cle": "anthropic/claude-fable-5"
    },
    {
     "rang": 48,
-    "nom": "Grok 4.6 (High)",
-    "editeur": "xai",
-    "licence": "Proprietary",
-    "score": 1618.7,
-    "bas": 1611.8,
-    "haut": 1625.7,
-    "votes": 11928,
-    "prix_cle": "xai/grok-4.6"
+    "nom": "GLM-5.3 (Max)",
+    "editeur": "zai",
+    "licence": "MIT",
+    "score": 1619.9,
+    "bas": 1613.9,
+    "haut": 1626.0,
+    "votes": 16608,
+    "prix_cle": "zai/glm-5.3"
    },
    {
     "rang": 49,
-    "nom": "Ernie 5.5 Flash Preview",
-    "editeur": "baidu",
-    "licence": "Apache 2.0",
-    "score": 1617.6,
-    "bas": 1600.5,
-    "haut": 1634.6,
-    "votes": 1341,
-    "prix_cle": null
+    "nom": "Grok 4.6 (High)",
+    "editeur": "xai",
+    "licence": "Proprietary",
+    "score": 1618.5,
+    "bas": 1611.6,
+    "haut": 1625.4,
+    "votes": 11942,
+    "prix_cle": "xai/grok-4.6"
    },
    {
     "rang": 50,
-    "nom": "Muse Spark 1.3 (xHigh)",
-    "editeur": "meta",
-    "licence": "Proprietary",
-    "score": 1616.7,
-    "bas": 1610.5,
-    "haut": 1622.8,
-    "votes": 15596,
-    "prix_cle": "meta/muse-spark-1.3"
-   },
-   {
-    "rang": 51,
-    "nom": "GPT-5.6 Sol (xHigh, Codex Harness)",
-    "editeur": "openai",
-    "licence": "Proprietary",
-    "score": 1615.6,
-    "bas": 1609.9,
-    "haut": 1621.3,
-    "votes": 18543,
+    "nom": "Ernie 5.5 Flash Preview",
+    "editeur": "baidu",
+    "licence": "Apache 2.0",
+    "score": 1618.0,
+    "bas": 1601.0,
+    "haut": 1635.1,
+    "votes": 1336,
     "prix_cle": null
    },
    {
+    "rang": 51,
+    "nom": "Muse Spark 1.3 (xHigh)",
+    "editeur": "meta",
+    "licence": "Proprietary",
+    "score": 1616.4,
+    "bas": 1610.3,
+    "haut": 1622.6,
+    "votes": 15707,
+    "prix_cle": "meta/muse-spark-1.3"
+   },
+   {
     "rang": 52,
-    "nom": "Ergo",
-    "editeur": "amazon",
-    "licence": "Amazon Ergo Open-Weights License",
-    "score": 1612.3,
-    "bas": 1600.6,
-    "haut": 1624.0,
-    "votes": 2965,
+    "nom": "GPT-5.6 Sol (xHigh, Codex Harness)",
+    "editeur": "openai",
+    "licence": "Proprietary",
+    "score": 1615.5,
+    "bas": 1609.7,
+    "haut": 1621.2,
+    "votes": 18575,
     "prix_cle": null
    },
    {
     "rang": 53,
-    "nom": "GLM-5.3-Flash",
-    "editeur": "zai",
-    "licence": "MIT",
-    "score": 1612.2,
-    "bas": 1606.6,
-    "haut": 1617.8,
-    "votes": 28325,
-    "prix_cle": "zai/glm-5.3-flash"
-   },
-   {
-    "rang": 54,
-    "nom": "GLM-5.2 (Max)",
-    "editeur": "zai",
-    "licence": "MIT",
-    "score": 1608.2,
-    "bas": 1602.3,
-    "haut": 1614.1,
-    "votes": 17633,
-    "prix_cle": "zai/glm-5.2"
-   },
-   {
-    "rang": 55,
-    "nom": "Mistral 5 Nano (max)",
-    "editeur": "mistral",
-    "licence": "Mistral Ecosystem Open-Weight 5",
-    "score": 1604.9,
-    "bas": 1591.7,
-    "haut": 1618.1,
-    "votes": 2808,
-    "prix_cle": "mistral/mistral-5-nano"
-   },
-   {
-    "rang": 56,
-    "nom": "U2 Flash",
-    "editeur": "unisound",
-    "licence": "Proprietary",
-    "score": 1604.3,
-    "bas": 1587.7,
-    "haut": 1620.8,
-    "votes": 1473,
+    "nom": "Ergo",
+    "editeur": "amazon",
+    "licence": "Amazon Ergo Open-Weights License",
+    "score": 1613.0,
+    "bas": 1601.5,
+    "haut": 1624.5,
+    "votes": 3057,
     "prix_cle": null
    },
    {
+    "rang": 54,
+    "nom": "GLM-5.3-Flash",
+    "editeur": "zai",
+    "licence": "MIT",
+    "score": 1612.1,
+    "bas": 1606.5,
+    "haut": 1617.6,
+    "votes": 28517,
+    "prix_cle": "zai/glm-5.3-flash"
+   },
+   {
+    "rang": 55,
+    "nom": "GLM-5.2 (Max)",
+    "editeur": "zai",
+    "licence": "MIT",
+    "score": 1608.1,
+    "bas": 1602.2,
+    "haut": 1614.0,
+    "votes": 17663,
+    "prix_cle": "zai/glm-5.2"
+   },
+   {
+    "rang": 56,
+    "nom": "Mistral 5 Nano (max)",
+    "editeur": "mistral",
+    "licence": "Mistral Ecosystem Open-Weight 5",
+    "score": 1606.6,
+    "bas": 1593.6,
+    "haut": 1619.7,
+    "votes": 2911,
+    "prix_cle": "mistral/mistral-5-nano"
+   },
+   {
     "rang": 57,
+    "nom": "U2 Flash",
+    "editeur": "unisound",
+    "licence": "Proprietary",
+    "score": 1603.7,
+    "bas": 1587.1,
+    "haut": 1620.2,
+    "votes": 1476,
+    "prix_cle": null
+   },
+   {
+    "rang": 58,
     "nom": "Claude Haiku 5.5 (High)",
     "editeur": "anthropic",
     "licence": "Proprietary",
     "score": 1593.3,
     "bas": 1587.1,
-    "haut": 1599.6,
-    "votes": 15478,
+    "haut": 1599.5,
+    "votes": 15818,
     "prix_cle": "anthropic/claude-haiku-5-5"
    },
    {
-    "rang": 58,
+    "rang": 59,
     "nom": "Qwen3.8-27B",
     "editeur": "alibaba",
     "licence": "Apache 2.0",
-    "score": 1590.8,
+    "score": 1590.7,
     "bas": 1585.0,
-    "haut": 1596.6,
-    "votes": 23091,
-    "prix_cle": null
-   },
-   {
-    "rang": 59,
-    "nom": "Muse Glimmer 1.5 (xhigh)",
-    "editeur": "meta",
-    "licence": "Apache 2.0",
-    "score": 1589.6,
-    "bas": 1573.8,
-    "haut": 1605.5,
-    "votes": 1847,
+    "haut": 1596.5,
+    "votes": 23105,
     "prix_cle": null
    },
    {
@@ -5106,275 +5106,275 @@
     "nom": "Gemini 3.7 Flash (High)",
     "editeur": "google",
     "licence": "Proprietary",
-    "score": 1589.4,
+    "score": 1589.3,
     "bas": 1582.9,
-    "haut": 1595.9,
-    "votes": 14272,
+    "haut": 1595.8,
+    "votes": 14304,
     "prix_cle": "google/gemini-3.7-flash"
    },
    {
     "rang": 61,
-    "nom": "Gemini 3.8 Flash (High)",
-    "editeur": "google",
-    "licence": "Proprietary",
-    "score": 1585.1,
-    "bas": 1579.1,
-    "haut": 1591.0,
-    "votes": 17884,
-    "prix_cle": "google/gemini-3.8-flash"
-   },
-   {
-    "rang": 62,
-    "nom": "Hy4 Flash",
-    "editeur": "tencent",
-    "licence": "tencent-hy-license",
-    "score": 1583.8,
+    "nom": "Muse Glimmer 1.5 (xhigh)",
+    "editeur": "meta",
+    "licence": "Apache 2.0",
+    "score": 1589.1,
     "bas": 1573.6,
-    "haut": 1593.9,
-    "votes": 4421,
+    "haut": 1604.6,
+    "votes": 1934,
     "prix_cle": null
    },
    {
-    "rang": 63,
-    "nom": "Step 5 Preview (High)",
-    "editeur": "stepfun",
+    "rang": 62,
+    "nom": "Gemini 3.8 Flash (High)",
+    "editeur": "google",
     "licence": "Proprietary",
-    "score": 1582.3,
-    "bas": 1575.0,
-    "haut": 1589.5,
-    "votes": 10046,
+    "score": 1585.2,
+    "bas": 1579.3,
+    "haut": 1591.2,
+    "votes": 17993,
+    "prix_cle": "google/gemini-3.8-flash"
+   },
+   {
+    "rang": 63,
+    "nom": "Hy4 Flash",
+    "editeur": "tencent",
+    "licence": "tencent-hy-license",
+    "score": 1584.8,
+    "bas": 1574.7,
+    "haut": 1594.9,
+    "votes": 4467,
     "prix_cle": null
    },
    {
     "rang": 64,
-    "nom": "DeepSeek-V4-Flash (High)",
-    "editeur": "deepseek",
-    "licence": "MIT",
-    "score": 1581.9,
-    "bas": 1572.5,
-    "haut": 1591.4,
-    "votes": 4769,
+    "nom": "Step 5 Preview (High)",
+    "editeur": "stepfun",
+    "licence": "Proprietary",
+    "score": 1582.7,
+    "bas": 1575.4,
+    "haut": 1590.0,
+    "votes": 10064,
     "prix_cle": null
    },
    {
     "rang": 65,
+    "nom": "DeepSeek-V4-Pro (High, 20260813)",
+    "editeur": "deepseek",
+    "licence": "MIT",
+    "score": 1581.9,
+    "bas": 1572.3,
+    "haut": 1591.4,
+    "votes": 4551,
+    "prix_cle": null
+   },
+   {
+    "rang": 66,
+    "nom": "DeepSeek-V4-Flash (High)",
+    "editeur": "deepseek",
+    "licence": "MIT",
+    "score": 1581.9,
+    "bas": 1572.4,
+    "haut": 1591.3,
+    "votes": 4767,
+    "prix_cle": null
+   },
+   {
+    "rang": 67,
     "nom": "MiniMax-M3.1-Flash",
     "editeur": "minimax",
     "licence": "MiniMax Community License",
     "score": 1581.8,
     "bas": 1574.2,
-    "haut": 1589.5,
-    "votes": 8612,
+    "haut": 1589.4,
+    "votes": 8688,
     "prix_cle": "minimax/MiniMax-M3.1-Flash"
-   },
-   {
-    "rang": 66,
-    "nom": "DeepSeek-V4-Pro (High, 20260813)",
-    "editeur": "deepseek",
-    "licence": "MIT",
-    "score": 1581.8,
-    "bas": 1572.2,
-    "haut": 1591.4,
-    "votes": 4550,
-    "prix_cle": null
-   },
-   {
-    "rang": 67,
-    "nom": "GPT-6 Luna (Max)",
-    "editeur": "openai",
-    "licence": "Proprietary",
-    "score": 1580.9,
-    "bas": 1575.6,
-    "haut": 1586.3,
-    "votes": 37005,
-    "prix_cle": "openai/gpt-6-luna"
    },
    {
     "rang": 68,
     "nom": "Muse Ember 1.0 (Max)",
     "editeur": "meta",
     "licence": "Proprietary",
-    "score": 1580.9,
-    "bas": 1575.6,
-    "haut": 1586.3,
-    "votes": 26397,
+    "score": 1581.5,
+    "bas": 1576.2,
+    "haut": 1586.7,
+    "votes": 27614,
     "prix_cle": "meta/muse-ember-1.0"
    },
    {
     "rang": 69,
-    "nom": "Mistral Large 4",
-    "editeur": "mistral",
-    "licence": "Modified MIT",
-    "score": 1574.7,
-    "bas": 1565.3,
-    "haut": 1584.1,
-    "votes": 5417,
-    "prix_cle": "mistral/mistral-large-4"
+    "nom": "GPT-6 Luna (Max)",
+    "editeur": "openai",
+    "licence": "Proprietary",
+    "score": 1580.7,
+    "bas": 1575.4,
+    "haut": 1586.1,
+    "votes": 37079,
+    "prix_cle": "openai/gpt-6-luna"
    },
    {
     "rang": 70,
-    "nom": "Qwen4-35B-A3B",
-    "editeur": "alibaba",
-    "licence": "Apache 2.0",
-    "score": 1564.3,
-    "bas": 1545.4,
-    "haut": 1583.3,
-    "votes": 1054,
-    "prix_cle": "alibaba/qwen4-35b-a3b"
+    "nom": "Mistral Large 4",
+    "editeur": "mistral",
+    "licence": "Modified MIT",
+    "score": 1574.5,
+    "bas": 1565.1,
+    "haut": 1583.8,
+    "votes": 5512,
+    "prix_cle": "mistral/mistral-large-4"
    },
    {
     "rang": 71,
-    "nom": "Inkling 2 Mini",
-    "editeur": "thinky",
+    "nom": "Qwen4-35B-A3B",
+    "editeur": "alibaba",
     "licence": "Apache 2.0",
-    "score": 1560.8,
-    "bas": 1550.3,
-    "haut": 1571.3,
-    "votes": 4078,
-    "prix_cle": null
+    "score": 1563.6,
+    "bas": 1544.6,
+    "haut": 1582.5,
+    "votes": 1051,
+    "prix_cle": "alibaba/qwen4-35b-a3b"
    },
    {
     "rang": 72,
-    "nom": "Claude Opus 4.7 (High)",
-    "editeur": "anthropic",
-    "licence": "Proprietary",
-    "score": 1557.7,
-    "bas": 1551.9,
-    "haut": 1563.5,
-    "votes": 17375,
-    "prix_cle": "anthropic/claude-opus-4-7"
+    "nom": "Inkling 2 Mini",
+    "editeur": "thinky",
+    "licence": "Apache 2.0",
+    "score": 1561.3,
+    "bas": 1550.9,
+    "haut": 1571.7,
+    "votes": 4164,
+    "prix_cle": null
    },
    {
     "rang": 73,
-    "nom": "Claude Opus 4.8 (High)",
+    "nom": "Claude Opus 4.7 (High)",
     "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1555.9,
-    "bas": 1550.1,
-    "haut": 1561.7,
-    "votes": 17743,
-    "prix_cle": "anthropic/claude-opus-4-8"
+    "score": 1557.5,
+    "bas": 1551.7,
+    "haut": 1563.4,
+    "votes": 17397,
+    "prix_cle": "anthropic/claude-opus-4-7"
    },
    {
     "rang": 74,
     "nom": "Claude Opus 4.7",
     "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1555.6,
-    "bas": 1549.9,
-    "haut": 1561.3,
-    "votes": 17706,
+    "score": 1555.8,
+    "bas": 1550.1,
+    "haut": 1561.4,
+    "votes": 17724,
     "prix_cle": "anthropic/claude-opus-4-7"
    },
    {
     "rang": 75,
-    "nom": "Grok 4.5",
-    "editeur": "xai",
-    "licence": "Proprietary",
-    "score": 1552.8,
-    "bas": 1546.0,
-    "haut": 1559.5,
-    "votes": 10635,
-    "prix_cle": "xai/grok-4.5"
-   },
-   {
-    "rang": 76,
-    "nom": "Claude Opus 4.6 (High)",
+    "nom": "Claude Opus 4.8 (High)",
     "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1546.7,
-    "bas": 1541.1,
-    "haut": 1552.2,
-    "votes": 18838,
-    "prix_cle": "anthropic/claude-opus-4-6"
-   },
-   {
-    "rang": 77,
-    "nom": "Muse Spark 1.1",
-    "editeur": "meta",
-    "licence": "Proprietary",
-    "score": 1541.4,
-    "bas": 1533.7,
-    "haut": 1549.1,
-    "votes": 7710,
-    "prix_cle": "meta/muse-spark-1.1"
-   },
-   {
-    "rang": 78,
-    "nom": "Claude Sonnet 5 (High)",
-    "editeur": "anthropic",
-    "licence": "Proprietary",
-    "score": 1540.2,
-    "bas": 1534.4,
-    "haut": 1546.0,
-    "votes": 16467,
-    "prix_cle": "anthropic/claude-sonnet-5"
-   },
-   {
-    "rang": 79,
-    "nom": "Gemini 3.6 Flash (High)",
-    "editeur": "google",
-    "licence": "Proprietary",
-    "score": 1537.8,
-    "bas": 1530.2,
-    "haut": 1545.4,
-    "votes": 8378,
-    "prix_cle": "google/gemini-3.6-flash"
-   },
-   {
-    "rang": 80,
-    "nom": "Claude Opus 4.8",
-    "editeur": "anthropic",
-    "licence": "Proprietary",
-    "score": 1536.8,
-    "bas": 1531.0,
-    "haut": 1542.5,
-    "votes": 16712,
+    "score": 1555.7,
+    "bas": 1549.9,
+    "haut": 1561.5,
+    "votes": 17774,
     "prix_cle": "anthropic/claude-opus-4-8"
    },
    {
-    "rang": 81,
-    "nom": "Claude Opus 4.6",
+    "rang": 76,
+    "nom": "Grok 4.5",
+    "editeur": "xai",
+    "licence": "Proprietary",
+    "score": 1552.7,
+    "bas": 1546.0,
+    "haut": 1559.4,
+    "votes": 10644,
+    "prix_cle": "xai/grok-4.5"
+   },
+   {
+    "rang": 77,
+    "nom": "Claude Opus 4.6 (High)",
     "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1536.6,
-    "bas": 1531.2,
-    "haut": 1542.0,
-    "votes": 20174,
+    "score": 1546.9,
+    "bas": 1541.3,
+    "haut": 1552.4,
+    "votes": 18850,
     "prix_cle": "anthropic/claude-opus-4-6"
    },
    {
-    "rang": 82,
-    "nom": "Muse Spark 1.2 (xHigh)",
+    "rang": 78,
+    "nom": "Muse Spark 1.1",
     "editeur": "meta",
     "licence": "Proprietary",
-    "score": 1533.7,
-    "bas": 1519.9,
-    "haut": 1547.6,
-    "votes": 2094,
-    "prix_cle": "meta/muse-spark-1.2"
+    "score": 1541.3,
+    "bas": 1533.6,
+    "haut": 1549.0,
+    "votes": 7718,
+    "prix_cle": "meta/muse-spark-1.1"
+   },
+   {
+    "rang": 79,
+    "nom": "Claude Sonnet 5 (High)",
+    "editeur": "anthropic",
+    "licence": "Proprietary",
+    "score": 1540.3,
+    "bas": 1534.5,
+    "haut": 1546.1,
+    "votes": 16500,
+    "prix_cle": "anthropic/claude-sonnet-5"
+   },
+   {
+    "rang": 80,
+    "nom": "Gemini 3.6 Flash (High)",
+    "editeur": "google",
+    "licence": "Proprietary",
+    "score": 1537.9,
+    "bas": 1530.3,
+    "haut": 1545.5,
+    "votes": 8384,
+    "prix_cle": "google/gemini-3.6-flash"
+   },
+   {
+    "rang": 81,
+    "nom": "Claude Opus 4.8",
+    "editeur": "anthropic",
+    "licence": "Proprietary",
+    "score": 1536.7,
+    "bas": 1531.0,
+    "haut": 1542.5,
+    "votes": 16722,
+    "prix_cle": "anthropic/claude-opus-4-8"
+   },
+   {
+    "rang": 82,
+    "nom": "Claude Opus 4.6",
+    "editeur": "anthropic",
+    "licence": "Proprietary",
+    "score": 1536.7,
+    "bas": 1531.3,
+    "haut": 1542.1,
+    "votes": 20204,
+    "prix_cle": "anthropic/claude-opus-4-6"
    },
    {
     "rang": 83,
+    "nom": "Muse Spark 1.2 (xHigh)",
+    "editeur": "meta",
+    "licence": "Proprietary",
+    "score": 1533.5,
+    "bas": 1519.6,
+    "haut": 1547.3,
+    "votes": 2097,
+    "prix_cle": "meta/muse-spark-1.2"
+   },
+   {
+    "rang": 84,
     "nom": "Claude Sonnet 4.6",
     "editeur": "anthropic",
     "licence": "Proprietary",
     "score": 1522.3,
     "bas": 1517.1,
-    "haut": 1527.6,
-    "votes": 22336,
+    "haut": 1527.5,
+    "votes": 22346,
     "prix_cle": "anthropic/claude-sonnet-4-6"
-   },
-   {
-    "rang": 84,
-    "nom": "Muse Spark Open (Max)",
-    "editeur": "meta",
-    "licence": "muse-model-license",
-    "score": 1521.9,
-    "bas": 1509.3,
-    "haut": 1534.5,
-    "votes": 2566,
-    "prix_cle": null
    },
    {
     "rang": 85,
@@ -5384,172 +5384,172 @@
     "score": 1520.9,
     "bas": 1514.8,
     "haut": 1527.0,
-    "votes": 15125,
+    "votes": 15152,
     "prix_cle": null
    },
    {
     "rang": 86,
+    "nom": "Muse Spark Open (Max)",
+    "editeur": "meta",
+    "licence": "muse-model-license",
+    "score": 1520.1,
+    "bas": 1507.6,
+    "haut": 1532.7,
+    "votes": 2614,
+    "prix_cle": null
+   },
+   {
+    "rang": 87,
     "nom": "GPT-5.6 Luna (xHigh, Codex Harness)",
     "editeur": "openai",
     "licence": "Proprietary",
     "score": 1519.8,
     "bas": 1513.3,
     "haut": 1526.3,
-    "votes": 12006,
-    "prix_cle": null
-   },
-   {
-    "rang": 87,
-    "nom": "Seed2.1 Pro Preview",
-    "editeur": "bytedance",
-    "licence": "Proprietary",
-    "score": 1517.3,
-    "bas": 1512.1,
-    "haut": 1522.5,
-    "votes": 20706,
+    "votes": 12018,
     "prix_cle": null
    },
    {
     "rang": 88,
-    "nom": "Qwen3.7-Max (20260517)",
-    "editeur": "alibaba",
+    "nom": "Seed2.1 Pro Preview",
+    "editeur": "bytedance",
     "licence": "Proprietary",
-    "score": 1516.3,
-    "bas": 1508.8,
-    "haut": 1523.7,
-    "votes": 8665,
-    "prix_cle": "alibaba/qwen3.7-max"
+    "score": 1517.5,
+    "bas": 1512.3,
+    "haut": 1522.8,
+    "votes": 20803,
+    "prix_cle": null
    },
    {
     "rang": 89,
+    "nom": "Qwen3.7-Max (20260517)",
+    "editeur": "alibaba",
+    "licence": "Proprietary",
+    "score": 1516.2,
+    "bas": 1508.8,
+    "haut": 1523.6,
+    "votes": 8655,
+    "prix_cle": "alibaba/qwen3.7-max"
+   },
+   {
+    "rang": 90,
     "nom": "GPT-5.5 (xHigh, Codex Harness)",
     "editeur": "openai",
     "licence": "Proprietary",
     "score": 1512.6,
     "bas": 1506.6,
-    "haut": 1518.7,
-    "votes": 15216,
+    "haut": 1518.6,
+    "votes": 15232,
     "prix_cle": null
    },
    {
-    "rang": 90,
+    "rang": 91,
     "nom": "GLM-5.1",
     "editeur": "zai",
     "licence": "MIT",
-    "score": 1509.0,
+    "score": 1508.9,
     "bas": 1502.1,
     "haut": 1515.8,
-    "votes": 10410,
+    "votes": 10416,
     "prix_cle": "zai/glm-5.1"
    },
    {
-    "rang": 91,
+    "rang": 92,
     "nom": "Kimi K2.6",
     "editeur": "moonshot",
     "licence": "Modified MIT",
     "score": 1508.7,
     "bas": 1501.4,
     "haut": 1516.0,
-    "votes": 9932,
+    "votes": 9926,
     "prix_cle": "moonshotai/kimi-k2.6"
    },
    {
-    "rang": 92,
+    "rang": 93,
     "nom": "Hy3",
     "editeur": "tencent",
     "licence": "Apache 2.0",
-    "score": 1508.4,
+    "score": 1508.3,
     "bas": 1501.0,
-    "haut": 1515.7,
-    "votes": 8418,
+    "haut": 1515.6,
+    "votes": 8480,
     "prix_cle": null
    },
    {
-    "rang": 93,
+    "rang": 94,
     "nom": "Gemini 3.5 Flash (High)",
     "editeur": "google",
     "licence": "Proprietary",
     "score": 1499.6,
     "bas": 1492.3,
     "haut": 1507.0,
-    "votes": 9034,
+    "votes": 9047,
     "prix_cle": "google/gemini-3.5-flash"
-   },
-   {
-    "rang": 94,
-    "nom": "Claude Opus 4.5 (High, 32K, 20251101)",
-    "editeur": "anthropic",
-    "licence": "Proprietary",
-    "score": 1494.2,
-    "bas": 1485.8,
-    "haut": 1502.6,
-    "votes": 10918,
-    "prix_cle": null
    },
    {
     "rang": 95,
-    "nom": "Gemini 3.5 Flash (Medium)",
-    "editeur": "google",
+    "nom": "Claude Opus 4.5 (High, 32K, 20251101)",
+    "editeur": "anthropic",
     "licence": "Proprietary",
-    "score": 1490.6,
-    "bas": 1483.9,
-    "haut": 1497.3,
-    "votes": 11748,
-    "prix_cle": "google/gemini-3.5-flash"
-   },
-   {
-    "rang": 96,
-    "nom": "GPT-5.5 (High, Codex Harness)",
-    "editeur": "openai",
-    "licence": "Proprietary",
-    "score": 1487.8,
-    "bas": 1481.8,
-    "haut": 1493.7,
-    "votes": 17419,
+    "score": 1494.5,
+    "bas": 1486.1,
+    "haut": 1502.9,
+    "votes": 10922,
     "prix_cle": null
    },
    {
-    "rang": 97,
-    "nom": "Spark-X2.6",
-    "editeur": "synlan",
+    "rang": 96,
+    "nom": "Gemini 3.5 Flash (Medium)",
+    "editeur": "google",
     "licence": "Proprietary",
-    "score": 1486.3,
-    "bas": 1467.0,
-    "haut": 1505.6,
-    "votes": 1157,
+    "score": 1490.4,
+    "bas": 1483.7,
+    "haut": 1497.1,
+    "votes": 11769,
+    "prix_cle": "google/gemini-3.5-flash"
+   },
+   {
+    "rang": 97,
+    "nom": "GPT-5.5 (High, Codex Harness)",
+    "editeur": "openai",
+    "licence": "Proprietary",
+    "score": 1487.7,
+    "bas": 1481.7,
+    "haut": 1493.6,
+    "votes": 17432,
     "prix_cle": null
    },
    {
     "rang": 98,
+    "nom": "Spark-X2.6",
+    "editeur": "synlan",
+    "licence": "Proprietary",
+    "score": 1486.3,
+    "bas": 1467.1,
+    "haut": 1505.5,
+    "votes": 1161,
+    "prix_cle": null
+   },
+   {
+    "rang": 99,
     "nom": "MiniMax-M3",
     "editeur": "minimax",
     "licence": "MiniMax Community License",
     "score": 1484.4,
-    "bas": 1479.0,
+    "bas": 1478.9,
     "haut": 1489.8,
-    "votes": 20702,
+    "votes": 20707,
     "prix_cle": "minimax/MiniMax-M3"
    },
    {
-    "rang": 99,
+    "rang": 100,
     "nom": "Qwen3.6-Max-Preview",
     "editeur": "alibaba",
     "licence": "Proprietary",
-    "score": 1481.5,
-    "bas": 1468.9,
-    "haut": 1494.0,
-    "votes": 2669,
-    "prix_cle": null
-   },
-   {
-    "rang": 100,
-    "nom": "MiMo-V2.5-Pro",
-    "editeur": "xiaomi",
-    "licence": "MIT",
-    "score": 1479.2,
-    "bas": 1474.0,
-    "haut": 1484.5,
-    "votes": 21742,
+    "score": 1481.7,
+    "bas": 1469.1,
+    "haut": 1494.3,
+    "votes": 2661,
     "prix_cle": null
    }
   ]
@@ -10434,7 +10434,7 @@
   "lien": "https://epoch.ai/benchmarks",
   "licence_donnees": "CC-BY-4.0",
   "unite": "% de réussite",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "modeles": [
    {
     "nom": "gpt-6.2-astra",
@@ -10910,6 +10910,17 @@
     "prix_cle": null
    },
    {
+    "nom": "kimi-k3.2-flash",
+    "effort": "max",
+    "editeur": "Moonshot",
+    "score": 92.1,
+    "bas": 88.8,
+    "haut": 95.4,
+    "sortie": "2026-12-22",
+    "rang": 44,
+    "prix_cle": "moonshotai/kimi-k3.2-flash"
+   },
+   {
     "nom": "glm-5.2",
     "effort": "max",
     "editeur": "Z.ai (Zhipu AI)",
@@ -10917,7 +10928,7 @@
     "bas": 88.7,
     "haut": 95.0,
     "sortie": "2026-06-16",
-    "rang": 44,
+    "rang": 45,
     "prix_cle": "zai/glm-5.2"
    },
    {
@@ -10928,7 +10939,7 @@
     "bas": 88.7,
     "haut": 94.7,
     "sortie": "2026-08-13",
-    "rang": 45,
+    "rang": 46,
     "prix_cle": null
    },
    {
@@ -10939,7 +10950,7 @@
     "bas": 88.2,
     "haut": 95.0,
     "sortie": "2026-07-09",
-    "rang": 46,
+    "rang": 47,
     "prix_cle": "openai/gpt-5.6-luna"
    },
    {
@@ -10950,7 +10961,7 @@
     "bas": 88.3,
     "haut": 94.8,
     "sortie": "2026-12-01",
-    "rang": 47,
+    "rang": 48,
     "prix_cle": null
    },
    {
@@ -10961,7 +10972,7 @@
     "bas": 88.2,
     "haut": 94.6,
     "sortie": "2026-12-17",
-    "rang": 48,
+    "rang": 49,
     "prix_cle": null
    },
    {
@@ -10972,7 +10983,7 @@
     "bas": 87.9,
     "haut": 94.9,
     "sortie": "2025-12-11",
-    "rang": 49,
+    "rang": 50,
     "prix_cle": "openai/gpt-5.2"
    },
    {
@@ -10983,7 +10994,7 @@
     "bas": 87.9,
     "haut": 94.7,
     "sortie": "2026-11-04",
-    "rang": 50,
+    "rang": 51,
     "prix_cle": null
    },
    {
@@ -10994,7 +11005,7 @@
     "bas": 87.3,
     "haut": 94.8,
     "sortie": "2026-05-28",
-    "rang": 51,
+    "rang": 52,
     "prix_cle": "anthropic/claude-opus-4-8"
    },
    {
@@ -11005,7 +11016,7 @@
     "bas": 87.6,
     "haut": 94.5,
     "sortie": "2026-07-31",
-    "rang": 52,
+    "rang": 53,
     "prix_cle": null
    },
    {
@@ -11016,7 +11027,7 @@
     "bas": 86.9,
     "haut": 94.9,
     "sortie": "2026-06-01",
-    "rang": 53,
+    "rang": 54,
     "prix_cle": "minimax/MiniMax-M3"
    },
    {
@@ -11027,7 +11038,7 @@
     "bas": 86.9,
     "haut": 94.9,
     "sortie": "2026-04-24",
-    "rang": 54,
+    "rang": 55,
     "prix_cle": "deepseek/deepseek-v4-pro"
    },
    {
@@ -11038,7 +11049,7 @@
     "bas": 87.8,
     "haut": 94.0,
     "sortie": "2026-08-14",
-    "rang": 55,
+    "rang": 56,
     "prix_cle": "zai/glm-5.3"
    },
    {
@@ -11049,7 +11060,7 @@
     "bas": 86.9,
     "haut": 94.9,
     "sortie": "2026-05-19",
-    "rang": 56,
+    "rang": 57,
     "prix_cle": "alibaba/qwen3.7-max"
    },
    {
@@ -11060,7 +11071,7 @@
     "bas": 87.4,
     "haut": 94.1,
     "sortie": "2026-04-20",
-    "rang": 57,
+    "rang": 58,
     "prix_cle": "moonshotai/kimi-k2.6"
    },
    {
@@ -11071,7 +11082,7 @@
     "bas": 87.2,
     "haut": 94.1,
     "sortie": "2026-04-23",
-    "rang": 58,
+    "rang": 59,
     "prix_cle": "openai/gpt-5.5"
    },
    {
@@ -11082,7 +11093,7 @@
     "bas": 86.8,
     "haut": 94.4,
     "sortie": "2026-09-22",
-    "rang": 59,
+    "rang": 60,
     "prix_cle": "anthropic/claude-opus-5-5"
    },
    {
@@ -11093,7 +11104,7 @@
     "bas": 87.2,
     "haut": 93.8,
     "sortie": "2026-02-05",
-    "rang": 60,
+    "rang": 61,
     "prix_cle": "anthropic/claude-opus-4-6"
    },
    {
@@ -11104,7 +11115,7 @@
     "bas": 87.0,
     "haut": 94.0,
     "sortie": "2026-06-30",
-    "rang": 61,
+    "rang": 62,
     "prix_cle": "anthropic/claude-sonnet-5"
    },
    {
@@ -11115,7 +11126,7 @@
     "bas": 87.1,
     "haut": 94.0,
     "sortie": "2026-11-23",
-    "rang": 62,
+    "rang": 63,
     "prix_cle": "zai/glm-5.4"
    },
    {
@@ -11126,7 +11137,7 @@
     "bas": 86.8,
     "haut": 94.1,
     "sortie": "2026-09-22",
-    "rang": 63,
+    "rang": 64,
     "prix_cle": "openai/gpt-6-luna"
    },
    {
@@ -11137,7 +11148,7 @@
     "bas": 86.7,
     "haut": 93.9,
     "sortie": "2026-12-18",
-    "rang": 64,
+    "rang": 65,
     "prix_cle": null
    },
    {
@@ -11148,7 +11159,7 @@
     "bas": 86.5,
     "haut": 93.8,
     "sortie": "2026-04-16",
-    "rang": 65,
+    "rang": 66,
     "prix_cle": "anthropic/claude-opus-4-7"
    },
    {
@@ -11159,7 +11170,7 @@
     "bas": 86.8,
     "haut": 93.5,
     "sortie": "2026-08-20",
-    "rang": 66,
+    "rang": 67,
     "prix_cle": "zai/glm-5.3-flash"
    },
    {
@@ -11170,7 +11181,7 @@
     "bas": 86.6,
     "haut": 93.7,
     "sortie": "2026-10-29",
-    "rang": 67,
+    "rang": 68,
     "prix_cle": null
    },
    {
@@ -11181,7 +11192,7 @@
     "bas": 85.7,
     "haut": 94.1,
     "sortie": "2026-04-07",
-    "rang": 68,
+    "rang": 69,
     "prix_cle": "zai/glm-5.1"
    },
    {
@@ -11192,7 +11203,7 @@
     "bas": 86.4,
     "haut": 93.2,
     "sortie": "2026-09-09",
-    "rang": 69,
+    "rang": 70,
     "prix_cle": null
    },
    {
@@ -11203,7 +11214,7 @@
     "bas": 85.5,
     "haut": 94.1,
     "sortie": "2026-04-08",
-    "rang": 70,
+    "rang": 71,
     "prix_cle": null
    },
    {
@@ -11214,7 +11225,7 @@
     "bas": 85.8,
     "haut": 93.5,
     "sortie": "2026-10-07",
-    "rang": 71,
+    "rang": 72,
     "prix_cle": "anthropic/claude-haiku-5-5"
    },
    {
@@ -11225,7 +11236,7 @@
     "bas": 86.1,
     "haut": 93.1,
     "sortie": "2026-06-23",
-    "rang": 72,
+    "rang": 73,
     "prix_cle": null
    },
    {
@@ -11236,7 +11247,7 @@
     "bas": 85.1,
     "haut": 93.7,
     "sortie": "2025-12-17",
-    "rang": 73,
+    "rang": 74,
     "prix_cle": "google/gemini-3-flash-preview"
    },
    {
@@ -11247,7 +11258,7 @@
     "bas": 85.7,
     "haut": 92.9,
     "sortie": "2026-06-23",
-    "rang": 74,
+    "rang": 75,
     "prix_cle": null
    },
    {
@@ -11258,7 +11269,7 @@
     "bas": 85.7,
     "haut": 93.0,
     "sortie": "2026-02-17",
-    "rang": 75,
+    "rang": 76,
     "prix_cle": "xai/grok-4.20-0309-reasoning"
    },
    {
@@ -11269,7 +11280,7 @@
     "bas": 85.4,
     "haut": 93.0,
     "sortie": "2026-08-14",
-    "rang": 76,
+    "rang": 77,
     "prix_cle": null
    },
    {
@@ -11280,7 +11291,7 @@
     "bas": 85.2,
     "haut": 92.8,
     "sortie": "2026-12-18",
-    "rang": 77,
+    "rang": 78,
     "prix_cle": null
    },
    {
@@ -11291,7 +11302,7 @@
     "bas": 85.0,
     "haut": 92.7,
     "sortie": "2026-04-17",
-    "rang": 78,
+    "rang": 79,
     "prix_cle": "xai/grok-4.3"
    },
    {
@@ -11302,7 +11313,7 @@
     "bas": 84.9,
     "haut": 92.2,
     "sortie": "2026-10-15",
-    "rang": 79,
+    "rang": 80,
     "prix_cle": null
    },
    {
@@ -11313,7 +11324,7 @@
     "bas": 84.8,
     "haut": 92.3,
     "sortie": "2026-07-15",
-    "rang": 80,
+    "rang": 81,
     "prix_cle": null
    },
    {
@@ -11324,7 +11335,7 @@
     "bas": 83.9,
     "haut": 92.9,
     "sortie": "2026-03-31",
-    "rang": 81,
+    "rang": 82,
     "prix_cle": "alibaba/qwen3.6-plus"
    },
    {
@@ -11335,7 +11346,7 @@
     "bas": 84.5,
     "haut": 92.1,
     "sortie": "2026-07-15",
-    "rang": 82,
+    "rang": 83,
     "prix_cle": null
    },
    {
@@ -11346,7 +11357,7 @@
     "bas": 84.4,
     "haut": 92.0,
     "sortie": "2026-02-14",
-    "rang": 83,
+    "rang": 84,
     "prix_cle": null
    },
    {
@@ -11357,7 +11368,7 @@
     "bas": 84.3,
     "haut": 91.9,
     "sortie": "2026-04-28",
-    "rang": 84,
+    "rang": 85,
     "prix_cle": null
    },
    {
@@ -11368,7 +11379,7 @@
     "bas": 84.3,
     "haut": 91.9,
     "sortie": "2026-10-06",
-    "rang": 85,
+    "rang": 86,
     "prix_cle": null
    },
    {
@@ -11379,7 +11390,7 @@
     "bas": 84.2,
     "haut": 91.8,
     "sortie": "2026-12-04",
-    "rang": 86,
+    "rang": 87,
     "prix_cle": "alibaba/qwen4-35b-a3b"
    },
    {
@@ -11390,7 +11401,7 @@
     "bas": 83.3,
     "haut": 92.4,
     "sortie": "2026-06-12",
-    "rang": 87,
+    "rang": 88,
     "prix_cle": "moonshotai/kimi-k2.7-code"
    },
    {
@@ -11401,7 +11412,7 @@
     "bas": 83.3,
     "haut": 92.4,
     "sortie": "2026-06-02",
-    "rang": 88,
+    "rang": 89,
     "prix_cle": "alibaba/qwen3.7-plus"
    },
    {
@@ -11412,7 +11423,7 @@
     "bas": 83.2,
     "haut": 92.4,
     "sortie": "2026-02-11",
-    "rang": 89,
+    "rang": 90,
     "prix_cle": "zai/glm-5"
    },
    {
@@ -11423,7 +11434,7 @@
     "bas": 84.0,
     "haut": 91.3,
     "sortie": "2025-11-13",
-    "rang": 90,
+    "rang": 91,
     "prix_cle": "openai/gpt-5.1"
    },
    {
@@ -11434,7 +11445,7 @@
     "bas": 83.9,
     "haut": 91.3,
     "sortie": "2026-01-27",
-    "rang": 91,
+    "rang": 92,
     "prix_cle": null
    },
    {
@@ -11445,7 +11456,7 @@
     "bas": 83.4,
     "haut": 91.3,
     "sortie": "2026-02-17",
-    "rang": 92,
+    "rang": 93,
     "prix_cle": "anthropic/claude-sonnet-4-6"
    },
    {
@@ -11456,7 +11467,7 @@
     "bas": 82.7,
     "haut": 92.0,
     "sortie": "2026-04-20",
-    "rang": 93,
+    "rang": 94,
     "prix_cle": null
    },
    {
@@ -11467,7 +11478,7 @@
     "bas": 83.1,
     "haut": 90.9,
     "sortie": "2025-07-09",
-    "rang": 94,
+    "rang": 95,
     "prix_cle": null
    },
    {
@@ -11478,7 +11489,7 @@
     "bas": 83.1,
     "haut": 90.8,
     "sortie": "2026-11-20",
-    "rang": 95,
+    "rang": 96,
     "prix_cle": null
    },
    {
@@ -11489,7 +11500,7 @@
     "bas": 82.2,
     "haut": 91.6,
     "sortie": "2026-03-17",
-    "rang": 96,
+    "rang": 97,
     "prix_cle": "openai/gpt-5.4-mini"
    },
    {
@@ -11500,7 +11511,7 @@
     "bas": 82.8,
     "haut": 90.3,
     "sortie": "2026-04-02",
-    "rang": 97,
+    "rang": 98,
     "prix_cle": null
    },
    {
@@ -11511,7 +11522,7 @@
     "bas": 81.6,
     "haut": 91.2,
     "sortie": "2026-02-13",
-    "rang": 98,
+    "rang": 99,
     "prix_cle": "alibaba/qwen3.5-397b-a17b"
    },
    {
@@ -11522,19 +11533,8 @@
     "bas": 82.1,
     "haut": 90.2,
     "sortie": "2025-08-07",
-    "rang": 99,
-    "prix_cle": null
-   },
-   {
-    "nom": "claude-opus-4-5-20251101",
-    "effort": "32K",
-    "editeur": "Anthropic",
-    "score": 86.0,
-    "bas": 82.0,
-    "haut": 90.1,
-    "sortie": "2025-11-24",
     "rang": 100,
-    "prix_cle": "anthropic/claude-opus-4-5-20251101"
+    "prix_cle": null
    }
   ]
  },
@@ -12656,7 +12656,7 @@
   "lien": "https://epoch.ai/benchmarks",
   "licence_donnees": "CC-BY-4.0",
   "unite": "% de réussite",
-  "date": "2026-12-21",
+  "date": "2026-12-22",
   "modeles": [
    {
     "nom": "claude-fable-5-2",
@@ -13473,6 +13473,17 @@
     "prix_cle": "moonshotai/kimi-k2.6"
    },
    {
+    "nom": "kimi-k3.2-flash",
+    "effort": "max",
+    "editeur": "Moonshot",
+    "score": 34.8,
+    "bas": 31.8,
+    "haut": 37.8,
+    "sortie": "2026-12-22",
+    "rang": 75,
+    "prix_cle": "moonshotai/kimi-k3.2-flash"
+   },
+   {
     "nom": "kimi-k2.5",
     "effort": null,
     "editeur": "Moonshot",
@@ -13480,7 +13491,7 @@
     "bas": 31.4,
     "haut": 37.2,
     "sortie": "2026-01-27",
-    "rang": 75,
+    "rang": 76,
     "prix_cle": null
    },
    {
@@ -13491,7 +13502,7 @@
     "bas": 31.3,
     "haut": 37.1,
     "sortie": "2026-06-16",
-    "rang": 76,
+    "rang": 77,
     "prix_cle": "zai/glm-5.2"
    },
    {
@@ -13502,7 +13513,7 @@
     "bas": 31.1,
     "haut": 36.9,
     "sortie": "2026-04-07",
-    "rang": 77,
+    "rang": 78,
     "prix_cle": "zai/glm-5.1"
    },
    {
@@ -13513,7 +13524,7 @@
     "bas": 30.8,
     "haut": 36.6,
     "sortie": "2026-06-30",
-    "rang": 78,
+    "rang": 79,
     "prix_cle": "anthropic/claude-sonnet-5"
    },
    {
@@ -13524,7 +13535,7 @@
     "bas": 30.7,
     "haut": 36.6,
     "sortie": "2026-07-31",
-    "rang": 79,
+    "rang": 80,
     "prix_cle": null
    },
    {
@@ -13535,7 +13546,7 @@
     "bas": 30.3,
     "haut": 36.1,
     "sortie": "2026-04-17",
-    "rang": 80,
+    "rang": 81,
     "prix_cle": "xai/grok-4.3"
    },
    {
@@ -13546,7 +13557,7 @@
     "bas": 29.3,
     "haut": 35.1,
     "sortie": "2025-12-22",
-    "rang": 81,
+    "rang": 82,
     "prix_cle": "zai/glm-4.7"
    },
    {
@@ -13557,7 +13568,7 @@
     "bas": 28.6,
     "haut": 34.4,
     "sortie": "2026-04-28",
-    "rang": 82,
+    "rang": 83,
     "prix_cle": null
    },
    {
@@ -13568,7 +13579,7 @@
     "bas": 28.2,
     "haut": 34.0,
     "sortie": "2025-04-14",
-    "rang": 83,
+    "rang": 84,
     "prix_cle": "openai/gpt-4.1"
    },
    {
@@ -13579,7 +13590,7 @@
     "bas": 27.8,
     "haut": 33.6,
     "sortie": "2025-09-29",
-    "rang": 84,
+    "rang": 85,
     "prix_cle": null
    },
    {
@@ -13590,7 +13601,7 @@
     "bas": 27.4,
     "haut": 33.0,
     "sortie": "2026-02-17",
-    "rang": 85,
+    "rang": 86,
     "prix_cle": "xai/grok-4.20-0309-reasoning"
    },
    {
@@ -13601,7 +13612,7 @@
     "bas": 26.9,
     "haut": 32.5,
     "sortie": "2026-06-23",
-    "rang": 86,
+    "rang": 87,
     "prix_cle": null
    },
    {
@@ -13612,7 +13623,7 @@
     "bas": 26.8,
     "haut": 32.4,
     "sortie": "2026-12-17",
-    "rang": 87,
+    "rang": 88,
     "prix_cle": null
    },
    {
@@ -13623,7 +13634,7 @@
     "bas": 26.8,
     "haut": 32.4,
     "sortie": "2026-12-08",
-    "rang": 88,
+    "rang": 89,
     "prix_cle": "meta/muse-ember-1.1"
    },
    {
@@ -13634,7 +13645,7 @@
     "bas": 26.6,
     "haut": 32.2,
     "sortie": "2026-03-17",
-    "rang": 89,
+    "rang": 90,
     "prix_cle": "openai/gpt-5.4-mini"
    },
    {
@@ -13645,7 +13656,7 @@
     "bas": 23.3,
     "haut": 28.7,
     "sortie": "2024-08-06",
-    "rang": 90,
+    "rang": 91,
     "prix_cle": "openai/gpt-4o-2024-08-06"
    },
    {
@@ -13656,7 +13667,7 @@
     "bas": 22.7,
     "haut": 28.1,
     "sortie": "2026-02-16",
-    "rang": 91,
+    "rang": 92,
     "prix_cle": "alibaba/qwen3.5-plus"
    },
    {
@@ -13667,7 +13678,7 @@
     "bas": 21.2,
     "haut": 26.4,
     "sortie": "2026-10-07",
-    "rang": 92,
+    "rang": 93,
     "prix_cle": "anthropic/claude-haiku-5-5"
    },
    {
@@ -13678,7 +13689,7 @@
     "bas": 19.8,
     "haut": 25.0,
     "sortie": "2026-10-29",
-    "rang": 93,
+    "rang": 94,
     "prix_cle": null
    },
    {
@@ -13689,7 +13700,7 @@
     "bas": 19.0,
     "haut": 24.2,
     "sortie": "2025-08-07",
-    "rang": 94,
+    "rang": 95,
     "prix_cle": null
    },
    {
@@ -13700,7 +13711,7 @@
     "bas": 18.3,
     "haut": 23.3,
     "sortie": "2025-12-18",
-    "rang": 95,
+    "rang": 96,
     "prix_cle": null
    },
    {
@@ -13711,7 +13722,7 @@
     "bas": 17.8,
     "haut": 22.8,
     "sortie": "2026-02-25",
-    "rang": 96,
+    "rang": 97,
     "prix_cle": "alibaba/qwen3.5-flash"
    },
    {
@@ -13722,7 +13733,7 @@
     "bas": 17.5,
     "haut": 22.5,
     "sortie": "2026-10-06",
-    "rang": 97,
+    "rang": 98,
     "prix_cle": null
    },
    {
@@ -13733,7 +13744,7 @@
     "bas": 17.1,
     "haut": 22.1,
     "sortie": "2025-04-16",
-    "rang": 98,
+    "rang": 99,
     "prix_cle": null
    },
    {
@@ -13744,17 +13755,6 @@
     "bas": 16.7,
     "haut": 21.5,
     "sortie": "2026-07-15",
-    "rang": 99,
-    "prix_cle": null
-   },
-   {
-    "nom": "seed-1.6",
-    "effort": null,
-    "editeur": "ByteDance",
-    "score": 17.4,
-    "bas": 15.0,
-    "haut": 19.8,
-    "sortie": "2025-06-11",
     "rang": 100,
     "prix_cle": null
    }
