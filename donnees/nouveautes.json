@@ -1,5 +1,41 @@
 [
  {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.5",
+  "date": "2026-12-31",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@3.8.5",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.5",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.9",
+  "date": "2026-12-31",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@3.7.9",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.9",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.23",
+  "date": "2026-12-31",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@2.50.23",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%402.50.23",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb",
+  "date": "2026-12-31",
+  "type": "outil",
+  "editeur": "Google",
+  "titre": "Gemini CLI Release v0.76.0-nightly.20261230.g4b0312ccb",
+  "lien": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb",
+  "mineure": true
+ },
+ {
   "id": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc1",
   "date": "2026-12-30",
   "type": "outil",
@@ -9,12 +45,30 @@
   "mineure": true
  },
  {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.4",
+  "date": "2026-12-30",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@3.8.4",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.4",
+  "mineure": true
+ },
+ {
   "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.3",
   "date": "2026-12-30",
   "type": "outil",
   "editeur": "n8n",
   "titre": "n8n@3.8.3",
   "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.3",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.8",
+  "date": "2026-12-30",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@3.7.8",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.7.8",
   "mineure": true
  },
  {
