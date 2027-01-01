@@ -600,7 +600,7 @@
     "bas": 1451.6,
     "haut": 1460.5,
     "votes": 39270,
-    "prix_cle": "moonshotai/kimi-k2.6"
+    "prix_cle": null
    },
    {
     "rang": 55,
@@ -1722,7 +1722,7 @@
     "bas": 1454.7,
     "haut": 1487.3,
     "votes": 1531,
-    "prix_cle": "moonshotai/kimi-k2.6"
+    "prix_cle": null
    },
    {
     "rang": 56,
@@ -2965,7 +2965,7 @@
     "bas": 1424.8,
     "haut": 1441.3,
     "votes": 6150,
-    "prix_cle": "moonshotai/kimi-k2.6"
+    "prix_cle": null
    },
    {
     "rang": 68,
@@ -3845,7 +3845,7 @@
     "bas": 1460.7,
     "haut": 1486.9,
     "votes": 2037,
-    "prix_cle": "moonshotai/kimi-k2.6"
+    "prix_cle": null
    },
    {
     "rang": 47,
@@ -5462,7 +5462,7 @@
     "bas": 1501.4,
     "haut": 1516.0,
     "votes": 9926,
-    "prix_cle": "moonshotai/kimi-k2.6"
+    "prix_cle": null
    },
    {
     "rang": 93,
@@ -6925,7 +6925,7 @@
     "bas": 1275.5,
     "haut": 1288.7,
     "votes": 16119,
-    "prix_cle": "moonshotai/kimi-k2.6"
+    "prix_cle": null
    },
    {
     "rang": 42,
@@ -11094,7 +11094,7 @@
     "haut": 94.1,
     "sortie": "2026-04-20",
     "rang": 58,
-    "prix_cle": "moonshotai/kimi-k2.6"
+    "prix_cle": null
    },
    {
     "nom": "gpt-5.5",
@@ -11424,7 +11424,7 @@
     "haut": 92.4,
     "sortie": "2026-06-12",
     "rang": 88,
-    "prix_cle": "moonshotai/kimi-k2.7-code"
+    "prix_cle": null
    },
    {
     "nom": "qwen3.7-plus",
@@ -12304,7 +12304,7 @@
     "haut": 62.9,
     "sortie": "2026-04-20",
     "rang": 67,
-    "prix_cle": "moonshotai/kimi-k2.6"
+    "prix_cle": null
    },
    {
     "nom": "glm-5.3-flash",
@@ -12348,7 +12348,7 @@
     "haut": 59.8,
     "sortie": "2026-06-12",
     "rang": 71,
-    "prix_cle": "moonshotai/kimi-k2.7-code"
+    "prix_cle": null
    },
    {
     "nom": "grok-4.7",
@@ -13470,7 +13470,7 @@
     "haut": 39.5,
     "sortie": "2026-06-12",
     "rang": 72,
-    "prix_cle": "moonshotai/kimi-k2.7-code"
+    "prix_cle": null
    },
    {
     "nom": "claude-sonnet-4-6",
@@ -13492,7 +13492,7 @@
     "haut": 37.9,
     "sortie": "2026-04-20",
     "rang": 74,
-    "prix_cle": "moonshotai/kimi-k2.6"
+    "prix_cle": null
    },
    {
     "nom": "kimi-k3.2-flash",

@@ -2835,69 +2835,6 @@
   ]
  },
  {
-  "cle": "moonshotai/kimi-k2.6",
-  "id": "kimi-k2.6",
-  "nom": "Kimi K2.6",
-  "editeur": "Moonshot AI (Kimi)",
-  "sortie": "2026-04-20",
-  "prix_entree": 0.95,
-  "prix_sortie": 4,
-  "contexte": 262144,
-  "poids_ouverts": true,
-  "raisonnement": true,
-  "statut": "deprecated",
-  "entrees": [
-   "text",
-   "image",
-   "video"
-  ],
-  "sorties": [
-   "text"
-  ]
- },
- {
-  "cle": "moonshotai/kimi-k2.7-code",
-  "id": "kimi-k2.7-code",
-  "nom": "Kimi K2.7 Code",
-  "editeur": "Moonshot AI (Kimi)",
-  "sortie": "2026-06-12",
-  "prix_entree": 0.95,
-  "prix_sortie": 4,
-  "contexte": 262144,
-  "poids_ouverts": true,
-  "raisonnement": true,
-  "statut": "deprecated",
-  "entrees": [
-   "text",
-   "image",
-   "video"
-  ],
-  "sorties": [
-   "text"
-  ]
- },
- {
-  "cle": "moonshotai/kimi-k2.7-code-highspeed",
-  "id": "kimi-k2.7-code-highspeed",
-  "nom": "Kimi K2.7 Code HighSpeed",
-  "editeur": "Moonshot AI (Kimi)",
-  "sortie": "2026-06-12",
-  "prix_entree": 1.9,
-  "prix_sortie": 8,
-  "contexte": 262144,
-  "poids_ouverts": true,
-  "raisonnement": true,
-  "statut": "deprecated",
-  "entrees": [
-   "text",
-   "image",
-   "video"
-  ],
-  "sorties": [
-   "text"
-  ]
- },
- {
   "cle": "moonshotai/kimi-k3",
   "id": "kimi-k3",
   "nom": "Kimi K3",
