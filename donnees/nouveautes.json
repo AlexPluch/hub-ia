@@ -1,11 +1,29 @@
 [
  {
+  "id": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270102.g4b0312ccb",
+  "date": "2027-01-02",
+  "type": "outil",
+  "editeur": "Google",
+  "titre": "Gemini CLI Release v0.76.0-nightly.20270102.g4b0312ccb",
+  "lien": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270102.g4b0312ccb",
+  "mineure": true
+ },
+ {
   "id": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc3",
   "date": "2027-01-01",
   "type": "outil",
   "editeur": "Ollama",
   "titre": "Ollama v0.41.0-rc3: app: fix upgrades with Move to Applications on macOS (#21183)",
   "lien": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc3",
+  "mineure": true
+ },
+ {
+  "id": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.6",
+  "date": "2027-01-01",
+  "type": "outil",
+  "editeur": "n8n",
+  "titre": "n8n@3.8.6",
+  "lien": "https://github.com/n8n-io/n8n/releases/tag/n8n%403.8.6",
   "mineure": true
  },
  {
@@ -25,6 +43,15 @@
   "titre": "Gemini CLI Release v0.76.0-nightly.20270101.g4b0312ccb",
   "lien": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20270101.g4b0312ccb",
   "mineure": true
+ },
+ {
+  "id": "https://huggingface.co/blog/agentic-resource-discovery",
+  "date": "2026-12-31",
+  "type": "annonce",
+  "editeur": "Hugging Face",
+  "titre": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+  "lien": "https://huggingface.co/blog/agentic-resource-discovery",
+  "mineure": false
  },
  {
   "id": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc2",
@@ -70,15 +97,6 @@
   "titre": "Gemini CLI Release v0.76.0-nightly.20261230.g4b0312ccb",
   "lien": "https://github.com/google-gemini/gemini-cli/releases/tag/v0.76.0-nightly.20261230.g4b0312ccb",
   "mineure": true
- },
- {
-  "id": "https://huggingface.co/blog/agentic-resource-discovery",
-  "date": "2026-12-30",
-  "type": "annonce",
-  "editeur": "Hugging Face",
-  "titre": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
-  "lien": "https://huggingface.co/blog/agentic-resource-discovery",
-  "mineure": false
  },
  {
   "id": "https://github.com/ollama/ollama/releases/tag/v0.41.0-rc1",
